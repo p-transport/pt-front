@@ -65,6 +65,10 @@
             </a>
           </li>
         </ul>
+        <p v-else-if="panel.hiddenByFilter" class="panel-empty">
+          {{ panel.hiddenByFilter === 1 ? '1 route stops' : `${panel.hiddenByFilter} routes stop` }} here, but the filter on the map hides
+          {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+        </p>
         <p v-else class="panel-empty">No scheduled routes stop here.</p>
 
         <a v-if="panel.toursUrl" :href="panel.toursUrl" target="_blank" rel="noopener" class="panel-tours">

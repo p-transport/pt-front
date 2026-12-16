@@ -12,6 +12,10 @@
     `data-highlight="on"` or `data-highlight="off"` for the page to style
     (badges and symbols by their route). Highlighted segments are drawn again
     on top with a white casing, and highlighted places get a ring.
+  - `dimmed`: segment ids and route slugs the mode filter switches off. Those
+    segments, and the badges and symbols of those routes, carry
+    `data-filtered="off"` for the page to style. It is independent of
+    `highlight`.
   - `placeLinks`: for each place slug that can be selected, its accessible
     name and address. Those places become links, reachable by keyboard in
     reading order (top to bottom, then left to right), with a ring that shows
@@ -42,6 +46,7 @@
         data-kind="segment"
         :data-index="i"
         :data-highlight="highlightOf(segmentSet, s.id)"
+        :data-filtered="filteredOf(dimmedSegmentSet, s.id)"
         :d="s.geometry"
         :stroke="s.style.colour"
         :stroke-width="s.style.width"
@@ -54,7 +59,7 @@
         <path :d="s.geometry" :stroke="s.style.colour" :stroke-width="s.style.width" :stroke-dasharray="s.style.dash?.join(' ')" />
       </template>
     </g>
-    <g v-for="(s, i) in document.symbols" :key="`symbol-${i}`" data-kind="symbol" :data-index="i" :data-highlight="s.route ? highlightOf(routeSet, s.route) : highlightOf(routeSet, '')">
+    <g v-for="(s, i) in document.symbols" :key="`symbol-${i}`" data-kind="symbol" :data-index="i" :data-highlight="s.route ? highlightOf(routeSet, s.route) : highlightOf(routeSet, '')" :data-filtered="s.route ? filteredOf(dimmedRouteSet, s.route) : undefined">
       <path
         v-for="(q, j) in s.paths"
         :key="j"
@@ -65,7 +70,7 @@
         :fill-rule="q.evenOdd ? 'evenodd' : undefined"
       />
     </g>
-    <g v-for="(b, i) in document.routeBadges" :key="`badge-${i}`" data-kind="badge" :data-index="i" :data-highlight="highlightOf(routeSet, b.route)">
+    <g v-for="(b, i) in document.routeBadges" :key="`badge-${i}`" data-kind="badge" :data-index="i" :data-highlight="highlightOf(routeSet, b.route)" :data-filtered="filteredOf(dimmedRouteSet, b.route)">
       <rect :x="b.position.x - b.width / 2" :y="b.position.y - b.height / 2" :width="b.width" :height="b.height" :fill="b.colour" />
       <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" fill="#ffffff" :style="fontStyle(badgeStyle)" font-size="10.76">{{ b.text }}</text>
     </g>
@@ -118,6 +123,7 @@ const props = defineProps<{
   document: MapDocument
   view?: MapBox
   highlight?: { segments?: string[], places?: string[], routes?: string[] }
+  dimmed?: { segments?: string[], routes?: string[] }
   placeLinks?: Record<string, { name: string, href: string }>
 }>()
 
@@ -128,6 +134,8 @@ const shown = computed(() => props.view ?? props.document.box)
 const segmentSet = computed(() => new Set(props.highlight?.segments ?? []))
 const placeSet = computed(() => new Set(props.highlight?.places ?? []))
 const routeSet = computed(() => new Set(props.highlight?.routes ?? []))
+const dimmedSegmentSet = computed(() => new Set(props.dimmed?.segments ?? []))
+const dimmedRouteSet = computed(() => new Set(props.dimmed?.routes ?? []))
 const highlighting = computed(() => segmentSet.value.size > 0 || placeSet.value.size > 0 || routeSet.value.size > 0)
 
 /** Width of the white casing on each side of a highlighted segment, in drawing units. */
@@ -186,6 +194,8 @@ function ringOf(p: MapPlace) {
 }
 const highlightOf = (set: Set<string>, key: string) =>
   highlighting.value ? (set.has(key) ? 'on' : 'off') : undefined
+
+const filteredOf = (set: Set<string>, key: string) => (set.has(key) ? 'off' : undefined)
 
 const marksOf = (p: MapPlace): MapPlaceSymbol[] => [...(p.symbol ? [p.symbol] : []), ...(p.marks ?? [])]
 const linesOf = (t: MapLabel | MapNote): MapTextLine[] => t.lines ?? [{ text: t.text, position: t.position }]

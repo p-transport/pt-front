@@ -1,5 +1,6 @@
 <template>
   <div class="map-home" :class="{ 'map-home--panel': selected.panel }">
+    <ModeFilter class="map-filter" :filter="filter" @toggle="toggleMode" />
     <div
       ref="viewport"
       class="map-viewport"
@@ -13,6 +14,7 @@
         :document="doc"
         :view="view"
         :highlight="selected.highlight"
+        :dimmed="selected.dimmed"
         :place-links="placeLinks"
         class="map-drawing"
         @activate="onActivate"
@@ -52,11 +54,12 @@ import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Minus, Plus } from '@lucide/vue'
 import MapRenderer, { type MapActivation } from '~/components/MapRenderer.vue'
 import AdBanner from '~/components/AdBanner.vue'
+import ModeFilter from '~/components/ModeFilter.vue'
 import SelectionPanel from '~/components/SelectionPanel.vue'
 import { usePanZoom } from '~/composables/usePanZoom'
 import { useDataset } from '~/composables/useDataset'
 import type { MapDocument } from '~~/shared/types/map-document'
-import { selectionView, type Selection } from '~~/shared/utils/selection'
+import { modeFilterValue, parseModeFilter, selectionView, type FilterChoice, type Selection } from '~~/shared/utils/selection'
 import mapDocument from '~~/data/map-document.json'
 
 // One page for the map and every selection on it, so the map, its view and
@@ -72,9 +75,21 @@ const selection = computed<Selection>(() => {
   const slug = route.params.slug
   return typeof slug === 'string' && slug ? { kind: 'place', slug } : { kind: 'none' }
 })
-const selected = computed(() => selectionView(dataset.value, doc, selection.value))
+// The filter is in the address, so a reload or a shared link keeps it.
+const filter = computed(() => parseModeFilter(route.query.modes))
+const selected = computed(() => selectionView(dataset.value, doc, selection.value, filter.value))
 
-const placeHref = (slug: string) => `/place/${encodeURIComponent(slug)}`
+function toggleMode(choice: FilterChoice) {
+  const next = { ...filter.value, [choice]: !filter.value[choice] }
+  router.replace({ path: route.path, query: { ...route.query, modes: modeFilterValue(next) } })
+}
+
+// A selection keeps the filter in the address.
+const withFilter = (path: string) => {
+  const value = modeFilterValue(filter.value)
+  return value ? `${path}?modes=${value}` : path
+}
+const placeHref = (slug: string) => withFilter(`/place/${encodeURIComponent(slug)}`)
 const placeLinks = computed(() =>
   Object.fromEntries(dataset.value.places.map(p => [p.slug, { name: p.title, href: placeHref(p.slug) }])))
 
@@ -90,7 +105,7 @@ function onActivate(activation: MapActivation) {
 
 function clearSelection() {
   const slug = selection.value.kind === 'place' ? selection.value.slug : null
-  router.push('/')
+  router.push(withFilter('/'))
   // Back to where the selection was made.
   nextTick(() => {
     const link = slug ? viewport.value?.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`) : null
@@ -144,7 +159,7 @@ function revealSelection(instant = false) {
 }
 
 // Opening a selection moves focus to the panel heading.
-watch(() => route.fullPath, async () => {
+watch(() => route.path, async () => {
   await nextTick()
   if (selected.value.panel) panel.value?.focusHeading()
   // After the map has taken its new size beside or above the panel.
@@ -216,6 +231,10 @@ onMounted(async () => {
   opacity: var(--dim-lines);
 }
 
+.map-drawing :deep(:is([data-kind='segment'], [data-kind='badge'], [data-kind='symbol'])[data-filtered='off']) {
+  opacity: var(--dim-lines);
+}
+
 .map-drawing :deep(:is([data-kind='place'], [data-kind='badge'], [data-kind='symbol'])[data-highlight='off']) {
   opacity: var(--dim-marks);
 }
@@ -250,6 +269,20 @@ onMounted(async () => {
 
   .map-home--panel .floating-ad-container {
     left: calc(50% + 200px);
+  }
+}
+
+.map-filter {
+  position: absolute;
+  z-index: 1;
+  top: var(--space-3);
+  left: calc(var(--space-3) + env(safe-area-inset-left, 0px));
+}
+
+/* Top left of the map, beside the side panel rather than under it. */
+@media (min-width: 840px) {
+  .map-home--panel .map-filter {
+    left: calc(400px + var(--space-3));
   }
 }
 
