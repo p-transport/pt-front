@@ -2,7 +2,7 @@
 
 import { readFile, writeFile } from 'node:fs/promises'
 import { createError, defineEventHandler, getMethod, readBody } from 'h3'
-import { useRuntimeConfig } from '#imports'
+import { useRuntimeConfig } from 'nitropack/runtime'
 import type { MapDocument } from '../../shared/types/map-document'
 
 const LISTS = ['segments', 'places', 'routeBadges', 'symbols', 'notes'] as const
