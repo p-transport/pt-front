@@ -34,3 +34,6 @@ A traveller taps a route line, or opens a route's address, and sees that route h
 - A shared stretch is selected with `/?stretch={segment id}`. The segment id comes from the map document, so a re-import that renumbers segments changes these addresses.
 - For the reviews: the "Operators" nav link shows as current on `/?stretch=…`; vue-router warns in dev that the `/place/:slug`, `/route/:slug` and `/operator/:slug` aliases of `/` do not share its params.
 - Not checked: touch, a screen reader, a real phone width, the map moving to a selected stretch.
+- From the implementer's report: segments that carry the same routes and meet end to end count as one line (125 segments become 87 lines; all 14 stubs sit inside their dashed line). Tapping a route badge also selects its route. The six stretch tests were written in one batch, not one at a time.
+- Open for Arnór: (1) the keyboard path is 245 stops, 158 places then 87 lines; shortening it means dropping lines that carry one route. (2) A route whose mode the filter hides still opens its panel, saying "The filter on the map hides this route.", with nothing highlighted. (3) A selected route rings every place on it.
+- The "Operators" nav link counts as active on every map address because `/operators` is an alias of the map page; it is styled visibly on `/` and, as seen at merge, on `/?stretch=…`.
