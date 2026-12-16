@@ -21,7 +21,7 @@
 
       <nav aria-label="Main" class="nav-links">
         <ul class="nav-list">
-          <li><NuxtLink to="/operators" class="nav-link">Operators</NuxtLink></li>
+          <li><NuxtLink :to="operatorsLink" class="nav-link">Operators</NuxtLink></li>
           <li><NuxtLink to="/about" class="nav-link">About</NuxtLink></li>
           <li><NuxtLink to="/howtouse" class="nav-link">How to use</NuxtLink></li>
           <li v-if="infoLink">
@@ -76,7 +76,7 @@
       <nav v-show="menuOpen" id="nav-menu" aria-label="Main" class="nav-menu">
         <ul class="nav-menu-list">
           <li><NuxtLink to="/" class="nav-menu-link">Map</NuxtLink></li>
-          <li><NuxtLink to="/operators" class="nav-menu-link">Operators</NuxtLink></li>
+          <li><NuxtLink :to="operatorsLink" class="nav-menu-link">Operators</NuxtLink></li>
           <li><NuxtLink to="/about" class="nav-menu-link">About</NuxtLink></li>
           <li><NuxtLink to="/howtouse" class="nav-menu-link">How to use</NuxtLink></li>
           <li v-if="infoLink">
@@ -105,13 +105,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { ChevronDown, ExternalLink, Menu, Search, X } from '@lucide/vue'
 
 interface InfoLink { link_title: string, link_url: string }
 interface PdfLink { link_title: string, file: string }
 
 const route = useRoute()
+// The operator list keeps the map's mode filter, which lives in the address.
+const operatorsLink = computed(() => ({ path: '/operators', query: route.query.modes ? { modes: route.query.modes } : {} }))
 const config = useRuntimeConfig()
 
 const header = ref<HTMLElement | null>(null)

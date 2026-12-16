@@ -85,8 +85,8 @@ export function westFixture(): { map: MapDocument; dataset: Dataset } {
       { slug: 'icelandair', title: 'Icelandair', description: '', phone: '', website: '', logo: null, colour: '#1B61AA', partner: false, serviceType: 'flights' },
     ],
     serviceTypes: [
-      { slug: 'buses', name: 'Buses', season: 'All year', prebooking: false, position: 1 },
-      { slug: 'flights', name: 'Flights', season: 'All year', prebooking: true, position: 2 },
+      { slug: 'buses', name: 'Buses', season: 'All year', prebooking: 'without', position: 1 },
+      { slug: 'flights', name: 'Flights', season: 'All year', prebooking: 'with', position: 2 },
     ],
     regions: [],
     ads: [],

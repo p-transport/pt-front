@@ -42,3 +42,4 @@ A traveller taps a place, or opens its address, and sees it ringed on the map wi
 - Not tested for real, for the hand checks on ticket 17: dragging the sheet and pinch on a touch screen; reduced motion with the system setting on; a screen reader; 200% zoom (simulated at 720×400, where the half sheet shows about one row); 840 and 1440px were seen in scaled frames by the implementer.
 - The cookie settings button sits over the sheet's lower-left corner; the list has bottom padding to scroll clear of it. For the interface review.
 - For Arnór: routes in a place's list are sorted by `priority` ascending, then by number (the spec does not say). Badges take the route's colour, which is the operator's colour unless the route has its own.
+- Arnór, 16 Dec 2026: confirmed, routes in a place's list are ordered by priority, lowest first, then by number.

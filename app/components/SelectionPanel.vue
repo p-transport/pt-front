@@ -28,7 +28,7 @@
       <span class="panel-grip" aria-hidden="true" />
     </button>
 
-    <NuxtLink v-if="panel.kind === 'operator'" to="/operators" class="panel-back">
+    <NuxtLink v-if="panel.kind === 'operator'" :to="keepFilter('/operators')" class="panel-back">
       <ArrowLeft :size="16" aria-hidden="true" />
       All operators
     </NuxtLink>
@@ -83,7 +83,7 @@
                 </span>
                 <template v-if="r.operator && panel.kind !== 'operator'">
                   <span aria-hidden="true">·</span>
-                  <NuxtLink :to="`/operator/${encodeURIComponent(r.operator.slug)}`" class="route-operator">{{ r.operator.title }}</NuxtLink>
+                  <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(r.operator.slug)}`)" class="route-operator">{{ r.operator.title }}</NuxtLink>
                 </template>
               </p>
             </div>
@@ -93,6 +93,16 @@
             </a>
           </li>
         </ul>
+        <p v-else-if="panel.hiddenByFilter" class="panel-empty">
+          <template v-if="panel.kind === 'place'">
+            {{ panel.hiddenByFilter === 1 ? '1 route stops' : `${panel.hiddenByFilter} routes stop` }} here, but the filter on the map hides
+            {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          </template>
+          <template v-else>
+            {{ panel.title }} runs {{ panel.hiddenByFilter === 1 ? '1 route' : `${panel.hiddenByFilter} routes` }}, but the filter on the map hides
+            {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          </template>
+        </p>
         <p v-else class="panel-empty">{{ panel.kind === 'place' ? 'No scheduled routes stop here.' : 'No routes listed.' }}</p>
 
         <a v-if="panel.kind === 'place' && panel.toursUrl" :href="panel.toursUrl" target="_blank" rel="noopener" class="panel-tours">
@@ -102,12 +112,15 @@
       </template>
 
       <template v-else-if="panel.kind === 'operators'">
+        <p v-if="panel.hiddenByFilter" class="panel-empty">
+          The filter on the map hides {{ panel.hiddenByFilter === 1 ? '1 operator' : `${panel.hiddenByFilter} operators` }}.
+        </p>
         <section v-for="group in panel.groups" :key="group.slug" class="operator-group" :aria-labelledby="`group-${group.slug}`">
           <h3 :id="`group-${group.slug}`" class="panel-subheading">{{ group.name }}</h3>
           <p v-if="groupLine(group)" class="operator-group-line">{{ groupLine(group) }}</p>
           <ul class="operator-list">
             <li v-for="o in group.operators" :key="o.slug">
-              <NuxtLink :to="`/operator/${encodeURIComponent(o.slug)}`" class="operator-row">
+              <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(o.slug)}`)" class="operator-row">
                 <span class="operator-swatch" :style="{ backgroundColor: o.colour }" aria-hidden="true" />
                 <span class="operator-name">{{ o.title }}</span>
                 <span class="operator-count">{{ routeCount(o.routeCount) }}</span>
@@ -117,7 +130,7 @@
         </section>
       </template>
 
-      <NuxtLink v-else to="/" class="panel-tours">Go to the map</NuxtLink>
+      <NuxtLink v-else :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
     </div>
   </section>
 </template>
@@ -149,16 +162,19 @@ const headingText = computed(() => {
 
 /**
  * A service type's season and pre-booking line, as the printed map words it:
- * "All year, without pre-booking". Says nothing about pre-booking while the
- * service type has no season and no pre-booking set.
+ * "All year, without pre-booking", the season alone when pre-booking is not
+ * stated, nothing when neither is.
  */
 function groupLine(group: OperatorGroup): string {
   const parts = [group.season.trim()].filter(Boolean)
-  if (group.prebooking) parts.push('with pre-booking')
-  else if (parts.length) parts.push('without pre-booking')
+  if (group.prebooking) parts.push(`${group.prebooking} pre-booking`)
   const line = parts.join(', ')
   return line.charAt(0).toUpperCase() + line.slice(1)
 }
+
+// Moving between selections keeps the map's mode filter, which lives in the address.
+const route = useRoute()
+const keepFilter = (path: string) => ({ path, query: route.query.modes ? { modes: route.query.modes } : {} })
 
 const routeCount = (n: number) => n === 0 ? 'No routes' : n === 1 ? '1 route' : `${n} routes`
 
@@ -578,7 +594,7 @@ function onHandleClick() {
   line-height: var(--leading-snug);
 }
 
-.operator-group:first-child .panel-subheading,
+.operator-group:first-of-type .panel-subheading,
 .panel-body > .panel-subheading:first-child {
   margin-top: var(--space-3);
 }
