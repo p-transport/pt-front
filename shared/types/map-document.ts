@@ -69,6 +69,12 @@ export interface MapLabel {
   angle?: number
   /** Drawing: each line, for a label that runs over more than one line. */
   lines?: MapTextLine[]
+  /**
+   * Set by hand: how far the label is moved from where the drawing sets it,
+   * where the open fonts' widths would make it collide (ticket 16). Applies to
+   * every line. Re-running the import keeps it.
+   */
+  offset?: Point
 }
 
 /** A place's mark on the map. */
@@ -141,6 +147,8 @@ export interface MapNote {
   lines?: MapTextLine[]
   /** Drawing: a box drawn behind the note. */
   box?: MapBox & { colour: string }
+  /** Set by hand: as on a label; the box moves with the note. */
+  offset?: Point
 }
 
 export interface MapDocument {

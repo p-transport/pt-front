@@ -100,7 +100,7 @@
       <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" fill="#ffffff" :style="fontStyle(badgeStyle)" font-size="10.76">{{ b.text }}</text>
     </g>
     <g v-for="(n, i) in document.notes" :key="`note-${i}`" data-kind="note" :data-index="i">
-      <rect v-if="n.box" :x="n.box.x" :y="n.box.y" :width="n.box.width" :height="n.box.height" :fill="n.box.colour" />
+      <rect v-if="n.box" :x="n.box.x + (n.offset?.x ?? 0)" :y="n.box.y + (n.offset?.y ?? 0)" :width="n.box.width" :height="n.box.height" :fill="n.box.colour" />
       <text v-for="(l, j) in linesOf(n)" :key="j" v-bind="textAttrs(n, l)">{{ l.text }}</text>
     </g>
     <component
@@ -155,6 +155,7 @@ export interface MapActivation {
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import type { MapBox, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapTextLine, Point, TextStyle } from '~~/shared/types/map-document'
+import { MAP_FONT_STAND_INS, standInFor } from '~~/shared/utils/map-fonts'
 
 const props = defineProps<{
   document: MapDocument
@@ -262,9 +263,10 @@ function ringOf(p: MapPlace) {
     const size = p.label.style.size
     const width = Math.max(...lines.map(l => l.text.length)) * size * (p.label.style.condensed ? 0.42 : 0.52)
     const start = p.label.alignment === 'start' ? 0 : p.label.alignment === 'middle' ? width / 2 : width
-    const top = Math.min(...lines.map(l => l.position.y)) - size * 0.8
-    const bottom = Math.max(...lines.map(l => l.position.y)) + size * 0.25
-    box = { x: p.label.position.x - start, y: top, width, height: bottom - top }
+    const offset = p.label.offset ?? { x: 0, y: 0 }
+    const top = Math.min(...lines.map(l => l.position.y)) + offset.y - size * 0.8
+    const bottom = Math.max(...lines.map(l => l.position.y)) + offset.y + size * 0.25
+    box = { x: p.label.position.x + offset.x - start, y: top, width, height: bottom - top }
   }
   const width = box.width + pad * 2
   const height = box.height + pad * 2
@@ -280,23 +282,22 @@ const linesOf = (t: MapLabel | MapNote): MapTextLine[] => t.lines ?? [{ text: t.
 
 const badgeStyle: TextStyle = { font: 'Myriad Pro', size: 10.76, weight: '700', italic: false, colour: '#ffffff' }
 
-// Stand-in open fonts for the source cuts (spec, "Fonts"); locked in ticket 16.
+// Each source cut is drawn in its open stand-in (shared/utils/map-fonts.ts).
 function fontStyle(style: TextStyle) {
-  const family = style.font === 'Franklin Gothic'
-    ? 'var(--font-map-franklin)'
-    : style.condensed ? 'var(--font-map-condensed)' : 'var(--font-map)'
+  const standIn = standInFor(style) ?? MAP_FONT_STAND_INS['Myriad Pro Regular']!
   return {
-    fontFamily: family,
-    fontWeight: style.weight,
-    fontStyle: style.italic ? 'italic' : 'normal',
-    fontStretch: style.condensed ? 'var(--font-map-condensed-stretch)' : '100%',
+    fontFamily: standIn.family,
+    fontWeight: standIn.weight,
+    fontStyle: standIn.italic ? 'italic' : 'normal',
+    fontStretch: standIn.stretch,
   }
 }
 
 function textAttrs(t: MapLabel | MapNote, line: MapTextLine) {
   const style = line.style ?? t.style
+  const offset = t.offset ?? { x: 0, y: 0 }
   return {
-    'transform': `translate(${line.position.x} ${line.position.y}) rotate(${t.angle ?? 0}) scale(${style.scaleX ?? 1} 1)`,
+    'transform': `translate(${line.position.x + offset.x} ${line.position.y + offset.y}) rotate(${t.angle ?? 0}) scale(${style.scaleX ?? 1} 1)`,
     'text-anchor': t.alignment,
     'fill': style.colour,
     'font-size': style.size,
