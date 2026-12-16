@@ -2150,7 +2150,11 @@
               "y": 332.4
             }
           }
-        ]
+        ],
+        "offset": {
+          "x": -2.2,
+          "y": 0
+        }
       },
       "symbol": {
         "kind": "stop",
@@ -4175,7 +4179,11 @@
               "y": 400.93
             }
           }
-        ]
+        ],
+        "offset": {
+          "x": 2.12,
+          "y": -2.12
+        }
       },
       "symbol": {
         "kind": "stop",
@@ -4782,6 +4790,10 @@
           "italic": false,
           "colour": "#0c0c0c",
           "condensed": true
+        },
+        "offset": {
+          "x": -2.5,
+          "y": 0
         }
       },
       "symbol": {
@@ -5075,6 +5087,10 @@
           "italic": false,
           "colour": "#0c0c0c",
           "scaleX": 0.8
+        },
+        "offset": {
+          "x": -1.7,
+          "y": 0
         }
       },
       "symbol": {
@@ -5347,6 +5363,10 @@
           "italic": false,
           "colour": "#0c0c0c",
           "condensed": true
+        },
+        "offset": {
+          "x": -2,
+          "y": 0
         }
       },
       "symbol": {
@@ -5585,7 +5605,11 @@
               "y": 324.59
             }
           }
-        ]
+        ],
+        "offset": {
+          "x": -1.7,
+          "y": 0
+        }
       },
       "symbol": {
         "kind": "stop",
@@ -6604,7 +6628,11 @@
               "y": 363.03
             }
           }
-        ]
+        ],
+        "offset": {
+          "x": -2.5,
+          "y": 0
+        }
       },
       "symbol": {
         "kind": "stop",
@@ -8565,6 +8593,10 @@
         "colour": "#0c0c0c",
         "scaleX": 0.8,
         "letterSpacing": 0.07
+      },
+      "offset": {
+        "x": -3,
+        "y": 0
       }
     },
     {
@@ -8737,7 +8769,11 @@
             "y": 858.86
           }
         }
-      ]
+      ],
+      "offset": {
+        "x": 2.5,
+        "y": 0
+      }
     },
     {
       "text": "(Winter\nonly)",
