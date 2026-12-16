@@ -52,18 +52,18 @@
 
     <div class="panel-body">
       <template v-if="panel.kind === 'operator'">
-        <div v-if="panel.logo || panel.description || panel.phone || panel.website" class="operator-details">
+        <div v-if="panel.logo || panel.description || panel.phone || safeUrl(panel.website)" class="operator-details">
           <img v-if="panel.logo" :src="panel.logo" alt="" class="operator-logo">
           <p v-if="panel.description" class="operator-description">{{ panel.description }}</p>
-          <ul v-if="panel.phone || panel.website" class="operator-contact">
+          <ul v-if="panel.phone || safeUrl(panel.website)" class="operator-contact">
             <li v-if="panel.phone">
               <a :href="`tel:${panel.phone.replace(/[^\d+]/g, '')}`" class="operator-contact-link">
                 <Phone :size="16" aria-hidden="true" />
                 {{ panel.phone }}
               </a>
             </li>
-            <li v-if="panel.website">
-              <a :href="panel.website" target="_blank" rel="noopener" class="operator-contact-link">
+            <li v-if="safeUrl(panel.website)">
+              <a :href="safeUrl(panel.website) ?? undefined" target="_blank" rel="noopener" class="operator-contact-link">
                 <Globe :size="16" aria-hidden="true" />
                 Website<span class="sr-only"> of {{ panel.title }} (opens in a new tab)</span>
                 <ExternalLink :size="14" aria-hidden="true" />
@@ -92,12 +92,12 @@
             <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(panel.operator.slug)}`)" class="route-operator">{{ panel.operator.title }}</NuxtLink>
           </template>
         </p>
-        <div v-if="panel.bookingUrl || panel.operatorWebsite" class="route-actions">
-          <a v-if="panel.bookingUrl" :href="panel.bookingUrl" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
+        <div v-if="safeUrl(panel.bookingUrl) || safeUrl(panel.operatorWebsite)" class="route-actions">
+          <a v-if="safeUrl(panel.bookingUrl)" :href="safeUrl(panel.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
             Book now<span class="sr-only"> (opens in a new tab)</span>
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
-          <a v-if="panel.operatorWebsite" :href="panel.operatorWebsite" target="_blank" rel="noopener" class="operator-contact-link">
+          <a v-if="safeUrl(panel.operatorWebsite)" :href="safeUrl(panel.operatorWebsite) ?? undefined" target="_blank" rel="noopener" class="operator-contact-link">
             <Globe :size="16" aria-hidden="true" />
             Website<span class="sr-only"> of {{ panel.operator?.title ?? 'the operator' }} (opens in a new tab)</span>
             <ExternalLink :size="14" aria-hidden="true" />
@@ -106,7 +106,7 @@
         <p v-if="panel.hiddenByFilter" class="panel-empty">The filter on the map hides this route.</p>
         <h3 class="panel-subheading">Places in order</h3>
         <ol v-if="panel.places.length" class="route-places">
-          <li v-for="p in panel.places" :key="p.slug">
+          <li v-for="(p, i) in panel.places" :key="i">
             <NuxtLink :to="keepFilter(`/place/${encodeURIComponent(p.slug)}`)" class="route-place">{{ p.title }}</NuxtLink>
           </li>
         </ol>
@@ -136,7 +136,7 @@
                 </template>
               </p>
             </div>
-            <a v-if="r.bookingUrl" :href="r.bookingUrl" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: r.slug })">
+            <a v-if="safeUrl(r.bookingUrl)" :href="safeUrl(r.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: r.slug })">
               Book now<span class="sr-only"> on {{ r.number ? `route ${r.number}` : `${r.start} – ${r.end}` }} (opens in a new tab)</span>
               <ExternalLink :size="14" aria-hidden="true" />
             </a>
@@ -158,7 +158,7 @@
         </p>
         <p v-else class="panel-empty">{{ panel.kind === 'place' ? 'No scheduled routes stop here.' : 'No routes listed.' }}</p>
 
-        <a v-if="panel.kind === 'place' && panel.toursUrl" :href="panel.toursUrl" target="_blank" rel="noopener" class="panel-tours">
+        <a v-if="panel.kind === 'place' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
           Find tours around {{ panel.title }}<span class="sr-only"> (opens in a new tab)</span>
           <ExternalLink :size="16" aria-hidden="true" />
         </a>
@@ -196,6 +196,7 @@ import { ArrowLeft, ArrowRight, Bus, ExternalLink, Globe, Phone, Plane, Ship, X 
 import type { RouteMode } from '~~/shared/types/dataset'
 import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
+import { safeUrl } from '~~/shared/utils/safe-url'
 import AdSlot from '~/components/AdSlot.vue'
 
 const props = defineProps<{ panel: Panel }>()

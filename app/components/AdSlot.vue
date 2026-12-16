@@ -32,6 +32,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { ExternalLink, X } from '@lucide/vue'
 import { chooseAds } from '~~/shared/utils/ad-choice'
+import { safeUrl } from '~~/shared/utils/safe-url'
 import { useDataset } from '~/composables/useDataset'
 
 const props = defineProps<{ placement: 'map' | 'panel'; place: string | null; panel: boolean }>()
@@ -57,7 +58,8 @@ onMounted(() => {
 
 const ad = computed(() => ready.value
   ? chooseAds({
-      ads: dataset.value.ads,
+      // An ad whose link is not a web address is left out.
+      ads: dataset.value.ads.filter(a => safeUrl(a.link)),
       places: dataset.value.places,
       place: props.place,
       panel: props.panel,

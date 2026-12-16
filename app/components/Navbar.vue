@@ -1,5 +1,5 @@
 <template>
-  <header ref="header" class="nav" @keydown.esc="closeAll">
+  <header ref="header" class="nav" @keydown.esc="closeAll" @focusout="onHeaderFocusOut">
     <div class="nav-row">
       <NuxtLink to="/" class="nav-logo" aria-label="PublicTransport.is, the map" :aria-current="current('/')">
         <span class="nav-logo-short" aria-hidden="true">PT</span>
@@ -97,6 +97,7 @@
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { ChevronDown, ExternalLink, Menu, X } from '@lucide/vue'
 import { useDataset } from '~/composables/useDataset'
+import { safeUrl } from '~~/shared/utils/safe-url'
 import type { DatasetOptions } from '~~/shared/types/dataset'
 
 type PdfLink = DatasetOptions['pdfLinks'][number]
@@ -118,8 +119,11 @@ const pdfOpen = ref(false)
 // The info link and the PDF menu come from the dataset's options, so they
 // are in the generated HTML and follow the live refresh.
 const dataset = useDataset()
-const infoLink = computed(() => (dataset.value.options.infoLink.url ? dataset.value.options.infoLink : null))
-const pdfLinks = computed(() => dataset.value.options.pdfLinks)
+const infoLink = computed(() => {
+  const url = safeUrl(dataset.value.options.infoLink.url)
+  return url ? { ...dataset.value.options.infoLink, url } : null
+})
+const pdfLinks = computed(() => dataset.value.options.pdfLinks.filter(link => safeUrl(link.url)))
 const pdfTitle = computed(() => dataset.value.options.pdfHeading || 'PDF maps')
 
 function closeAll() {
@@ -138,6 +142,12 @@ function openPdf(link: PdfLink) {
 
 function onPdfFocusOut(event: FocusEvent) {
   if (!pdfMenu.value?.contains(event.relatedTarget as Node | null)) pdfOpen.value = false
+}
+
+// Focus leaving the header closes the phone menu, so it never covers the
+// control that has focus.
+function onHeaderFocusOut(event: FocusEvent) {
+  if (!header.value?.contains(event.relatedTarget as Node | null)) menuOpen.value = false
 }
 
 function onPointerDown(event: PointerEvent) {
