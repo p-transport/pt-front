@@ -1,5 +1,5 @@
 {
-  "version": "6bfa3e79114f",
+  "version": "b5243f597bff",
   "places": [
     {
       "slug": "265",
@@ -3010,8 +3010,8 @@
     {
       "slug": "airport-transfer",
       "title": "Book your airport transfer",
-      "text": "Flybus and Airport Direct between Keflavík Airport and Reykjavík",
-      "link": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22airport%20direct%22%20%22flybus%22",
+      "text": "Flybus between Keflavík Airport and Reykjavík",
+      "link": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22flybus%22",
       "image": null,
       "region": null,
       "place": null

@@ -157,8 +157,8 @@ function pt_dataset_ads( array $place_slugs, array $region_slugs ): array {
 const PT_AD_SEEDS = [
 	'airport-transfer' => [
 		'title' => 'Book your airport transfer',
-		'text'  => 'Flybus and Airport Direct between Keflavík Airport and Reykjavík',
-		'link'  => 'https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22airport%20direct%22%20%22flybus%22',
+		'text'  => 'Flybus between Keflavík Airport and Reykjavík',
+		'link'  => 'https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22flybus%22',
 	],
 ];
 
