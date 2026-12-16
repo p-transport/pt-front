@@ -35,7 +35,15 @@
 
     <header class="panel-head">
       <h2 id="panel-heading" ref="heading" tabindex="-1" class="panel-heading">
-        {{ headingText }}
+        <template v-if="panel.kind === 'route'">
+          <span
+            v-if="panel.number"
+            class="route-badge route-badge--heading"
+            :style="{ backgroundColor: panel.colour, color: badgeTextColour(panel.colour) }"
+          ><span class="sr-only">Route </span>{{ panel.number }}</span>
+          {{ panel.start }} – {{ panel.end }}
+        </template>
+        <template v-else>{{ headingText }}</template>
       </h2>
       <button type="button" class="panel-close" aria-label="Close" @click="emit('close')">
         <X :size="20" aria-hidden="true" />
@@ -66,7 +74,46 @@
         <h3 class="panel-subheading">Routes</h3>
       </template>
 
-      <template v-if="panel.kind === 'place' || panel.kind === 'operator'">
+      <template v-if="panel.kind === 'route'">
+        <p class="route-meta route-meta--panel">
+          <span class="route-mode">
+            <component :is="modeIcon[panel.mode]" :size="16" aria-hidden="true" />
+            {{ modeLabel[panel.mode] }}
+          </span>
+          <template v-if="panel.oneWay">
+            <span aria-hidden="true">·</span>
+            <span class="route-mode">
+              <ArrowRight :size="16" aria-hidden="true" />
+              One-way
+            </span>
+          </template>
+          <template v-if="panel.operator">
+            <span aria-hidden="true">·</span>
+            <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(panel.operator.slug)}`)" class="route-operator">{{ panel.operator.title }}</NuxtLink>
+          </template>
+        </p>
+        <div v-if="panel.bookingUrl || panel.operatorWebsite" class="route-actions">
+          <a v-if="panel.bookingUrl" :href="panel.bookingUrl" target="_blank" rel="noopener" class="route-book">
+            Book now<span class="sr-only"> (opens in a new tab)</span>
+            <ExternalLink :size="14" aria-hidden="true" />
+          </a>
+          <a v-if="panel.operatorWebsite" :href="panel.operatorWebsite" target="_blank" rel="noopener" class="operator-contact-link">
+            <Globe :size="16" aria-hidden="true" />
+            Website<span class="sr-only"> of {{ panel.operator?.title ?? 'the operator' }} (opens in a new tab)</span>
+            <ExternalLink :size="14" aria-hidden="true" />
+          </a>
+        </div>
+        <p v-if="panel.hiddenByFilter" class="panel-empty">The filter on the map hides this route.</p>
+        <h3 class="panel-subheading">Places in order</h3>
+        <ol v-if="panel.places.length" class="route-places">
+          <li v-for="p in panel.places" :key="p.slug">
+            <NuxtLink :to="keepFilter(`/place/${encodeURIComponent(p.slug)}`)" class="route-place">{{ p.title }}</NuxtLink>
+          </li>
+        </ol>
+        <p v-else class="panel-empty">No places listed.</p>
+      </template>
+
+      <template v-if="panel.kind === 'place' || panel.kind === 'operator' || panel.kind === 'stretch'">
         <ul v-if="panel.routes.length" class="panel-routes" aria-label="Routes">
           <li v-for="r in panel.routes" :key="r.slug" class="route-row">
             <span
@@ -75,7 +122,9 @@
               :style="{ backgroundColor: r.colour, color: badgeTextColour(r.colour) }"
             >{{ r.number }}</span>
             <div class="route-text">
-              <p class="route-ends">{{ r.start }} – {{ r.end }}</p>
+              <p class="route-ends">
+                <NuxtLink :to="keepFilter(`/route/${encodeURIComponent(r.slug)}`)" class="route-link">{{ r.start }} – {{ r.end }}</NuxtLink>
+              </p>
               <p class="route-meta">
                 <span class="route-mode">
                   <component :is="modeIcon[r.mode]" :size="16" aria-hidden="true" />
@@ -94,7 +143,11 @@
           </li>
         </ul>
         <p v-else-if="panel.hiddenByFilter" class="panel-empty">
-          <template v-if="panel.kind === 'place'">
+          <template v-if="panel.kind === 'stretch'">
+            {{ panel.hiddenByFilter === 1 ? '1 route runs' : `${panel.hiddenByFilter} routes run` }} on this stretch, but the filter on the map hides
+            {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          </template>
+          <template v-else-if="panel.kind === 'place'">
             {{ panel.hiddenByFilter === 1 ? '1 route stops' : `${panel.hiddenByFilter} routes stop` }} here, but the filter on the map hides
             {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
           </template>
@@ -130,7 +183,7 @@
         </section>
       </template>
 
-      <NuxtLink v-else :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
+      <NuxtLink v-else-if="panel.kind === 'notFound'" :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
 
       <AdSlot class="panel-ad" placement="panel" :place="panel.kind === 'place' ? panel.slug : null" :panel="true" />
     </div>
@@ -139,7 +192,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { ArrowLeft, Bus, ExternalLink, Globe, Phone, Plane, Ship, X } from '@lucide/vue'
+import { ArrowLeft, ArrowRight, Bus, ExternalLink, Globe, Phone, Plane, Ship, X } from '@lucide/vue'
 import type { RouteMode } from '~~/shared/types/dataset'
 import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
@@ -158,6 +211,10 @@ const headingText = computed(() => {
       return props.panel.title
     case 'operators':
       return 'Operators'
+    case 'route':
+      return `${props.panel.start} – ${props.panel.end}`
+    case 'stretch':
+      return 'Routes on this stretch'
     case 'notFound':
       return "This page doesn't exist."
   }
@@ -530,6 +587,60 @@ function onHandleClick() {
 .operator-contact-link:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.route-link,
+.route-place {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border-strong);
+  text-underline-offset: 2px;
+}
+
+.route-link:hover,
+.route-place:hover {
+  text-decoration-color: currentColor;
+}
+
+.route-link:focus-visible,
+.route-place:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.route-badge--heading {
+  display: inline-block;
+  margin-right: var(--space-2);
+  vertical-align: 0.1em;
+  font-size: var(--text-sm);
+}
+
+.route-meta--panel {
+  margin-top: var(--space-2);
+}
+
+.route-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  margin-top: var(--space-3);
+}
+
+.route-places {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-places li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.route-place {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
 }
 
 .route-operator {

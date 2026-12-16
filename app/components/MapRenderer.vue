@@ -20,6 +20,13 @@
     name and address. Those places become links, reachable by keyboard in
     reading order (top to bottom, then left to right), with a ring that shows
     on keyboard focus and, for the page to style, on hover.
+  - `segmentLinks`: the lines that can be selected, each with its segment ids
+    (the first is the one its activation names), its accessible name and its
+    address. Each line gets a tap target wider than the drawn line, under the
+    places so a place wins where they overlap, and a link reachable by keyboard
+    after the places, in reading order. The segments of a line under a mouse
+    carry `data-hover="on"` and get a lighter casing. Without it, every
+    segment is a target of its own, as the tagging page needs.
 
   Emits `activate` with `{ kind, index }` when an element is clicked, where
   `index` is the element's position in its list in the document. A place
@@ -31,6 +38,8 @@
     :viewBox="`${shown.x} ${shown.y} ${shown.width} ${shown.height}`"
     preserveAspectRatio="xMidYMid meet"
     @click="onClick"
+    @pointerover="onPointerOver"
+    @pointerout="onPointerOut"
   >
     <image
       :href="document.background"
@@ -47,17 +56,33 @@
         :data-index="i"
         :data-highlight="highlightOf(segmentSet, s.id)"
         :data-filtered="filteredOf(dimmedSegmentSet, s.id)"
+        :data-hover="hoveredSegments.has(s.id) ? 'on' : undefined"
         :d="s.geometry"
         :stroke="s.style.colour"
         :stroke-width="s.style.width"
         :stroke-dasharray="s.style.dash?.join(' ')"
       />
     </g>
-    <g v-if="cased.length" class="map-casing" fill="none" aria-hidden="true">
+    <g v-if="cased.length || hoverCased.length" class="map-casing" fill="none" aria-hidden="true">
+      <template v-for="s in hoverCased" :key="`hover-${s.id}`">
+        <path class="map-casing-hover" :d="s.geometry" stroke="#ffffff" :stroke-width="s.style.width + CASING * 2" stroke-linecap="round" stroke-linejoin="round" />
+        <path :d="s.geometry" :stroke="s.style.colour" :stroke-width="s.style.width" :stroke-dasharray="s.style.dash?.join(' ')" />
+      </template>
       <template v-for="s in cased" :key="s.id">
         <path :d="s.geometry" stroke="#ffffff" :stroke-width="s.style.width + CASING * 2" stroke-linecap="round" stroke-linejoin="round" />
         <path :d="s.geometry" :stroke="s.style.colour" :stroke-width="s.style.width" :stroke-dasharray="s.style.dash?.join(' ')" />
       </template>
+    </g>
+    <g v-if="lines.length" class="map-hits" aria-hidden="true">
+      <path
+        v-for="(l, i) in lines"
+        :key="l.id"
+        class="map-hit"
+        data-kind="segment"
+        :data-index="l.index"
+        :data-line="i"
+        :d="l.geometry"
+      />
     </g>
     <g v-for="(s, i) in document.symbols" :key="`symbol-${i}`" data-kind="symbol" :data-index="i" :data-highlight="s.route ? highlightOf(routeSet, s.route) : highlightOf(routeSet, '')" :data-filtered="s.route ? filteredOf(dimmedRouteSet, s.route) : undefined">
       <path
@@ -102,6 +127,18 @@
         <text v-for="(l, j) in linesOf(p.label)" :key="`l${j}`" v-bind="textAttrs(p.label, l)">{{ l.text }}</text>
       </template>
     </component>
+    <a
+      v-for="l in linesInOrder"
+      :key="`line-${l.id}`"
+      class="map-line-link"
+      data-kind="segment"
+      :data-index="l.index"
+      :data-line-id="l.id"
+      :href="l.href"
+      :aria-label="l.name"
+    >
+      <path class="map-line-focus" :d="l.geometry" aria-hidden="true" />
+    </a>
   </svg>
 </template>
 
@@ -116,7 +153,7 @@ export interface MapActivation {
 </script>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import type { MapBox, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapTextLine, Point, TextStyle } from '~~/shared/types/map-document'
 
 const props = defineProps<{
@@ -125,6 +162,7 @@ const props = defineProps<{
   highlight?: { segments?: string[], places?: string[], routes?: string[] }
   dimmed?: { segments?: string[], routes?: string[] }
   placeLinks?: Record<string, { name: string, href: string }>
+  segmentLinks?: { segments: string[], name: string, href: string }[]
 }>()
 
 const emit = defineEmits<{ activate: [activation: MapActivation] }>()
@@ -141,6 +179,46 @@ const highlighting = computed(() => segmentSet.value.size > 0 || placeSet.value.
 /** Width of the white casing on each side of a highlighted segment, in drawing units. */
 const CASING = 1.5
 const cased = computed(() => props.document.segments.filter(s => segmentSet.value.has(s.id)))
+
+/** The selectable lines, each with its segments' paths joined into one. */
+const lines = computed(() => {
+  const segments = new Map(props.document.segments.map((s, i) => [s.id, { s, i }]))
+  return (props.segmentLinks ?? []).map((link) => {
+    const members = link.segments.map(id => segments.get(id)).filter(m => m !== undefined)
+    return {
+      ...link,
+      id: link.segments[0] ?? '',
+      index: members[0]?.i ?? -1,
+      geometry: members.map(m => m.s.geometry).join(' '),
+    }
+  }).filter(l => l.index >= 0)
+})
+
+/** Lines in reading order by the middle of each, after the places. */
+const linesInOrder = computed(() => {
+  const band = 24
+  const middle = (d: string): Point => {
+    const box = pathBox(d) ?? { x: 0, y: 0, width: 0, height: 0 }
+    return { x: box.x + box.width / 2, y: box.y + box.height / 2 }
+  }
+  return lines.value
+    .map(l => ({ ...l, middle: middle(l.geometry) }))
+    .sort((a, b) => Math.floor(a.middle.y / band) - Math.floor(b.middle.y / band) || a.middle.x - b.middle.x)
+})
+
+// Hover, for a mouse only: touch has no hover.
+const hoveredLine = ref<number | null>(null)
+const hoveredSegments = computed(() => new Set(hoveredLine.value === null ? [] : lines.value[hoveredLine.value]?.segments ?? []))
+const hoverCased = computed(() => props.document.segments.filter(s => hoveredSegments.value.has(s.id) && !segmentSet.value.has(s.id)))
+
+function onPointerOver(event: PointerEvent) {
+  const hit = (event.target as Element).closest('.map-hit')
+  hoveredLine.value = hit && event.pointerType === 'mouse' ? Number(hit.getAttribute('data-line')) : null
+}
+
+function onPointerOut(event: PointerEvent) {
+  if ((event.target as Element).closest('.map-hit')) hoveredLine.value = null
+}
 
 const anchorOf = (p: MapPlace): Point => p.symbol?.position ?? p.label.position
 /** Places in reading order, so the keyboard reaches them top to bottom, then left to right. */
@@ -227,9 +305,32 @@ function textAttrs(t: MapLabel | MapNote, line: MapTextLine) {
   }
 }
 
+/**
+ * Lines' tap targets are wider than the lines and overlap where lines run
+ * close together: of the targets under the pointer, the nearest line wins.
+ */
+function nearestHit(event: MouseEvent, fallback: Element): Element {
+  const hits = document.elementsFromPoint(event.clientX, event.clientY)
+    .filter((e): e is SVGPathElement => e instanceof SVGPathElement && e.classList.contains('map-hit'))
+  const matrix = hits[0]?.getScreenCTM()?.inverse()
+  if (hits.length < 2 || !matrix) return fallback
+  const at = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix)
+  const distance = (path: SVGPathElement) => {
+    const length = path.getTotalLength()
+    let best = Infinity
+    for (let d = 0; d <= length; d += 1) {
+      const p = path.getPointAtLength(d)
+      best = Math.min(best, Math.hypot(p.x - at.x, p.y - at.y))
+    }
+    return best
+  }
+  return hits.map(h => ({ h, d: distance(h) })).sort((a, b) => a.d - b.d)[0]!.h
+}
+
 function onClick(event: MouseEvent) {
-  const el = (event.target as Element).closest('[data-kind]')
+  let el = (event.target as Element).closest('[data-kind]')
   if (!el) return
+  if (el.classList.contains('map-hit')) el = nearestHit(event, el)
   // Let a modified click on a place link open it as a link (new tab, window).
   if (el.tagName === 'a' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return
   event.preventDefault()
@@ -244,6 +345,48 @@ function onClick(event: MouseEvent) {
 
 .map-casing {
   pointer-events: none;
+}
+
+/* Hover is the lighter version of the selection's casing. */
+.map-casing-hover {
+  opacity: 0.6;
+}
+
+/* A line's tap target: wide enough for a finger at any zoom, drawn under the
+   places so a place wins where they overlap. */
+.map-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 24px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  pointer-events: stroke;
+  cursor: pointer;
+}
+
+/* A place link catches taps over its whole ring, above the lines' targets. */
+a[data-kind='place'] > .map-ring {
+  pointer-events: all;
+}
+
+.map-line-link {
+  outline: none;
+  pointer-events: none;
+}
+
+.map-line-focus {
+  fill: none;
+  stroke: var(--color-focus);
+  stroke-width: 4px;
+  stroke-dasharray: 6 3;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 1px #ffffff);
+}
+
+.map-line-link:focus-visible > .map-line-focus {
+  opacity: 1;
 }
 
 /* The ring: near-black on a white halo, so it reads on the map's colours. */

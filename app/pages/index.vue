@@ -16,11 +16,12 @@
         :highlight="selected.highlight"
         :dimmed="selected.dimmed"
         :place-links="placeLinks"
+        :segment-links="segmentLinks"
         class="map-drawing"
         @activate="onActivate"
       />
     </div>
-    <p id="map-keys" class="sr-only">Use the arrow keys to pan and plus and minus to zoom. Press Tab to move between places.</p>
+    <p id="map-keys" class="sr-only">Use the arrow keys to pan and plus and minus to zoom. Press Tab to move between places, then between route lines.</p>
 
     <div class="map-controls">
       <button type="button" class="map-button map-button--text" @click="showWholeMap">
@@ -62,12 +63,14 @@ import SelectionPanel from '~/components/SelectionPanel.vue'
 import { usePanZoom } from '~/composables/usePanZoom'
 import { useDataset } from '~/composables/useDataset'
 import type { MapDocument } from '~~/shared/types/map-document'
-import { modeFilterValue, parseModeFilter, selectionView, type FilterChoice, type Selection } from '~~/shared/utils/selection'
+import { mapLines, modeFilterValue, parseModeFilter, segmentSelection, selectionView, type FilterChoice, type Selection } from '~~/shared/utils/selection'
 import mapDocument from '~~/data/map-document.json'
 
 // One page for the map and every selection on it, so the map, its view and
 // focus survive a change of selection. The address is the selection.
-definePageMeta({ alias: ['/place/:slug', '/operators', '/operator/:slug'], key: 'map' })
+// A stretch shared by several routes has no address of its own in the spec:
+// it is `/?stretch={segment id}`, so back, reload and a shared link keep it.
+definePageMeta({ alias: ['/place/:slug', '/route/:slug', '/operators', '/operator/:slug'], key: 'map' })
 
 const doc = mapDocument as MapDocument
 const dataset = useDataset()
@@ -78,6 +81,9 @@ const selection = computed<Selection>(() => {
   const slug = route.params.slug
   if (/^\/operators\/?$/.test(route.path)) return { kind: 'operators' }
   if (typeof slug === 'string' && slug && route.path.startsWith('/operator/')) return { kind: 'operator', slug }
+  if (typeof slug === 'string' && slug && route.path.startsWith('/route/')) return { kind: 'route', slug }
+  const stretch = Array.isArray(route.query.stretch) ? route.query.stretch[0] : route.query.stretch
+  if (!slug && typeof stretch === 'string' && stretch) return { kind: 'stretch', segment: stretch }
   return typeof slug === 'string' && slug ? { kind: 'place', slug } : { kind: 'none' }
 })
 // The filter is in the address, so a reload or a shared link keeps it.
@@ -98,24 +104,76 @@ const placeHref = (slug: string) => withFilter(`/place/${encodeURIComponent(slug
 const placeLinks = computed(() =>
   Object.fromEntries(dataset.value.places.map(p => [p.slug, { name: p.title, href: placeHref(p.slug) }])))
 
-useHead(() => ({
-  title: selected.value.panel?.kind === 'place' || selected.value.panel?.kind === 'operator'
-    ? `${selected.value.panel.title} | PublicTransport.is`
-    : selected.value.panel?.kind === 'operators' ? 'Operators | PublicTransport.is' : undefined,
+/** The address of a selection made on the map. */
+function selectionHref(target: Selection): string {
+  if (target.kind === 'route') return withFilter(`/route/${encodeURIComponent(target.slug)}`)
+  if (target.kind !== 'stretch') return withFilter('/')
+  const value = modeFilterValue(filter.value)
+  return `/?stretch=${encodeURIComponent(target.segment)}${value ? `&modes=${value}` : ''}`
+}
+
+// Each line the traveller can tap, named by the routes on it. A stub at the
+// end of a dashed line is part of that line, not a target of its own.
+const lines = mapLines(doc)
+const routeName = (slug: string) => {
+  const r = dataset.value.routes.find(x => x.slug === slug)
+  return r ? `${r.number ? `${r.number} ` : ''}${r.start} – ${r.end}` : null
+}
+const segmentLinks = computed(() => lines.map((line) => {
+  const names = line.routes.map(routeName).filter(n => n !== null)
+  const name = names.length === 1
+    ? `Route ${names[0]}`
+    : `Stretch with ${names.length} routes: ${names.join('; ')}`
+  return { segments: line.segments, name, href: selectionHref(segmentSelection(dataset.value, doc, line.id, filter.value)) }
 }))
 
+const pageTitle = computed(() => {
+  const panel = selected.value.panel
+  switch (panel?.kind) {
+    case 'place':
+    case 'operator':
+      return panel.title
+    case 'route':
+      return `${panel.number ? `${panel.number} ` : ''}${panel.start} – ${panel.end}`
+    case 'stretch':
+      return 'Routes on this stretch'
+    case 'operators':
+      return 'Operators'
+    default:
+      return undefined
+  }
+})
+useHead(() => ({ title: pageTitle.value ? `${pageTitle.value} | PublicTransport.is` : undefined }))
+
 function onActivate(activation: MapActivation) {
+  if (activation.kind === 'segment') {
+    const id = doc.segments[activation.index]?.id
+    const target = id ? segmentSelection(dataset.value, doc, id, filter.value) : null
+    if (target && target.kind !== 'none') router.push(selectionHref(target))
+    return
+  }
+  if (activation.kind === 'badge') {
+    const slug = doc.routeBadges[activation.index]?.route
+    if (slug && dataset.value.routes.some(r => r.slug === slug)) router.push(selectionHref({ kind: 'route', slug }))
+    return
+  }
   if (activation.kind !== 'place') return
   const slug = doc.places[activation.index]?.slug
   if (slug && placeLinks.value[slug]) router.push(placeHref(slug))
 }
 
 function clearSelection() {
-  const slug = selection.value.kind === 'place' ? selection.value.slug : null
+  const current = selection.value
+  const line = current.kind === 'stretch' ? lines.find(l => l.segments.includes(current.segment))?.id : undefined
   router.push(withFilter('/'))
   // Back to where the selection was made.
   nextTick(() => {
-    const link = slug ? viewport.value?.querySelector<HTMLElement>(`[data-slug="${CSS.escape(slug)}"]`) : null
+    const selector = current.kind === 'place'
+      ? `[data-slug="${CSS.escape(current.slug)}"]`
+      : line
+        ? `[data-line-id="${CSS.escape(line)}"]`
+        : current.kind === 'route' ? `.map-line-link[href="${CSS.escape(selectionHref(current))}"]` : null
+    const link = selector ? viewport.value?.querySelector<HTMLElement>(selector) : null
     ;(link ?? viewport.value)?.focus({ preventScroll: true })
   })
 }
@@ -151,19 +209,36 @@ const { view, zoomIn, zoomOut, showWholeMap, reveal, isWholeMap, isMaxZoom } = u
 
 const panel = ref<InstanceType<typeof SelectionPanel> | null>(null)
 
-/** A place reached by keyboard is brought into view. */
-function onPlaceFocus(e: FocusEvent) {
-  const slug = (e.target as Element).getAttribute('data-slug')
-  const place = slug ? doc.places.find(p => p.slug === slug) : undefined
-  if (place && (e.target as Element).matches(':focus-visible')) reveal(place.symbol?.position ?? place.label.position)
+/** The middle of a segment's path, for bringing a line into view. */
+function segmentMiddle(index: number) {
+  const n = (doc.segments[index]?.geometry.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) ?? []).map(Number)
+  const xs = n.filter((_, i) => i % 2 === 0)
+  const ys = n.filter((_, i) => i % 2 === 1)
+  return xs.length ? { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 } : null
 }
 
-/** Keeps the selected place, or the middle of an operator's places, in sight. */
+/** A place or a line reached by keyboard is brought into view. */
+function onPlaceFocus(e: FocusEvent) {
+  const target = e.target as Element
+  if (!target.matches(':focus-visible')) return
+  const slug = target.getAttribute('data-slug')
+  const place = slug ? doc.places.find(p => p.slug === slug) : undefined
+  if (place) return reveal(place.symbol?.position ?? place.label.position)
+  const middle = target.getAttribute('data-kind') === 'segment' ? segmentMiddle(Number(target.getAttribute('data-index'))) : null
+  if (middle) reveal(middle)
+}
+
+/** Keeps the selected place, the middle of a route's or an operator's places, or a stretch in sight. */
 function revealSelection(instant = false) {
   const panel = selected.value.panel
+  if (panel?.kind === 'stretch') {
+    const middle = segmentMiddle(doc.segments.findIndex(s => s.id === panel.segment))
+    if (middle) reveal(middle, { instant })
+    return
+  }
   const slugs = panel?.kind === 'operator'
     ? dataset.value.routes.filter(r => r.operatorSlug === panel.slug).flatMap(r => r.placeSlugs)
-    : selected.value.highlight.places.slice(0, 1)
+    : panel?.kind === 'route' ? panel.places.map(p => p.slug) : selected.value.highlight.places.slice(0, 1)
   const points = doc.places.filter(p => slugs.includes(p.slug)).map(p => p.symbol?.position ?? p.label.position)
   if (!points.length) return
   reveal({
@@ -173,7 +248,7 @@ function revealSelection(instant = false) {
 }
 
 // Opening a selection moves focus to the panel heading.
-watch(() => route.path, async () => {
+watch(() => JSON.stringify(selection.value), async () => {
   await nextTick()
   if (selected.value.panel) panel.value?.focusHeading()
   // After the map has taken its new size beside or above the panel.
