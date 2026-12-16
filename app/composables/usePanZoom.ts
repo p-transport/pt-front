@@ -162,6 +162,14 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     else go(to)
   }
 
+  /** Glide to show `area` (drawing coordinates) whole, with `margin` as a share of its size on each side. */
+  function showArea(area: MapBox, margin = 0.1) {
+    const width = Math.max(area.width * (1 + margin * 2), 1)
+    const height = Math.max(area.height * (1 + margin * 2), 1)
+    const zoom = Math.min(size.value.width / width, size.value.height / height) / fit()
+    go({ center: { x: area.x + area.width / 2, y: area.y + area.height / 2 }, zoom })
+  }
+
   const isWholeMap = computed(() => state.value.zoom <= 1)
   const isMaxZoom = computed(() => state.value.zoom >= MAX_ZOOM)
 
@@ -353,5 +361,5 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     el.removeEventListener('keydown', onKeyDown)
   })
 
-  return { view, zoomIn, zoomOut, showWholeMap, reveal, isWholeMap, isMaxZoom }
+  return { view, zoomIn, zoomOut, showWholeMap, showArea, reveal, isWholeMap, isMaxZoom }
 }
