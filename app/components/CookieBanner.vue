@@ -19,7 +19,7 @@
 
     <Transition name="cookie-slide">
       <NuxtLink v-if="!visible && settled" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
-        <span class="material-icons" style="font-size:18px;color:#8B5E3C;">cookie</span>
+        <Cookie :size="18" aria-hidden="true" />
       </NuxtLink>
     </Transition>
   </Teleport>
@@ -27,11 +27,13 @@
 
 <script>
 import { ref, onMounted } from 'vue'
+import { Cookie } from '@lucide/vue'
 
 const STORAGE_KEY = 'cookie_consent'
 
 export default {
   name: 'CookieBanner',
+  components: { Cookie },
   setup() {
     const visible = ref(false)
     const settled = ref(false) // true once a choice has been stored
@@ -65,34 +67,33 @@ export default {
 <style scoped>
 .cookie-banner {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  width: calc(100% - 32px);
-  max-width: 760px;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 1.25rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
-  padding: 16px 20px;
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 47.5rem;
+  max-height: calc(100dvh - 2 * var(--space-5));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
 }
 
 .cookie-inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
 .cookie-text {
   flex: 1;
-  min-width: 200px;
-  font-size: 0.875rem;
-  color: #374151;
-  line-height: 1.5;
+  min-width: 12.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
 }
 
 .cookie-text p {
@@ -100,107 +101,103 @@ export default {
 }
 
 .cookie-link {
-  color: #0066cc;
+  color: var(--color-text);
   text-decoration: underline;
+  text-underline-offset: 0.15em;
   white-space: nowrap;
 }
 
 .cookie-link:hover {
-  color: #0052a3;
+  text-decoration-thickness: 2px;
 }
 
 .cookie-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-shrink: 0;
   flex-wrap: wrap;
 }
 
-.btn-reject {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 500;
+.btn-reject,
+.btn-accept {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background: transparent;
-  color: #374151;
-  transition: background 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.btn-reject {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
 }
 
 .btn-reject:hover {
-  background: rgba(0, 0, 0, 0.06);
-  color: #111827;
+  background: var(--color-surface-hover);
 }
 
 .btn-accept {
-  padding: 8px 20px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  border: none;
-  background: #0066cc;
-  color: #fff;
-  transition: background 0.2s ease;
-  white-space: nowrap;
+  color: var(--color-on-action);
+  background: var(--color-action);
+  border: 1px solid var(--color-action);
 }
 
 .btn-accept:hover {
-  background: #0052a3;
+  background: var(--color-action-hover);
 }
 
 /* Persistent cookie settings button */
 .cookie-settings-btn {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
   z-index: 1000;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  line-height: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-menu);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 
 .cookie-settings-btn:hover {
-  transform: scale(1.12);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+  color: var(--color-text);
+  background: var(--color-surface-hover);
 }
 
-@media (max-width: 480px) {
-  .cookie-settings-btn {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    left: 16px;
-  }
-}
-
-/* Slide up / down transition */
+/* Slides up a few pixels and fades; under reduced motion it only fades */
 .cookie-slide-enter-active,
 .cookie-slide-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
 }
 
 .cookie-slide-enter-from,
 .cookie-slide-leave-to {
   opacity: 0;
-  transform: translateX(-50%) translateY(16px);
+}
+
+.cookie-banner.cookie-slide-enter-from,
+.cookie-banner.cookie-slide-leave-to {
+  transform: translateX(-50%) translateY(calc(2 * var(--motion-shift)));
 }
 
 @media (max-width: 480px) {
   .cookie-banner {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cookie-settings-btn {
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
   }
 
   .cookie-inner {

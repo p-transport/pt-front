@@ -36,7 +36,7 @@
                     <h1 class="text-2xl font-bold text-gray-900">{{ title }}</h1>
                   </div>
                   <button class="absolute top-5 right-5 w-11 h-11 rounded-full flex items-center justify-center text-gray-400 hover:text-gray-700 transition-colors modal-close-btn pointer-events-auto" @click="modalShow = false">
-                    <span class="material-icons" style="font-size: 26px;">close</span>
+                    <X :size="26" aria-hidden="true" />
                   </button>
                 </div>
 
@@ -60,11 +60,11 @@
                               <div class="flex items-start">
                                 <div class="mr-3">
                                   <span class="routeno" :style="'background-color: '+route.provider_color">
-                                    <i v-if="route.ferry" class="material-icons md-18">directions_boat</i>
-                                    <i v-else-if="route.carferry" class="material-icons md-18">directions_boat</i>
-                                    <i v-else-if="route.flight" class="material-icons md-18">flight</i>
+                                    <Ship v-if="route.ferry" class="routeno-icon" :size="18" aria-hidden="true" />
+                                    <Ship v-else-if="route.carferry" class="routeno-icon" :size="18" aria-hidden="true" />
+                                    <Plane v-else-if="route.flight" class="routeno-icon" :size="18" aria-hidden="true" />
                                     <span v-else-if="route.number" :style="typeof route.number === 'string' && route.number.length === 3 ? { fontSize: '14px' } : null">{{ route.number }}</span>
-                                    <i v-else class="material-icons md-18">directions_bus</i>
+                                    <Bus v-else class="routeno-icon" :size="18" aria-hidden="true" />
                                   </span>
                                 </div>
                                 <div>
@@ -73,7 +73,7 @@
                                       <a :href="route.sales_url"
                                          @click="trackSalesClick('Route name', route.number, route.sales_url)"
                                          target="_blank"
-                                         class="hover:text-primary">
+                                         class="hover:underline">
                                         {{ route.destinations.start_point }} - {{ route.destinations.end_point }}
                                         <span v-if="route.oneway === false"> - {{ route.destinations.start_point }}</span>
                                       </a>
@@ -82,7 +82,7 @@
                                       <a :href="route.provider_url"
                                          @click="trackSalesClick('Provider link', route.provider_title, route.provider_url)"
                                          target="_blank"
-                                         class="hover:text-primary">
+                                         class="hover:underline">
                                         {{ route.destinations.start_point }} - {{ route.destinations.end_point }}
                                         <span v-if="route.oneway === false"> - {{ route.destinations.start_point }}</span>
                                       </a>
@@ -157,6 +157,7 @@ import axios from 'axios'
 import { ref, computed, watch, shallowRef, markRaw } from 'vue'
 import { useNuxtApp } from '#app'
 import { LGeoJson, LCircleMarker } from '@vue-leaflet/vue-leaflet'
+import { Bus, Plane, Ship, X } from '@lucide/vue'
 
 const INTRO_ANIMATION_ENABLED = false
 
@@ -164,7 +165,11 @@ export default {
   name: 'Lpolymarker',
   components: {
     LGeoJson,
-    LCircleMarker
+    LCircleMarker,
+    Bus,
+    Plane,
+    Ship,
+    X
   },
   
   props: {
@@ -558,8 +563,9 @@ export default {
   border-radius: 0.5rem;
 }
 
-.routeno .material-icons {
-  margin-top: 2px;
+.routeno .routeno-icon {
+  display: inline-block;
+  margin-top: 5px;
 }
 
 .routeinfo .routename {

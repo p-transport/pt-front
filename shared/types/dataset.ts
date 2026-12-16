@@ -1,0 +1,89 @@
+// The response of `GET /pt/v2/dataset`. Field list follows the phase 1 spec
+// ("Dataset and the WordPress plugin"). Every list is an array, never null.
+
+export type RouteMode = 'bus' | 'ferry' | 'flight'
+
+export interface DatasetPlace {
+  slug: string
+  title: string
+  /** Region slug. */
+  region: string
+  /** Link to tours around the place, when the site has one. */
+  toursUrl: string | null
+}
+
+export interface DatasetRoute {
+  slug: string
+  number: string
+  title: string
+  alternativeName: string
+  start: string
+  end: string
+  /** Place slugs in the order the route serves them. */
+  placeSlugs: string[]
+  /** Operator slug. */
+  operatorSlug: string
+  /** The route's own colour, or its operator's colour when it has none. */
+  colour: string
+  mode: RouteMode
+  oneWay: boolean
+  priority: number
+  website: string
+  bookingUrl: string
+}
+
+export interface DatasetOperator {
+  slug: string
+  title: string
+  description: string
+  phone: string
+  website: string
+  logo: string | null
+  colour: string
+  partner: boolean
+  /** Service type slug. */
+  serviceType: string
+}
+
+export interface DatasetServiceType {
+  slug: string
+  name: string
+  season: string
+  prebooking: boolean
+  position: number
+}
+
+export interface DatasetRegion {
+  slug: string
+  name: string
+}
+
+export interface DatasetAd {
+  title: string
+  text: string
+  link: string
+  image: string | null
+  /** Region slug, when the ad is for one region. */
+  region: string | null
+  /** Place slug, when the ad is for one place. */
+  place: string | null
+}
+
+export interface DatasetOptions {
+  pdfLinks: { title: string; url: string }[]
+  pdfHeading: string
+  infoLink: string
+}
+
+export interface Dataset {
+  /** Changes whenever any of the content changes. */
+  version: string
+  places: DatasetPlace[]
+  routes: DatasetRoute[]
+  operators: DatasetOperator[]
+  serviceTypes: DatasetServiceType[]
+  regions: DatasetRegion[]
+  /** Active ads only. */
+  ads: DatasetAd[]
+  options: DatasetOptions
+}
