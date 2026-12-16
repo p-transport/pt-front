@@ -15,9 +15,12 @@
     "postinstall": "nuxt prepare",
     "deploy": "./deploy.sh",
     "update-map": "bash scripts/update-map.sh",
-    "import-map": "node scripts/import-map/index.mts"
+    "import-map": "node scripts/import-map/index.mts",
+    "test": "vitest run",
+    "typecheck": "nuxt typecheck"
   },
   "dependencies": {
+    "@lucide/vue": "^1.93.0",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "axios": "^1.6.7",
     "file-uri-to-path": "^2.0.0",
@@ -25,7 +28,6 @@
   },
   "devDependencies": {
     "@nuxt/devtools": "latest",
-    "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/tailwindcss": "^6.11.3",
     "@types/leaflet": "^1.9.8",
     "@types/node": "^22.13.10",
@@ -35,6 +37,8 @@
     "sass": "^1.71.1",
     "svgo": "^3.3.2",
     "tailwindcss": "^3.4.1",
-    "typescript": "^5.3.3"
+    "typescript": "^5.3.3",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.2"
   }
 }

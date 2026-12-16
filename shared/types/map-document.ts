@@ -1,114 +1,112 @@
-// The map document: the map drawing stored as data (ADR-0001).
-// Field list from `.scratch/public-map-phase-1/spec.md`, "The map document".
-// Coordinates are in the drawing's own space: points, y pointing down.
+// The map document: the map drawing stored as one JSON file (ADR-0001).
+// Field list follows the phase 1 spec, "The map document". Fields marked
+// "Drawing:" are not in the spec's list; the imported drawing needs them to be
+// drawn as it was drawn (ticket 04).
+// Coordinates are the drawing's own: points, y pointing down.
 
-export interface MapDocument {
-  /** The drawing's coordinate box; the SVG viewBox of the map. */
-  box: { x: number, y: number, width: number, height: number }
-  /** Path of the background SVG under `public/`, in the same coordinate space. */
-  background: string
-  segments: Segment[]
-  places: MapPlace[]
-  badges: RouteBadge[]
-  symbols: MapSymbol[]
-  notes: MapNote[]
+export interface Point {
+  x: number
+  y: number
 }
 
-export interface Segment {
+/** The drawing's coordinate box. */
+export interface MapBox {
+  x: number
+  y: number
+  width: number
+  height: number
+}
+
+export interface LineStyle {
+  kind: 'solid' | 'dashed' | 'dotted'
+  colour: string
+  /** Drawing: line width; route lines and ferry lines differ. */
+  width: number
+  /** Drawing: dash pattern as drawn, for dashed and dotted lines. */
+  dash?: number[]
+}
+
+export interface MapSegment {
   id: string
-  /** SVG path data, unchanged from the drawing. */
-  d: string
+  /** The path from the drawing, unchanged (SVG path data). */
+  geometry: string
   style: LineStyle
   /** Slugs of the routes that run on this segment. */
   routes: string[]
 }
 
-export interface LineStyle {
-  kind: 'solid' | 'dashed' | 'dotted'
-  color: string
-  width: number
-  /** Dash pattern as drawn, for dashed and dotted lines. */
-  dash?: number[]
+export interface TextStyle {
+  /** Family of the source font, e.g. "Franklin Gothic"; the open stand-in is chosen when drawing. */
+  font: string
+  size: number
+  weight: string
+  italic: boolean
+  colour: string
+  /** Drawing: set in the source font's condensed cut. */
+  condensed?: boolean
+  /** Drawing: horizontal scale of the glyphs, when not 1. */
+  scaleX?: number
+  /** Drawing: extra space between letters, in points. */
+  letterSpacing?: number
 }
 
-export interface MapPlace {
-  /** Slug of the place in the dataset; empty until the label is matched. */
-  slug: string
-  /** The place's mark on the map; absent for places drawn as a label only, such as a glacier. */
-  symbol?: PlaceSymbol
-  /** Further marks of the same place, where it is drawn on parallel lines or at line ends. */
-  marks?: PlaceSymbol[]
-  label: Label
-}
-
-export interface PlaceSymbol {
-  kind: 'stop' | 'interchange'
-  /** Centre of the mark. */
-  x: number
-  y: number
-  /** Outline as drawn. */
-  d: string
-  strokeWidth: number
-}
-
-export interface Label {
-  /** The label's text; lines are separated by "\n". */
+/** Drawing: one line of a label or note that runs over several lines. */
+export interface MapTextLine {
   text: string
-  /** Anchor of the first line's baseline, per `align`. */
-  x: number
-  y: number
-  align: 'start' | 'middle' | 'end'
-  style: TextStyle
-  /** Clockwise rotation in degrees about (x, y). */
-  angle?: number
-  /** Each line of a label that runs over more than one line. */
-  lines?: LabelLine[]
-}
-
-export interface LabelLine {
-  text: string
-  x: number
-  y: number
+  position: Point
   /** Present when the line's style differs from the label's. */
   style?: TextStyle
 }
 
-export interface TextStyle {
-  /** The source drawing's font, e.g. "FranklinGothic-Book"; the stand-in open font is chosen when drawing. */
-  font: string
-  size: number
-  /** Horizontal scale of the glyphs, when not 1. */
-  scaleX?: number
-  /** Extra space between letters, in points. */
-  letterSpacing?: number
-  color: string
+export interface MapLabel {
+  /** The label's text; lines are separated by "\n". */
+  text: string
+  /** Anchor of the first line's baseline, per `alignment`. */
+  position: Point
+  alignment: 'start' | 'middle' | 'end'
+  style: TextStyle
+  /** Drawing: clockwise rotation in degrees about `position`. */
+  angle?: number
+  /** Drawing: each line, for a label that runs over more than one line. */
+  lines?: MapTextLine[]
 }
 
-export interface RouteBadge {
-  /** Slug of the route; empty until assigned. */
+/** A place's mark on the map. */
+export interface MapPlaceSymbol {
+  kind: 'stop' | 'interchange'
+  /** Centre of the mark. */
+  position: Point
+  /** Drawing: outline as drawn; interchange marks vary in size and rotation. */
+  geometry: string
+  /** Drawing: outline width as drawn. */
+  strokeWidth: number
+}
+
+export interface MapPlace {
+  /** The place slug; empty until the label is matched. */
+  slug: string
+  /** Drawing: absent for a place drawn as a label only, such as a glacier. */
+  symbol?: MapPlaceSymbol
+  /** Drawing: further marks of the place, where it is drawn on parallel lines or at line ends. */
+  marks?: MapPlaceSymbol[]
+  label: MapLabel
+}
+
+export interface MapRouteBadge {
+  /** The route slug; empty until assigned. */
   route: string
   text: string
   /** Centre of the badge. */
-  x: number
-  y: number
+  position: Point
+  /** Drawing: size as drawn. */
   width: number
   height: number
-  /** Badge colour as drawn. */
-  color: string
+  /** Drawing: badge colour as drawn. */
+  colour: string
 }
 
-export interface MapSymbol {
-  kind: 'ferry' | 'car-ferry' | 'airport' | 'one-way'
-  /** Centre of the mark. */
-  x: number
-  y: number
-  /** Slug of the route the mark stands for, where it stands for one; empty until assigned. */
-  route?: string
-  /** The mark's artwork as drawn. */
-  paths: SymbolPath[]
-}
-
-export interface SymbolPath {
+/** Drawing: one shape of a symbol's artwork, as SVG path attributes. */
+export interface MapSymbolPath {
   d: string
   fill?: string
   stroke?: string
@@ -116,14 +114,36 @@ export interface SymbolPath {
   evenOdd?: boolean
 }
 
+export interface MapSymbol {
+  /** Drawing: "oneWay" is the arrow beside a one-way route. */
+  kind: 'ferry' | 'carFerry' | 'airport' | 'oneWay'
+  /** Centre of the symbol. */
+  position: Point
+  /** The route slug, where the symbol stands for a route. */
+  route?: string
+  /** Drawing: the symbol's artwork as drawn. */
+  paths: MapSymbolPath[]
+}
+
 export interface MapNote {
   text: string
-  x: number
-  y: number
-  align: 'start' | 'middle' | 'end'
+  position: Point
   style: TextStyle
+  /** Drawing: as on a label. */
+  alignment: 'start' | 'middle' | 'end'
   angle?: number
-  lines?: LabelLine[]
-  /** A box drawn behind the note. */
-  box?: { x: number, y: number, width: number, height: number, color: string }
+  lines?: MapTextLine[]
+  /** Drawing: a box drawn behind the note. */
+  box?: MapBox & { colour: string }
+}
+
+export interface MapDocument {
+  box: MapBox
+  /** Reference to the background SVG (coastline, glaciers, legend items). */
+  background: string
+  segments: MapSegment[]
+  places: MapPlace[]
+  routeBadges: MapRouteBadge[]
+  symbols: MapSymbol[]
+  notes: MapNote[]
 }

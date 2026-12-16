@@ -2,10 +2,27 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles that need to be preserved */
 * {
-  font-family: Inter, sans-serif;
   box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
 #map-wrap {
@@ -14,7 +31,7 @@
 }
 
 .leaflet-container.leaflet-container {
-  background-color: #E3E3E3;
+  background-color: var(--color-canvas);
 }
 
 /* Modal styles */
@@ -46,7 +63,7 @@
   border-radius: 4px;
 }
 
-.modal .routeno .material-icons {
+.modal .routeno svg {
   margin-top: 2px;
 }
 
@@ -70,41 +87,124 @@
   border-bottom: 1px solid #dee2e6;
 }
 
-/* Subpage background — matches the map's leaflet container color */
-.page-bg {
-  background-color: #E3E3E3;
-  min-height: 100vh;
+/* Subpages: About, How to use, cookies */
+.subpage {
+  padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
-/* Content page styling */
-.prose p {
-  margin-bottom: 1.25em;
+.subpage-article {
+  max-width: calc(var(--measure) + 2 * var(--space-6));
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
 }
 
-.prose a {
-  color: #a10b0b;
-  text-decoration: none;
-  font-weight: 500;
-  border-bottom: 1px solid rgba(161, 11, 11, 0.3);
-  transition: border-color 0.2s ease, color 0.2s ease;
+@media (min-width: 840px) {
+  .subpage {
+    padding-top: var(--space-7);
+  }
+
+  .subpage-article {
+    padding: var(--space-7) var(--space-6);
+  }
 }
 
-.prose a:hover {
-  color: #d01515;
-  border-bottom-color: rgba(208, 21, 21, 0.6);
+.subpage-title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-.prose ul li,
-.prose ol li {
-  margin-bottom: 0.5em;
+/* Rich text: the WordPress page bodies and the cookie policy */
+.richtext {
+  max-width: var(--measure);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  overflow-wrap: break-word;
 }
 
-.prose h2 {
-  margin-top: 1.75em;
-  margin-bottom: 0.75em;
+.richtext > :first-child {
+  margin-top: 0;
 }
 
-.prose h3 {
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+.richtext p,
+.richtext ul,
+.richtext ol {
+  margin: 0 0 var(--space-4);
+}
+
+.richtext ul,
+.richtext ol {
+  padding-left: var(--space-5);
+}
+
+.richtext ul {
+  list-style: disc;
+}
+
+.richtext ol {
+  list-style: decimal;
+}
+
+.richtext li {
+  margin-bottom: var(--space-2);
+}
+
+.richtext h2 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.richtext h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+}
+
+.richtext a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-thickness var(--duration-fast) var(--ease-standard);
+}
+
+.richtext a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.richtext img {
+  max-width: 100%;
+  height: auto;
+}
+
+.richtext code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface-subtle);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+/* Page cross-fade between routes */
+.page-leave-active {
+  transition: opacity var(--duration-fast) var(--ease-exit);
+}
+
+.page-enter-active {
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }

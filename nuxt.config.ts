@@ -15,7 +15,8 @@ export default defineNuxtConfig({
       title: 'PublicTransport.is',
       meta: [
         { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // The only viewport declaration. It allows pinch zoom (WCAG 1.4.4).
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'An interactive map showing public transport options in and around Iceland.' },
         { property: 'og:title', content: 'PublicTransport.is - Iceland Public Transport Map' },
         { property: 'og:site_name', content: 'PublicTransport.is' },
@@ -34,6 +35,7 @@ export default defineNuxtConfig({
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'preload', href: '/pt20260609_en.svg', as: 'image', type: 'image/svg+xml' },
+        { rel: 'preload', href: '/fonts/source-sans-3-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
       ],
       style: [
         {
@@ -42,7 +44,8 @@ export default defineNuxtConfig({
             '#page-loader{position:fixed;inset:0;background:#E3E3E3;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s ease}',
             '#page-loader.out{opacity:0;pointer-events:none}',
             '@keyframes pl-spin{to{transform:rotate(360deg)}}',
-            '#page-loader-ring{width:144px;height:144px;border:6px solid rgba(0,157,224,.15);border-top-color:#009de0;border-radius:50%;animation:pl-spin .75s linear infinite}',
+            '#page-loader-ring{width:144px;height:144px;border:6px solid rgba(17,17,17,.12);border-top-color:#111;border-radius:50%;animation:pl-spin .75s linear infinite}',
+            '@media (prefers-reduced-motion:reduce){#page-loader-ring{animation:none}}',
           ].join('')
         }
       ],
@@ -56,6 +59,7 @@ export default defineNuxtConfig({
 
   // Global CSS
   css: [
+    '~/assets/css/tokens.css',
     '~/assets/css/main.css',
     '~/assets/css/leaflet.css',
   ],
@@ -63,7 +67,6 @@ export default defineNuxtConfig({
   // Modules
   modules: [
     '@nuxtjs/tailwindcss',
-    '@nuxtjs/google-fonts',
     // Pages under /dev are development tools and never part of a build.
     (_options, nuxt) => {
       if (nuxt.options.dev) return
@@ -74,18 +77,6 @@ export default defineNuxtConfig({
       })
     },
   ],
-
-  // Google Fonts configuration
-  googleFonts: {
-    families: {
-      Inter: [400, 700, 900],
-    },
-    display: 'swap',
-    subsets: ['latin', 'latin-ext'],
-    download: false,
-    prefetch: true,
-    preconnect: true,
-  },
 
   // Build Configuration
   build: {

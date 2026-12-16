@@ -1,7 +1,7 @@
 // Imports the map drawing (the Illustrator PDF) into a draft map document and
 // a background SVG. See `docs/agents/commands.md` for how to run it.
 //
-//   node scripts/import-map/index.mts --dataset <dataset.json> [--pdf <file>] [--out <map-document.json>] [--background <background.svg>]
+//   node scripts/import-map/index.mts [--dataset <dataset.json>] [--pdf <file>] [--out <map-document.json>] [--background <background.svg>]
 //
 // Reads the network layer, the English text layer and the background layers;
 // skips the unused routes and the German and Icelandic text layers. Matches
@@ -11,22 +11,19 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import type { Label, LabelLine, LineStyle, MapDocument, MapNote, MapPlace, MapSymbol, PlaceSymbol, RouteBadge, Segment, SymbolPath, TextStyle } from '../../shared/types/map-document.ts'
+import type { LineStyle, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapRouteBadge, MapSegment, MapSymbol, MapSymbolPath, MapTextLine, TextStyle } from '../../shared/types/map-document.ts'
+import type { Dataset } from '../../shared/types/dataset.ts'
 import { readPdfPage, type PdfPath, type PdfTextRun } from './read-pdf.mts'
 
 const root = resolve(import.meta.dirname, '../..')
 const { values: args } = parseArgs({
   options: {
     pdf: { type: 'string', default: 'map-source/PT2026kort_EN_05jun2026.pdf' },
-    dataset: { type: 'string' },
+    dataset: { type: 'string', default: 'tests/fixtures/dataset.json' },
     out: { type: 'string', default: 'data/map-document.json' },
     background: { type: 'string', default: 'public/map/background.svg' },
   },
 })
-if (!args.dataset) {
-  console.error('Usage: node scripts/import-map/index.mts --dataset <dataset.json> [--pdf <file>] [--out <file>] [--background <file>]')
-  process.exit(1)
-}
 
 // Layers by name, as the spec names them. Any other layer stops the import,
 // because whether it is network, text or background is a decision to make.
@@ -68,20 +65,20 @@ const used = new Set<PdfPath>()
 
 // A segment is an open stroked line of route width (thin strokes belong to symbols).
 const isSegment = (p: PdfPath) => !!p.stroke && !p.fill && !p.closed && (p.strokeWidth ?? 0) >= 1.3
-const segments: Segment[] = []
+const segments: MapSegment[] = []
 for (const p of network.filter(isSegment)) {
   used.add(p)
-  const style: LineStyle = { kind: 'solid', color: p.stroke!, width: p.strokeWidth! }
+  const style: LineStyle = { kind: 'solid', colour: p.stroke!, width: p.strokeWidth! }
   if (p.dash) {
     style.dash = p.dash
     // A dash no longer than the line is wide reads as a dot.
     style.kind = p.dash[0]! <= p.strokeWidth! ? 'dotted' : 'dashed'
   }
-  segments.push({ id: `segment-${String(segments.length + 1).padStart(3, '0')}`, d: p.d, style, routes: [] })
+  segments.push({ id: `segment-${String(segments.length + 1).padStart(3, '0')}`, geometry: p.d, style, routes: [] })
 }
 
 // Place marks: a white fill directly followed by its dark outline, same shape.
-const marks: { symbol: PlaceSymbol, box: Box }[] = []
+const marks: { symbol: MapPlaceSymbol, box: Box }[] = []
 for (let i = 0; i + 1 < network.length; i++) {
   const fill = network[i]!
   const outline = network[i + 1]!
@@ -93,14 +90,14 @@ for (let i = 0; i + 1 < network.length; i++) {
   const [x, y] = centre(fill.bbox)
   // Round stops are drawn with curves only; interchanges have straight sides.
   const kind = /L/.test(outline.d) ? 'interchange' : 'stop'
-  marks.push({ symbol: { kind, x, y, d: outline.d, strokeWidth: outline.strokeWidth! }, box: fill.bbox })
+  marks.push({ symbol: { kind, position: { x, y }, geometry: outline.d, strokeWidth: outline.strokeWidth! }, box: fill.bbox })
 }
 
 // Route badges: small filled rectangles with white text inside.
 const isRect = (p: PdfPath) => p.closed && p.points.length === 1 && p.points[0]!.length === 8 && !!p.fill && !p.stroke
 const words = page.texts.filter(t => t.layer === networkId || t.layer === textId)
 const badgeWords = new Set<PdfTextRun>()
-const badges: RouteBadge[] = []
+const routeBadges: MapRouteBadge[] = []
 for (const p of network.filter(isRect)) {
   const w = p.bbox[2] - p.bbox[0]
   const h = p.bbox[3] - p.bbox[1]
@@ -112,7 +109,7 @@ for (const p of network.filter(isRect)) {
   const [x, y] = centre(p.bbox)
   inner.sort((a, b) => a.x - b.x)
   const text = inner.map((t, k) => (k && t.x - inner[k - 1]!.endX > 0.12 * t.size ? ' ' : '') + t.text).join('')
-  badges.push({ route: '', text, x, y, width: r2(w), height: r2(h), color: p.fill! })
+  routeBadges.push({ route: '', text, position: { x, y }, width: r2(w), height: r2(h), colour: p.fill! })
 }
 
 // Symbols: the remaining artwork, grouped by touching shapes.
@@ -130,8 +127,8 @@ const unclassified: PdfPath[][] = []
 for (const g of groups) {
   let kind: MapSymbol['kind'] | undefined
   if (g.some(p => p.fill === '#0b81c8')) kind = 'airport'
-  else if (g.some(p => p.points.length === 3)) kind = 'car-ferry' // body with two cut-outs, and wheels
-  else if (g.length === 2 && g.some(p => p.stroke && !p.fill) && g.some(p => p.fill && p.points[0]!.length === 6)) kind = 'one-way' // shaft and arrowhead
+  else if (g.some(p => p.points.length === 3)) kind = 'carFerry' // body with two cut-outs, and wheels
+  else if (g.length === 2 && g.some(p => p.stroke && !p.fill) && g.some(p => p.fill && p.points[0]!.length === 6)) kind = 'oneWay' // shaft and arrowhead
   else if (g.length === 2 && g.every(p => p.fill && !p.stroke)) kind = 'ferry' // two halves of a hull
   else if (g.length === 1 && g[0]!.fill && !g[0]!.stroke && g[0]!.points.length === 1 && g[0]!.bbox[2] - g[0]!.bbox[0] > 20) kind = 'airport' // the large plane
   if (!kind) {
@@ -140,8 +137,8 @@ for (const g of groups) {
   }
   g.forEach(p => used.add(p))
   const [x, y] = centre(union(g.map(p => p.bbox)))
-  const paths: SymbolPath[] = g.map((p) => {
-    const sp: SymbolPath = { d: p.d }
+  const paths: MapSymbolPath[] = g.map((p) => {
+    const sp: MapSymbolPath = { d: p.d }
     if (p.fill) sp.fill = p.fill
     if (p.stroke) {
       sp.stroke = p.stroke
@@ -150,7 +147,7 @@ for (const g of groups) {
     if (p.evenOdd) sp.evenOdd = true
     return sp
   })
-  symbols.push({ kind, x, y, route: '', paths })
+  symbols.push({ kind, position: { x, y }, route: '', paths })
 }
 if (unclassified.length) {
   throw new Error(`Unclassified artwork in ${NETWORK}: ${unclassified.map(g => g.map(p => `${p.order}@${centre(p.bbox)}`).join('+')).join(', ')}`)
@@ -233,7 +230,16 @@ const blockBox = (block: Line[]): Box => union(block.map((l) => {
 
 const styleOf = (l: Line): TextStyle => {
   const w = l.words[0]!
-  const style: TextStyle = { font: w.font, size: w.size, color: w.fill }
+  // "MyriadPro-BoldCond" is family "Myriad Pro", weight 700, condensed.
+  const [family = w.font, cut = 'Regular'] = w.font.split('-')
+  const style: TextStyle = {
+    font: family.replace(/([a-z])([A-Z])/g, '$1 $2'),
+    size: w.size,
+    weight: /Bold/.test(cut) ? '700' : /Semibold/.test(cut) ? '600' : /Medium/.test(cut) ? '500' : '400',
+    italic: /It(alic)?$/.test(cut),
+    colour: w.fill,
+  }
+  if (/Cond/.test(cut)) style.condensed = true
   if (w.scaleX !== 1) style.scaleX = w.scaleX
   // Letter spacing varies by a hair inside kerned words; take the most common value.
   const counts = new Map<number, number>()
@@ -245,14 +251,14 @@ const styleOf = (l: Line): TextStyle => {
 const sameStyle = (a: TextStyle, b: TextStyle) => JSON.stringify(a) === JSON.stringify(b)
 
 // Anchor point of a line for an alignment.
-const anchor = (l: Line, align: Label['align']): [number, number] => {
+const anchor = (l: Line, align: MapLabel['alignment']): [number, number] => {
   const t = align === 'start' ? 0 : align === 'middle' ? 0.5 : 1
   return [r2(l.x0 + (l.x1 - l.x0) * t), r2(l.y0 + (l.y1 - l.y0) * t)]
 }
 
 // Alignment of a multi-line block: the edge its lines share.
 // A single line is aligned away from its place mark, when it has one.
-const alignOf = (block: Line[], mark?: PlaceSymbol): Label['align'] => {
+const alignOf = (block: Line[], mark?: MapPlaceSymbol): MapLabel['alignment'] => {
   const angle = block[0]!.angle
   const spans = block.map(l => [frame(angle, l.x0, l.y0).u, frame(angle, l.x1, l.y1).u] as const)
   if (block.length > 1) {
@@ -261,22 +267,22 @@ const alignOf = (block: Line[], mark?: PlaceSymbol): Label['align'] => {
     return [...options].sort((a, b) => a[1] - b[1])[0]![0]
   }
   if (!mark) return 'start'
-  const m = frame(angle, mark.x, mark.y).u
+  const m = frame(angle, mark.position.x, mark.position.y).u
   const [u0, u1] = spans[0]!
   if (m >= u1 - 1) return 'end'
   if (m <= u0 + 1) return 'start'
   return 'middle'
 }
 
-const buildLabel = (block: Line[], mark?: PlaceSymbol): Label => {
+const buildLabel = (block: Line[], mark?: MapPlaceSymbol): MapLabel => {
   const align = alignOf(block, mark)
   const [x, y] = anchor(block[0]!, align)
-  const label: Label = { text: block.map(l => l.text).join('\n'), x, y, align, style: styleOf(block[0]!) }
+  const label: MapLabel = { text: block.map(l => l.text).join('\n'), position: { x, y }, alignment: align, style: styleOf(block[0]!) }
   if (block[0]!.angle) label.angle = block[0]!.angle
   if (block.length > 1) {
     label.lines = block.map((l) => {
       const [x, y] = anchor(l, align)
-      const line: LabelLine = { text: l.text, x, y }
+      const line: MapTextLine = { text: l.text, position: { x, y } }
       const style = styleOf(l)
       if (!sameStyle(style, label.style)) line.style = style
       return line
@@ -358,7 +364,7 @@ for (const block of blocks) {
   const box = textBoxes.find(p => gap(p.bbox, blockBox(block)) === 0)
   if (box) {
     used.add(box)
-    note.box = { x: box.bbox[0], y: box.bbox[1], width: r2(box.bbox[2] - box.bbox[0]), height: r2(box.bbox[3] - box.bbox[1]), color: box.fill! }
+    note.box = { x: box.bbox[0], y: box.bbox[1], width: r2(box.bbox[2] - box.bbox[0]), height: r2(box.bbox[3] - box.bbox[1]), colour: box.fill! }
   }
   notes.push(note)
 }
@@ -366,7 +372,7 @@ for (const block of blocks) {
 // parallel line, or a line's end at a terminus: they join the nearest
 // labelled mark's place.
 const MARK_REACH = 20
-const lonelyMarks: PlaceSymbol[] = []
+const lonelyMarks: MapPlaceSymbol[] = []
 marks.forEach((m, i) => {
   if (taken.has(i)) return
   const owner = places
@@ -377,7 +383,7 @@ marks.forEach((m, i) => {
   if (owner) (owner.p.marks ??= []).push(m.symbol)
   else lonelyMarks.push(m.symbol)
 })
-if (lonelyMarks.length) throw new Error(`Place marks with no label near them: ${lonelyMarks.map(m => `${m.x},${m.y}`).join('; ')}`)
+if (lonelyMarks.length) throw new Error(`Place marks with no label near them: ${lonelyMarks.map(m => `${m.position.x},${m.position.y}`).join('; ')}`)
 
 // ---------------------------------------------------------------------------
 // Match place labels to the dataset by text.
@@ -389,7 +395,7 @@ const decode = (s: string) => s
 // Hyphenated line ends join; other punctuation and case do not count.
 const key = (s: string) => decode(s).normalize('NFC').replace(/-\n/g, '').toLowerCase().replace(/[\s\-–—()]+/g, ' ').trim()
 
-const dataset = JSON.parse(readFileSync(resolve(root, args.dataset), 'utf8')) as { places: { slug: string, title: string }[] }
+const dataset = JSON.parse(readFileSync(resolve(root, args.dataset), 'utf8')) as Dataset
 const byKey = new Map<string, { slug: string, title: string }[]>()
 for (const p of dataset.places) byKey.set(key(p.title), [...(byKey.get(key(p.title)) ?? []), p])
 
@@ -410,7 +416,7 @@ places.forEach((p, i) => {
   if (c.length === 1 && claims.get(c[0]!.slug) === 1) p.slug = c[0]!.slug
   else {
     const why = !p.label.text ? 'no label' : c.length > 1 ? 'several places have this name' : c.length === 1 ? `another label also matches "${c[0]!.slug}"` : 'no place has this name'
-    unmatched.push(`  ${JSON.stringify(p.label.text || `(mark at ${p.symbol!.x}, ${p.symbol!.y})`)}: ${why}`)
+    unmatched.push(`  ${JSON.stringify(p.label.text || `(mark at ${p.symbol!.position.x}, ${p.symbol!.position.y})`)}: ${why}`)
   }
 })
 const matchedSlugs = new Set(places.map(p => p.slug).filter(Boolean))
@@ -463,7 +469,7 @@ const doc: MapDocument = {
   background: `/${relative(publicDir, backgroundPath)}`,
   segments,
   places,
-  badges,
+  routeBadges,
   symbols,
   notes,
 }
@@ -476,7 +482,7 @@ const count = (xs: { kind: string }[]) => Object.entries(Object.groupBy(xs, x =>
 console.log(`Wrote ${relative(root, outPath)} and ${relative(root, backgroundPath)}`)
 console.log(`  ${segments.length} segments (${count(segments.map(s => s.style))})`)
 console.log(`  ${places.length} places (${count(places.filter(p => p.symbol).map(p => p.symbol!))}, ${places.filter(p => !p.symbol).length} label only; ${places.reduce((n, p) => n + (p.marks?.length ?? 0), 0)} further marks on ${places.filter(p => p.marks).length} places)`)
-console.log(`  ${badges.length} route badges`)
+console.log(`  ${routeBadges.length} route badges`)
 console.log(`  ${symbols.length} symbols (${count(symbols)})`)
 console.log(`  ${notes.length} notes`)
 console.log(`  background: ${backgroundPaths.length} paths (${leftovers.length} from ${NETWORK}); ${backgroundImages.length} images not carried`)

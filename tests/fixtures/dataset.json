@@ -1,0 +1,3219 @@
+{
+  "version": "505f87c1a59d",
+  "places": [
+    {
+      "slug": "265",
+      "title": "Borgarfjörður eystri",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Borgarfj%C3%B6r%C3%B0ur%20&regions=12"
+    },
+    {
+      "slug": "266",
+      "title": "Seyðisfjörður",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Sey%C3%B0isfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "300",
+      "title": "Freysnes",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Freysnes"
+    },
+    {
+      "slug": "3769",
+      "title": "Snæfellsjökull",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Sn%C3%A6fellsj%C3%B6kull"
+    },
+    {
+      "slug": "adaldalsvegur",
+      "title": "Aðaldalsvegur",
+      "region": "north-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "akranes",
+      "title": "Akranes",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Akranes"
+    },
+    {
+      "slug": "akureyri",
+      "title": "Akureyri",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Akureyri"
+    },
+    {
+      "slug": "arnarstapi",
+      "title": "Arnarstapi",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Sn%C3%A6fellsnes"
+    },
+    {
+      "slug": "arskogssandur",
+      "title": "Árskógssandur",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%81rsk%C3%B3gssandur%20crossroads&regions=9"
+    },
+    {
+      "slug": "asbyrgi",
+      "title": "Ásbyrgi",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%81sbyrgi"
+    },
+    {
+      "slug": "askja-2",
+      "title": "Askja",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Askja"
+    },
+    {
+      "slug": "baula",
+      "title": "Baula",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "bifrost",
+      "title": "Bifröst",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "bildudalur",
+      "title": "Bíldudalur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=B%C3%ADldudalur"
+    },
+    {
+      "slug": "bildudalur-airport",
+      "title": "Bíldudalur Airport",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=B%C3%ADldudalur"
+    },
+    {
+      "slug": "blafjoll",
+      "title": "Bláfjöll",
+      "region": "capital-area",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Bl%C3%A1fj%C3%B6ll"
+    },
+    {
+      "slug": "blonduos-2",
+      "title": "Blönduós",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "blue-lagoon",
+      "title": "Blue Lagoon",
+      "region": "reykjanes",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Blue%20Lagoon"
+    },
+    {
+      "slug": "bolungarvik",
+      "title": "Bolungarvík",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=bolungarv%C3%ADk"
+    },
+    {
+      "slug": "borg",
+      "title": "Borg",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "borgarnes",
+      "title": "Borgarnes",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "brautarholt",
+      "title": "Brautarholt",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "breiddalsvik",
+      "title": "Breiðdalsvík",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Brei%C3%B0dalsv%C3%ADk"
+    },
+    {
+      "slug": "brjanslaekur",
+      "title": "Brjánslækur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "bru",
+      "title": "Brú",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Br%C3%BA&regions=6"
+    },
+    {
+      "slug": "budardalur",
+      "title": "Búðardalur",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?regions=7,8"
+    },
+    {
+      "slug": "dalvik",
+      "title": "Dalvík",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Dalv%C3%ADk"
+    },
+    {
+      "slug": "dettifoss",
+      "title": "Dettifoss",
+      "region": "",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Dettifoss"
+    },
+    {
+      "slug": "djupivogur-2",
+      "title": "Djúpivogur",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Dj%C3%BApivogur"
+    },
+    {
+      "slug": "drangajokull",
+      "title": "Drangajökull",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Hornstrandir"
+    },
+    {
+      "slug": "drangey",
+      "title": "Drangey",
+      "region": "north-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "drangsnes",
+      "title": "Drangsnes",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Drangsnes"
+    },
+    {
+      "slug": "dynjandi",
+      "title": "Dynjandi",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "egilsstadir",
+      "title": "Egilsstaðir",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Egilssta%C3%B0ir"
+    },
+    {
+      "slug": "einarsstadaskali",
+      "title": "Einarsstaðaskáli",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Myvatn"
+    },
+    {
+      "slug": "eskifjordur",
+      "title": "Eskifjörður",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Eskifj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "eyrarbakki",
+      "title": "Eyrarbakki",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "faskrudsfjordur",
+      "title": "Fáskrúðsfjörður",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "fellabaer",
+      "title": "Fellabær",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "flatey",
+      "title": "Flatey",
+      "region": "west-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "flatey-n",
+      "title": "Flatey N",
+      "region": "north-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "flateyri",
+      "title": "Flateyri",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "flokalundur",
+      "title": "Flókalundur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "fludir",
+      "title": "Flúðir",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Fl%C3%BA%C3%B0ir"
+    },
+    {
+      "slug": "fnjoskarbru",
+      "title": "Fnjóskárbrú",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=go%C3%B0afoss"
+    },
+    {
+      "slug": "gardur",
+      "title": "Garður",
+      "region": "reykjanes",
+      "toursUrl": null
+    },
+    {
+      "slug": "geysir",
+      "title": "Geysir",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Geysir"
+    },
+    {
+      "slug": "gjogur",
+      "title": "Gjögur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=westfjords"
+    },
+    {
+      "slug": "godafoss-fossholl",
+      "title": "Goðafoss (Fosshóll)",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=go%C3%B0afoss"
+    },
+    {
+      "slug": "grimsey",
+      "title": "Grímsey",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=gr%C3%ADmsey"
+    },
+    {
+      "slug": "grimsey-v",
+      "title": "Grímsey V",
+      "region": "westfjords",
+      "toursUrl": null
+    },
+    {
+      "slug": "grindavik",
+      "title": "Grindavík",
+      "region": "reykjanes",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Grindav%C3%ADk"
+    },
+    {
+      "slug": "grindavik-crossroads",
+      "title": "Grindavík - crossroads",
+      "region": "reykjanes",
+      "toursUrl": null
+    },
+    {
+      "slug": "grundarfjordur",
+      "title": "Grundarfjörður",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Grundarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "gullfoss",
+      "title": "Gullfoss",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Gullfoss"
+    },
+    {
+      "slug": "hauganes",
+      "title": "Hauganes",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=hauganes&regions=9"
+    },
+    {
+      "slug": "hella",
+      "title": "Hella",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Hella"
+    },
+    {
+      "slug": "hellissandur",
+      "title": "Hellissandur",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Hellissandur"
+    },
+    {
+      "slug": "herdubreidarlindir",
+      "title": "Herðubreiðarlindir",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Her%C3%B0ubrei%C3%B0arlindir"
+    },
+    {
+      "slug": "heydalur-crossroads",
+      "title": "Heydalur Crossroads",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "hjalteyri",
+      "title": "Hjalteyri",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=hjalteyri&regions=9"
+    },
+    {
+      "slug": "hjalteyri-crossroads",
+      "title": "Hjalteyri crossroads",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=hjalteyri%20crossroads&regions=9"
+    },
+    {
+      "slug": "hnifsdalur",
+      "title": "Hnífsdalur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=westfjords"
+    },
+    {
+      "slug": "hofn",
+      "title": "Höfn",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=H%C3%B6fn&regions=13"
+    },
+    {
+      "slug": "hofn-airport",
+      "title": "Höfn Airport",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=H%C3%B6fn&regions=13"
+    },
+    {
+      "slug": "hofsos",
+      "title": "Hofsós",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "holmavik",
+      "title": "Hólmavík",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=H%C3%B3lmav%C3%ADk"
+    },
+    {
+      "slug": "hornstrandir-area",
+      "title": "Hornstrandir - Area",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Hornstrandir"
+    },
+    {
+      "slug": "hornvik",
+      "title": "Hornvík",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Hornv%C3%ADk"
+    },
+    {
+      "slug": "hrisey",
+      "title": "Hrísey",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=hr%C3%ADsey"
+    },
+    {
+      "slug": "husavik",
+      "title": "Húsavík",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=H%C3%BAsav%C3%ADk"
+    },
+    {
+      "slug": "hvammstangavegur-crossroads",
+      "title": "Hvammstangavegur Crossroads",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "hvammstangi",
+      "title": "Hvammstangi",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "hvanneyri",
+      "title": "Hvanneyri",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "hveragerdi",
+      "title": "Hveragerði",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=hverager%C3%B0i"
+    },
+    {
+      "slug": "hveravellir",
+      "title": "Hveravellir",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Hveravellir"
+    },
+    {
+      "slug": "hvolsvollur",
+      "title": "Hvolsvöllur",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Hvolsv%C3%B6llur"
+    },
+    {
+      "slug": "isafjordur",
+      "title": "Ísafjörður",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%ADsafj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "isafjordur-airport",
+      "title": "Ísafjörður Airport",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=westfjords"
+    },
+    {
+      "slug": "jokulsa-a-fjollum",
+      "title": "Jökulsá á Fjöllum",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=j%C3%B6kuls%C3%A1%20%C3%A1%20fj%C3%B6llum&regions=9"
+    },
+    {
+      "slug": "jokulsarlon",
+      "title": "Jökulsárlón",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=J%C3%B6kuls%C3%A1rl%C3%B3n"
+    },
+    {
+      "slug": "keflavik-international-airport",
+      "title": "Keflavík International airport",
+      "region": "reykjanes",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Keflav%C3%ADk"
+    },
+    {
+      "slug": "kerlingarfjoll",
+      "title": "Kerlingarfjöll",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Kerlingarfj%C3%B6ll"
+    },
+    {
+      "slug": "kirkjubaejarklaustur",
+      "title": "Kirkjubæjarklaustur",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "kjolur",
+      "title": "Kjölur",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=interior%20highland"
+    },
+    {
+      "slug": "kleppjarnsreykir",
+      "title": "Kleppjárnsreykir",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "kopasker",
+      "title": "Kópasker",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=K%C3%B3pasker"
+    },
+    {
+      "slug": "kroksfjardarnes",
+      "title": "Króksfjarðarnes",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?regions=7,8"
+    },
+    {
+      "slug": "landeyjahofn",
+      "title": "Landeyjahöfn",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Landeyjah%C3%B6fn"
+    },
+    {
+      "slug": "landmannalaugar",
+      "title": "Landmannalaugar",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Landmannalaugar"
+    },
+    {
+      "slug": "langjokull",
+      "title": "Langjökull",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Langj%C3%B6kull"
+    },
+    {
+      "slug": "latrabjarg",
+      "title": "Látrabjarg",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=L%C3%A1trabjarg"
+    },
+    {
+      "slug": "laugar",
+      "title": "Laugar",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Myvatn"
+    },
+    {
+      "slug": "laugaras",
+      "title": "Laugarás",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "laugarvatn",
+      "title": "Laugarvatn",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Laugarvatn"
+    },
+    {
+      "slug": "litli-arsskogssandur-crossroads",
+      "title": "Litli Ársskógssandur Crossroads",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%81rsk%C3%B3gssandur%20crossroads&regions=9"
+    },
+    {
+      "slug": "melahverfi",
+      "title": "Melahverfi",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=hvalfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "mjoifjordur",
+      "title": "Mjóifjörður",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Mj%C3%B3ifj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "myrdalsjokull",
+      "title": "Mýrdalsjökull",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=M%C3%BDrdalsj%C3%B6kull"
+    },
+    {
+      "slug": "myvatn",
+      "title": "Mývatn",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=M%C3%BDvatn"
+    },
+    {
+      "slug": "neskaupstadur",
+      "title": "Neskaupstaður",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "nordausturvegur",
+      "title": "Norðausturvegur",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=go%C3%B0afoss"
+    },
+    {
+      "slug": "nordurfjordur",
+      "title": "Norðurfjörður",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=hornstrandir"
+    },
+    {
+      "slug": "nyidalur",
+      "title": "Nýidalur",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=interior%20highland"
+    },
+    {
+      "slug": "olafsfjordur",
+      "title": "Ólafsfjörður",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%93lafsfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "olafsvik",
+      "title": "Ólafsvík",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%93lafsv%C3%ADk"
+    },
+    {
+      "slug": "patreksfjordur",
+      "title": "Patreksfjörður",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Patreksfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "raudasandur",
+      "title": "Rauðasandur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Rau%C3%B0asandur"
+    },
+    {
+      "slug": "raufarhofn",
+      "title": "Raufarhöfn",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Raufarh%C3%B6fn"
+    },
+    {
+      "slug": "reydarfjordur",
+      "title": "Reyðarfjörður",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "reykholt",
+      "title": "Reykholt S",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "reykholt-2",
+      "title": "Reykholt V",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "reykjanes",
+      "title": "Reykjanes",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "reykjanesbaer",
+      "title": "Reykjanesbær",
+      "region": "reykjanes",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Reykjanes"
+    },
+    {
+      "slug": "reykjarfjordur",
+      "title": "Reykjarfjörður",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=hornstrandir"
+    },
+    {
+      "slug": "reykjavik",
+      "title": "Reykjavík",
+      "region": "capital-area",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Reykjav%C3%ADk"
+    },
+    {
+      "slug": "rif",
+      "title": "Rif",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%93lafsv%C3%ADk"
+    },
+    {
+      "slug": "rjupnavellir",
+      "title": "Rjúpnavellir",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "sandgerdi",
+      "title": "Sandgerði",
+      "region": "reykjanes",
+      "toursUrl": null
+    },
+    {
+      "slug": "sandvik",
+      "title": "Sandvík",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "saudarkrokur",
+      "title": "Sauðárkrókur",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "selfoss",
+      "title": "Selfoss",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Selfoss"
+    },
+    {
+      "slug": "siglufjordur",
+      "title": "Siglufjörður",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Siglufj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "skaftafell",
+      "title": "Skaftafell",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Skaftafell"
+    },
+    {
+      "slug": "skagastrond",
+      "title": "Skagaströnd",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=skagastr%C3%B6nd"
+    },
+    {
+      "slug": "skeida-og-thjorsardalsvegur",
+      "title": "Skeiða- og Þjórsárdalsvegur",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "skjoldolfsstadir",
+      "title": "Skjöldólfsstaðir",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "skogar",
+      "title": "Skógar",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Sk%C3%B3gar"
+    },
+    {
+      "slug": "skriduland",
+      "title": "Skriðuland",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?regions=7,8"
+    },
+    {
+      "slug": "skutustadir",
+      "title": "Skútustaðir",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Myvatn"
+    },
+    {
+      "slug": "sprengisandur",
+      "title": "Sprengisandur",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=interior%20highland"
+    },
+    {
+      "slug": "stadarskali",
+      "title": "Staðarskáli",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?regions=9,7,8"
+    },
+    {
+      "slug": "stodvarfjordur",
+      "title": "Stöðvarfjörður",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "stokkseyri",
+      "title": "Stokkseyri",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Stokkseyri"
+    },
+    {
+      "slug": "stykkisholmur",
+      "title": "Stykkishólmur",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=stykkish%C3%B3lmur"
+    },
+    {
+      "slug": "sudavik",
+      "title": "Súðavík",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "sudureyri",
+      "title": "Suðureyri",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=su%C3%B0ureyri"
+    },
+    {
+      "slug": "talknafjordur",
+      "title": "Tálknafjörður",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=T%C3%A1lknafj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "thingeyri",
+      "title": "Þingeyri",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Westfjords"
+    },
+    {
+      "slug": "thingvellir",
+      "title": "Þingvellir",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%9Eingvellir"
+    },
+    {
+      "slug": "thorlakshofn",
+      "title": "Þorlákshöfn",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%9Eorl%C3%A1ksh%C3%B6fn"
+    },
+    {
+      "slug": "thoroddsstadir",
+      "title": "Þóroddsstaðir",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "thorshofn",
+      "title": "Þórshöfn",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%9E%C3%B3rsh%C3%B6fn"
+    },
+    {
+      "slug": "thorsmork",
+      "title": "Þórsmörk",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%9E%C3%B3rsm%C3%B6rk"
+    },
+    {
+      "slug": "thrastalundur",
+      "title": "Þrastalundur",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "tjarnabyggd",
+      "title": "Tjarnabyggð",
+      "region": "south-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "vallargrundkjalarnes",
+      "title": "Vallargrund (Kjalarnes)",
+      "region": "capital-area",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=hvalfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "varmahlid",
+      "title": "Varmahlíð",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=varmahl%C3%AD%C3%B0"
+    },
+    {
+      "slug": "varmalandsskoli",
+      "title": "Varmalandsskóli",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=borgarfj%C3%B6r%C3%B0ur"
+    },
+    {
+      "slug": "vatnajokull",
+      "title": "Vatnajökull",
+      "region": "highlands",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Vatnaj%C3%B6kull"
+    },
+    {
+      "slug": "vatnaleid",
+      "title": "Vatnaleið",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Sn%C3%A6fellsnes"
+    },
+    {
+      "slug": "vegamot",
+      "title": "Vegamót",
+      "region": "west-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Sn%C3%A6fellsnes"
+    },
+    {
+      "slug": "vestmannaeyjar",
+      "title": "Vestmannaeyjar",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=Vestmannaeyjar"
+    },
+    {
+      "slug": "videy",
+      "title": "Viðey",
+      "region": "capital-area",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=vi%C3%B0ey"
+    },
+    {
+      "slug": "vidigerdi",
+      "title": "Víðigerði",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour/TourOperatorUnique/132/Hestasport"
+    },
+    {
+      "slug": "vigur",
+      "title": "Vigur",
+      "region": "westfjords",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=vigur"
+    },
+    {
+      "slug": "vik",
+      "title": "Vík",
+      "region": "south-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=V%C3%ADk"
+    },
+    {
+      "slug": "vogar",
+      "title": "Vogar",
+      "region": "reykjanes",
+      "toursUrl": null
+    },
+    {
+      "slug": "vogar-crossroads",
+      "title": "Vogar - crossroads",
+      "region": "reykjanes",
+      "toursUrl": null
+    },
+    {
+      "slug": "vopnafjordur",
+      "title": "Vopnafjörður",
+      "region": "east-iceland",
+      "toursUrl": null
+    },
+    {
+      "slug": "vopnafjordur-crossroads",
+      "title": "Vopnafjörður Crossroads",
+      "region": "east-iceland",
+      "toursUrl": null
+    }
+  ],
+  "routes": [
+    {
+      "slug": "63-borgarnes-varmarlandsskoli",
+      "number": "63",
+      "title": "63 Borgarnes - Varmarlandsskóli",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Varmarlandsskóli",
+      "placeSlugs": [
+        "baula",
+        "borgarnes",
+        "varmalandsskoli"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "64-borgarnes-kleppjarnsreykir",
+      "number": "64",
+      "title": "64 Borgarnes - Kleppjárnsreykir",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Kleppjárnsreykir",
+      "placeSlugs": [
+        "borgarnes",
+        "hvanneyri",
+        "kleppjarnsreykir"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "65-borgarnes-budardalur",
+      "number": "65",
+      "title": "65 Borgarnes - Búðardalur",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Búðardalur",
+      "placeSlugs": [
+        "borgarnes",
+        "budardalur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "91-egilsstadir-neskaupstadur",
+      "number": "91",
+      "title": "91 Egilsstaðir - Neskaupstaður",
+      "alternativeName": "",
+      "start": "Egilsstaðir",
+      "end": "Neskaupstaður",
+      "placeSlugs": [
+        "egilsstadir",
+        "eskifjordur",
+        "neskaupstadur",
+        "reydarfjordur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "92-faskrudsfjordur-breiddalsvik",
+      "number": "92",
+      "title": "92 Fáskrúðsfjörður - Breiðdalsvík",
+      "alternativeName": "",
+      "start": "Fáskrúðsfjörður",
+      "end": "Breiðdalsvík",
+      "placeSlugs": [
+        "breiddalsvik",
+        "faskrudsfjordur",
+        "stodvarfjordur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "96-neskaupstadur-faskrudsfjordur",
+      "number": "96",
+      "title": "96 Neskaupstaður - Fáskrúðsfjörður",
+      "alternativeName": "",
+      "start": "Neskaupstaður",
+      "end": "Fáskrúðsfjörður",
+      "placeSlugs": [
+        "eskifjordur",
+        "faskrudsfjordur",
+        "neskaupstadur",
+        "reydarfjordur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-egilsstadir",
+      "number": "56",
+      "title": "56 Akureyri - Egilsstaðir",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Egilsstaðir",
+      "placeSlugs": [
+        "akureyri",
+        "egilsstadir",
+        "einarsstadaskali",
+        "fellabaer",
+        "fnjoskarbru",
+        "godafoss-fossholl",
+        "jokulsa-a-fjollum",
+        "laugar",
+        "myvatn",
+        "nordausturvegur",
+        "skjoldolfsstadir",
+        "skutustadir",
+        "vopnafjordur-crossroads"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-grimsey",
+      "number": "AAG",
+      "title": "NAG Akureyri - Grímsey",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Grímsey",
+      "placeSlugs": [
+        "akureyri",
+        "grimsey"
+      ],
+      "operatorSlug": "nordlandair",
+      "colour": "#5bbc3a",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-husavik",
+      "number": "79",
+      "title": "79 Akureyri - Húsavík",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Húsavík",
+      "placeSlugs": [
+        "adaldalsvegur",
+        "akureyri",
+        "einarsstadaskali",
+        "fnjoskarbru",
+        "godafoss-fossholl",
+        "husavik",
+        "laugar",
+        "nordausturvegur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-siglufjordur",
+      "number": "78",
+      "title": "78 Akureyri - Siglufjörður",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Siglufjörður",
+      "placeSlugs": [
+        "akureyri",
+        "dalvik",
+        "hjalteyri-crossroads",
+        "litli-arsskogssandur-crossroads",
+        "olafsfjordur",
+        "siglufjordur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-thorshofn",
+      "number": "AAÞ",
+      "title": "NAÞ Akureyri - Þórshöfn",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Þórshöfn",
+      "placeSlugs": [
+        "akureyri",
+        "thorshofn"
+      ],
+      "operatorSlug": "nordlandair",
+      "colour": "#67cc3f",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "akureyri-vopnafjordur",
+      "number": "AAV",
+      "title": "NAV Akureyri - Vopnafjörður",
+      "alternativeName": "",
+      "start": "Akureyri",
+      "end": "Vopnafjörður",
+      "placeSlugs": [
+        "akureyri",
+        "vopnafjordur"
+      ],
+      "operatorSlug": "nordlandair",
+      "colour": "#48ba39",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "arskogssandur-hrisey",
+      "number": "HÁH",
+      "title": "HÁH Árskógssandur - Hrísey",
+      "alternativeName": "",
+      "start": "Árskógssandur",
+      "end": "Hrísey",
+      "placeSlugs": [
+        "arskogssandur",
+        "hrisey"
+      ],
+      "operatorSlug": "hriseysaevar",
+      "colour": "#222220",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "bl-kef-airport-blue-lagoon-ad",
+      "number": "BL",
+      "title": "BL KEF airport – Blue Lagoon (AD)",
+      "alternativeName": "",
+      "start": "KEF airport",
+      "end": "Blue Lagoon",
+      "placeSlugs": [],
+      "operatorSlug": "",
+      "colour": "#1e73be",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/22287/1/Transfer_from_Keflavik_Airport_to_Blue_Lagoon_"
+    },
+    {
+      "slug": "blafjoll",
+      "number": "TRB",
+      "title": "TRB Reykjavík - Bláfjöll",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Bláfjöll",
+      "placeSlugs": [
+        "blafjoll",
+        "reykjavik"
+      ],
+      "operatorSlug": "teitur",
+      "colour": "#dd9933",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "blonduos-skagastrond",
+      "number": "84",
+      "title": "84 Blönduós - Skagaströnd",
+      "alternativeName": "",
+      "start": "Blönduós",
+      "end": "Skagaströnd",
+      "placeSlugs": [
+        "blonduos-2",
+        "skagastrond"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "bolungarvik-hornstrandir",
+      "number": "BHF",
+      "title": "Bolungarvík - Hornstrandir",
+      "alternativeName": "",
+      "start": "Bolungarvík",
+      "end": "Hornstrandir",
+      "placeSlugs": [
+        "bolungarvik",
+        "hornstrandir-area",
+        "hornvik"
+      ],
+      "operatorSlug": "hornstrandaferdir",
+      "colour": "#000000",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 3,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir"
+    },
+    {
+      "slug": "bolungarvik-isafjordur",
+      "number": "",
+      "title": "Bolungarvík - Ísafjörður",
+      "alternativeName": "",
+      "start": "Bolungarvík",
+      "end": "Ísafjörður (Airport)",
+      "placeSlugs": [
+        "bolungarvik",
+        "hnifsdalur",
+        "isafjordur",
+        "isafjordur-airport"
+      ],
+      "operatorSlug": "bolungarvik-isafjordur",
+      "colour": "#dd9933",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "borgarfjordur-egilsstadir",
+      "number": "95",
+      "title": "95 Borgarfjörður - Egilsstaðir",
+      "alternativeName": "",
+      "start": "Borgarfjörður",
+      "end": "Egilsstaðir",
+      "placeSlugs": [
+        "265",
+        "egilsstadir"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "borgarnes-holmavik",
+      "number": "59",
+      "title": "59 Borgarnes - Hólmavík",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Hólmavík",
+      "placeSlugs": [
+        "baula",
+        "bifrost",
+        "borgarnes",
+        "budardalur",
+        "holmavik",
+        "kroksfjardarnes",
+        "skriduland"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "borgarnes-reykholt-borgarnes",
+      "number": "81",
+      "title": "81 Borgarnes - Reykholt - Borgarnes",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Borgarnes",
+      "placeSlugs": [
+        "baula",
+        "borgarnes",
+        "hvanneyri",
+        "kleppjarnsreykir",
+        "reykholt-2"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
+      "number": "58",
+      "title": "58 Borgarnes - Stykkishólmur",
+      "alternativeName": "",
+      "start": "Borgarnes",
+      "end": "Stykkishólmur",
+      "placeSlugs": [
+        "borgarnes",
+        "stykkisholmur",
+        "vatnaleid",
+        "vegamot"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "dalvik-grimsey",
+      "number": "SDG",
+      "title": "SDG Dalvík - Grímsey",
+      "alternativeName": "",
+      "start": "Dalvík",
+      "end": "Grímsey",
+      "placeSlugs": [
+        "dalvik",
+        "grimsey"
+      ],
+      "operatorSlug": "saefari",
+      "colour": "#222220",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "dalvik-hrisey",
+      "number": "SDH",
+      "title": "SDH Dalvík - Hrísey",
+      "alternativeName": "",
+      "start": "Dalvík",
+      "end": "Hrísey",
+      "placeSlugs": [
+        "dalvik",
+        "hrisey"
+      ],
+      "operatorSlug": "saefari",
+      "colour": "#222220",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "djupivogur-hofn",
+      "number": "94",
+      "title": "94 Breiðdalsvík - Höfn",
+      "alternativeName": "",
+      "start": "Breiðdalsvík",
+      "end": "Höfn",
+      "placeSlugs": [
+        "breiddalsvik",
+        "djupivogur-2",
+        "hofn",
+        "hofn-airport"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "drangsnes-grimsey",
+      "number": "MAL",
+      "title": "MAL Drangsnes - Grímsey",
+      "alternativeName": "",
+      "start": "Drangsnes",
+      "end": "Grímsey",
+      "placeSlugs": [
+        "drangsnes",
+        "grimsey-v"
+      ],
+      "operatorSlug": "malarhorn",
+      "colour": "#222220",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "egilsstadir-fellabaer",
+      "number": "EF",
+      "title": "Egilsstaðir - Fellabær",
+      "alternativeName": "",
+      "start": "Egilsstaðir",
+      "end": "Fellabær",
+      "placeSlugs": [
+        "egilsstadir",
+        "fellabaer"
+      ],
+      "operatorSlug": "mulathing",
+      "colour": "#dd9933",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "grindavik-grindavik-crossroads",
+      "number": "88",
+      "title": "88 Grindavík - Grindavík Crossroads",
+      "alternativeName": "",
+      "start": "Grindavík",
+      "end": "Grindavík Crossroads",
+      "placeSlugs": [
+        "grindavik",
+        "grindavik-crossroads"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "hb1-reykjavik-thorsmork",
+      "number": "HB1",
+      "title": "HB1 Reykjavík - Þórsmörk",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Þórsmörk",
+      "placeSlugs": [
+        "hella",
+        "hvolsvollur",
+        "reykjavik",
+        "selfoss"
+      ],
+      "operatorSlug": "highland-bus",
+      "colour": "#23aee0",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 3,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Hvolsv%C3%B6llur%20+%20%C3%9E%C3%B3rsm%C3%B6rk%20+%20Highland%20bus"
+    },
+    {
+      "slug": "hellissandur-rif-olafsvik",
+      "number": "",
+      "title": "Hellissandur - Rif - Ólafsvík",
+      "alternativeName": "",
+      "start": "Hellissandur",
+      "end": "Ólafsvík",
+      "placeSlugs": [
+        "hellissandur",
+        "olafsvik",
+        "rif"
+      ],
+      "operatorSlug": "snaefellsbaer-straeto",
+      "colour": "#dd9933",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "husavik-flatey-skjalfandi",
+      "number": "GG",
+      "title": "GG Húsavík - Flatey (Skjálfandi)",
+      "alternativeName": "",
+      "start": "Húsavík",
+      "end": "Flatey (Skjálfandi)",
+      "placeSlugs": [
+        "flatey-n",
+        "husavik"
+      ],
+      "operatorSlug": "gentle-giants",
+      "colour": "#000000",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=15&vendors=Gentle%20Giants"
+    },
+    {
+      "slug": "hvammstangi-hvammstangavegur",
+      "number": "83",
+      "title": "83 Hvammstangi - Hvammstangavegur",
+      "alternativeName": "",
+      "start": "Hvammstangi",
+      "end": "Hvammstangavegur",
+      "placeSlugs": [],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "hveragerdi-thorlakshofn",
+      "number": "71",
+      "title": "71 Hveragerði - Þorlákshöfn",
+      "alternativeName": "",
+      "start": "Hveragerði",
+      "end": "Þorlákshöfn",
+      "placeSlugs": [
+        "hveragerdi",
+        "thorlakshofn"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "hvolsvollur-thorsmork-skogar",
+      "number": "HÞS",
+      "title": "Hvolsvöllur - Þórsmörk - Skógar",
+      "alternativeName": "",
+      "start": "Hvolsvöllur",
+      "end": "Þórsmörk - Skógar",
+      "placeSlugs": [
+        "hvolsvollur"
+      ],
+      "operatorSlug": "southcoast-adventure",
+      "colour": "#515151",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "iceland-on-your-own-hiking-pass",
+      "number": "HB2",
+      "title": "HB2 Reykjavík - Landmannalaugar - Reykjavík",
+      "alternativeName": "",
+      "start": "Reykjavík ",
+      "end": "Landmannalaugar",
+      "placeSlugs": [
+        "hella",
+        "landmannalaugar",
+        "reykjavik",
+        "rjupnavellir",
+        "selfoss",
+        "thorsmork"
+      ],
+      "operatorSlug": "highland-bus",
+      "colour": "#1c77bc",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 3,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542"
+    },
+    {
+      "slug": "isafjordur-holmavik",
+      "number": "61",
+      "title": "61 Ísafjörður - Hólmavík",
+      "alternativeName": "",
+      "start": "Ísafjörður",
+      "end": "Hólmavík",
+      "placeSlugs": [
+        "heydalur-crossroads",
+        "holmavik",
+        "isafjordur",
+        "reykjanes",
+        "sudavik"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "isafjordur-hornstrandir",
+      "number": "BOR",
+      "title": "BOR Ísafjörður - Hornstrandir",
+      "alternativeName": "",
+      "start": "Ísafjörður",
+      "end": "Hornstrandir",
+      "placeSlugs": [
+        "hornstrandir-area",
+        "isafjordur"
+      ],
+      "operatorSlug": "borea",
+      "colour": "#723888",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "isafjordur-hornstrandir-2",
+      "number": "VEST",
+      "title": "VEST Ísafjörður - Hornstrandir",
+      "alternativeName": "",
+      "start": "Ísafjörður",
+      "end": "Hornstrandir",
+      "placeSlugs": [
+        "hornstrandir-area",
+        "isafjordur"
+      ],
+      "operatorSlug": "vesturferdir-west-tours",
+      "colour": "#DC911B",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "isafjordur-sudureyri-thingeyri",
+      "number": "",
+      "title": "Ísafjörður - Suðureyri - Þingeyri",
+      "alternativeName": "Ísafjörður - Suðureyri - Flateyri - Þingeyri",
+      "start": "Þingeyri",
+      "end": "Ísafjörður",
+      "placeSlugs": [
+        "flateyri",
+        "isafjordur",
+        "sudureyri",
+        "thingeyri"
+      ],
+      "operatorSlug": "straetisvagnar-isafjardar",
+      "colour": "#DC911B",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "isafjordur-vigur",
+      "number": "VEST",
+      "title": "VEST Ísafjörður - Vigur",
+      "alternativeName": "",
+      "start": "Ísafjörður",
+      "end": "Vigur",
+      "placeSlugs": [
+        "isafjordur",
+        "vigur"
+      ],
+      "operatorSlug": "vesturferdir-west-tours",
+      "colour": "#DC911B",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "kef-airport-blue-lagoon",
+      "number": "BL",
+      "title": "BL KEF airport - Blue Lagoon (DBL)",
+      "alternativeName": "",
+      "start": "KEF airport",
+      "end": "Blue Lagoon",
+      "placeSlugs": [
+        "blue-lagoon",
+        "keflavik-international-airport"
+      ],
+      "operatorSlug": "destination-blue-lagoon",
+      "colour": "#1B61AA",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "kef-airport-blue-lagoon-2",
+      "number": "BL",
+      "title": "BL KEF airport - Blue Lagoon (RE)",
+      "alternativeName": "",
+      "start": "KEF airport",
+      "end": "Blue Lagoon",
+      "placeSlugs": [
+        "blue-lagoon",
+        "keflavik-international-airport"
+      ],
+      "operatorSlug": "reykjavik-excursions",
+      "colour": "#1B61AA",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/3190/1/Airport_-_Blue_Lagoon_transfer"
+    },
+    {
+      "slug": "kef-airport-reykjavik",
+      "number": "FB",
+      "title": "KEF airport - Reykjavík (Flybus)",
+      "alternativeName": "",
+      "start": "KEF airport",
+      "end": "Reykjavík ",
+      "placeSlugs": [
+        "keflavik-international-airport",
+        "reykjavik"
+      ],
+      "operatorSlug": "flybus",
+      "colour": "#1e73be",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 2,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
+    },
+    {
+      "slug": "mn-mjoifjordur-neskaupstadur",
+      "number": "MN",
+      "title": "MN Mjóifjörður - Neskaupstaður",
+      "alternativeName": "",
+      "start": "Mjóifjörður",
+      "end": "Neskaupstaður",
+      "placeSlugs": [
+        "mjoifjordur",
+        "neskaupstadur"
+      ],
+      "operatorSlug": "bjorgvin",
+      "colour": "#000000",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "myvatn-herdubreidarlindir-askja",
+      "number": "ASK",
+      "title": "ASK Mývatn - Herðubreiðarlindir - Askja",
+      "alternativeName": "",
+      "start": "Mývatn",
+      "end": "Askja",
+      "placeSlugs": [
+        "askja-2",
+        "herdubreidarlindir",
+        "myvatn"
+      ],
+      "operatorSlug": "myvatn-tours",
+      "colour": "#222220",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/25007/1/Askja_classic"
+    },
+    {
+      "slug": "nordurfjordur-hornvik",
+      "number": "STRA",
+      "title": "STRA Norðurfjörður - Hornvík",
+      "alternativeName": "",
+      "start": "Norðurfjörður",
+      "end": "Hornvík",
+      "placeSlugs": [
+        "hornstrandir-area",
+        "hornvik",
+        "nordurfjordur",
+        "reykjarfjordur"
+      ],
+      "operatorSlug": "strandferdir",
+      "colour": "#6F6F6E",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "patreksfjordur-bildudalur",
+      "number": "",
+      "title": "Patreksfjörður - Bíldudalur",
+      "alternativeName": "",
+      "start": "Patreksfjörður",
+      "end": "Bíldudalur",
+      "placeSlugs": [
+        "bildudalur",
+        "patreksfjordur",
+        "talknafjordur"
+      ],
+      "operatorSlug": "westfjords-local",
+      "colour": "#A88BBC",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "https://vesturbyggd.is",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "patreksfjordur-bildudalur-airport",
+      "number": "",
+      "title": "Patreksfjörður - Bíldudalur Airport",
+      "alternativeName": "",
+      "start": "Patreksfjörður",
+      "end": "Bíldudalur Airport",
+      "placeSlugs": [
+        "bildudalur",
+        "bildudalur-airport",
+        "patreksfjordur",
+        "talknafjordur"
+      ],
+      "operatorSlug": "westfjords-local",
+      "colour": "#A88BBC",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "http://wp.publictransport.local/wp-content/uploads/2019/07/pt2019_en.pdf?_ga=2.59160493.1054685971.1578907796-1155725705.1543406667",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "patreksfjordur-brjanslaekur-isafjordur",
+      "number": "62",
+      "title": "62 Patreksfjörður - Brjánslækur - Ísafjörður",
+      "alternativeName": "",
+      "start": "Patreksfjörður",
+      "end": "Ísafjörður",
+      "placeSlugs": [
+        "brjanslaekur",
+        "dynjandi",
+        "flokalundur",
+        "isafjordur",
+        "patreksfjordur",
+        "thingeyri"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjanesbaer-sandgerdi",
+      "number": "89",
+      "title": "89 Reykjanesbær - Sandgerði",
+      "alternativeName": "",
+      "start": "Reykjanesbær",
+      "end": "Sandgerði",
+      "placeSlugs": [
+        "gardur",
+        "reykjanesbaer",
+        "sandgerdi"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-akureyri",
+      "number": "ARA",
+      "title": "IRA Reykjavík - Akureyri",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Akureyri",
+      "placeSlugs": [
+        "akureyri",
+        "reykjavik"
+      ],
+      "operatorSlug": "icelandair",
+      "colour": "#1e73be",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-akureyri-akureyri-reykjavik",
+      "number": "57",
+      "title": "57 Reykjavík - Akureyri",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Akureyri",
+      "placeSlugs": [
+        "akranes",
+        "akureyri",
+        "baula",
+        "bifrost",
+        "blonduos-2",
+        "borgarnes",
+        "hvammstangavegur-crossroads",
+        "melahverfi",
+        "reykjavik",
+        "saudarkrokur",
+        "stadarskali",
+        "vallargrundkjalarnes",
+        "varmahlid",
+        "vidigerdi"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-bildudalur",
+      "number": "NRB",
+      "title": "NRB Reykjavík - Bíldudalur",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Bíldudalur",
+      "placeSlugs": [
+        "bildudalur-airport",
+        "reykjavik"
+      ],
+      "operatorSlug": "nordlandair",
+      "colour": "#59c13c",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-blue-lagoon",
+      "number": "BL",
+      "title": "BL Reykjavík - Blue Lagoon (DBL)",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Blue Lagoon",
+      "placeSlugs": [
+        "blue-lagoon",
+        "reykjavik"
+      ],
+      "operatorSlug": "destination-blue-lagoon",
+      "colour": "#1B61AA",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-blue-lagoon-2",
+      "number": "BL",
+      "title": "BL Reykjavík - Blue Lagoon (RE)",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Blue Lagoon",
+      "placeSlugs": [
+        "blue-lagoon",
+        "reykjavik"
+      ],
+      "operatorSlug": "reykjavik-excursions",
+      "colour": "#1B61AA",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/1353/1/Reykjavik_-_Blue_Lagoon_transfer"
+    },
+    {
+      "slug": "reykjavik-egilsstadir",
+      "number": "ARE",
+      "title": "IRE Reykjavík - Egilsstaðir",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Egilsstaðir",
+      "placeSlugs": [
+        "egilsstadir",
+        "reykjavik"
+      ],
+      "operatorSlug": "icelandair",
+      "colour": "#1B61AA",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-gjogur",
+      "number": "NRGJ",
+      "title": "NRG Reykjavík - Gjögur",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Gjögur",
+      "placeSlugs": [
+        "gjogur",
+        "reykjavik"
+      ],
+      "operatorSlug": "nordlandair",
+      "colour": "#41bc3a",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-hofn",
+      "number": "51",
+      "title": "51 Reykjavík - Höfn",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Höfn",
+      "placeSlugs": [
+        "300",
+        "hella",
+        "hofn",
+        "hveragerdi",
+        "hvolsvollur",
+        "jokulsarlon",
+        "kirkjubaejarklaustur",
+        "reykjavik",
+        "selfoss",
+        "skaftafell",
+        "skogar",
+        "vik"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-hofn-2",
+      "number": "ERH",
+      "title": "ERH Reykjavík - Höfn",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Höfn",
+      "placeSlugs": [
+        "hofn",
+        "hofn-airport",
+        "reykjavik"
+      ],
+      "operatorSlug": "eagle-air",
+      "colour": "#db324b",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-husavik",
+      "number": "ERHU",
+      "title": "ERHU Reykjavík - Húsavík",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Húsavík",
+      "placeSlugs": [
+        "husavik",
+        "reykjavik"
+      ],
+      "operatorSlug": "eagle-air",
+      "colour": "#C20D19",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-isafjordur",
+      "number": "ARÍ",
+      "title": "IRÍ Reykjavík - Ísafjörður",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Ísafjörður",
+      "placeSlugs": [
+        "isafjordur",
+        "isafjordur-airport",
+        "reykjavik"
+      ],
+      "operatorSlug": "icelandair",
+      "colour": "#1B61AA",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-kef-airport",
+      "number": "55",
+      "title": "55 Reykjavík - KEF Airport",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "KEF Airport",
+      "placeSlugs": [
+        "grindavik-crossroads",
+        "keflavik-international-airport",
+        "reykjanesbaer",
+        "reykjavik"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-kef-airport-flybus",
+      "number": "FB",
+      "title": "FB Reykjavík - KEF airport (Flybus)",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "KEF airport",
+      "placeSlugs": [
+        "keflavik-international-airport",
+        "reykjavik"
+      ],
+      "operatorSlug": "flybus",
+      "colour": "#1e73be",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 2,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
+    },
+    {
+      "slug": "reykjavik-landeyjahofn",
+      "number": "52",
+      "title": "52 Reykjavík - Landeyjahöfn",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Landeyjahöfn",
+      "placeSlugs": [
+        "hella",
+        "hveragerdi",
+        "hvolsvollur",
+        "landeyjahofn",
+        "reykjavik",
+        "selfoss"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-landmannalaugar-txl",
+      "number": "TXL",
+      "title": "TXL Reykjavík - Landmannalaugar",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Landmannalaugar",
+      "placeSlugs": [
+        "reykjavik"
+      ],
+      "operatorSlug": "trex",
+      "colour": "#81d742",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-skogar",
+      "number": "HB3",
+      "title": "HB3 Reykjavík - Skógar - Hiking Pass",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Skógar",
+      "placeSlugs": [
+        "hella",
+        "hvolsvollur",
+        "reykjavik",
+        "selfoss",
+        "skogar"
+      ],
+      "operatorSlug": "highland-bus",
+      "colour": "#23a1e0",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 3,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Highland%20sk%C3%B3gar"
+    },
+    {
+      "slug": "reykjavik-thorsmork-txth",
+      "number": "TXÞ",
+      "title": "TXÞ Reykjavík - Þórsmörk",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Þórsmörk",
+      "placeSlugs": [],
+      "operatorSlug": "trex",
+      "colour": "#81d742",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-vestmannaeyjar",
+      "number": "ERV",
+      "title": "ERV Reykjavík - Vestmannaeyjar",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Vestmannaeyjar",
+      "placeSlugs": [
+        "reykjavik",
+        "vestmannaeyjar"
+      ],
+      "operatorSlug": "eagle-air",
+      "colour": "#ce2955",
+      "mode": "flight",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "reykjavik-videy",
+      "number": "ERV",
+      "title": "ERV Reykjavík - Viðey",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Viðey",
+      "placeSlugs": [
+        "reykjavik",
+        "videy"
+      ],
+      "operatorSlug": "elding",
+      "colour": "#C20D19",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "saudarkrokur-drangey",
+      "number": "SD",
+      "title": "Sauðárkrókur - Drangey",
+      "alternativeName": "",
+      "start": "Sauðárkrókur",
+      "end": "Drangey",
+      "placeSlugs": [
+        "drangey",
+        "saudarkrokur"
+      ],
+      "operatorSlug": "saudarkrokur-drangey",
+      "colour": "#000000",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "sca-hvolsvollur-thorsmork-skogar",
+      "number": "SCA",
+      "title": "SCA Hvolsvöllur - Þórsmörk - Skógar",
+      "alternativeName": "",
+      "start": "Hvolsvöllur",
+      "end": "Þórsmörk - Skógar",
+      "placeSlugs": [
+        "bru",
+        "skogar",
+        "thorsmork"
+      ],
+      "operatorSlug": "southcoast-adventure",
+      "colour": "#424242",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "selfoss-fludir-laugarvatn-selfoss",
+      "number": "73",
+      "title": "73 Selfoss - Flúðir - Laugarvatn - Selfoss",
+      "alternativeName": "",
+      "start": "Selfoss",
+      "end": "Selfoss",
+      "placeSlugs": [
+        "borg",
+        "brautarholt",
+        "fludir",
+        "laugaras",
+        "laugarvatn",
+        "reykholt",
+        "selfoss",
+        "skeida-og-thjorsardalsvegur",
+        "thoroddsstadir",
+        "thrastalundur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "selfoss-fludir-selfoss",
+      "number": "72",
+      "title": "72 Selfoss - Flúðir - Selfoss",
+      "alternativeName": "",
+      "start": "Selfoss",
+      "end": "Selfoss",
+      "placeSlugs": [
+        "borg",
+        "brautarholt",
+        "fludir",
+        "laugaras",
+        "reykholt",
+        "selfoss",
+        "skeida-og-thjorsardalsvegur",
+        "thrastalundur"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "selfoss-stokkseyri-eyrarbakki",
+      "number": "ÁS",
+      "title": "ÁS Selfoss - Stokkseyri - Eyrarbakki",
+      "alternativeName": "",
+      "start": "Selfoss",
+      "end": "Eyrarbakki",
+      "placeSlugs": [
+        "eyrarbakki",
+        "sandvik",
+        "selfoss",
+        "stokkseyri",
+        "tjarnabyggd"
+      ],
+      "operatorSlug": "arborgarstraeto",
+      "colour": "#e2b434",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "seydisfjordur-egilsstadir",
+      "number": "93",
+      "title": "93 Seyðisfjörður - Egilsstaðir",
+      "alternativeName": "",
+      "start": "Seyðisfjörður",
+      "end": "Egilsstaðir",
+      "placeSlugs": [
+        "266",
+        "egilsstadir"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "seydisfjordur-torshavn-hirtshals",
+      "number": "SSH",
+      "title": "SSH Seyðisfjörður - Tórshavn - Hirtshals",
+      "alternativeName": "",
+      "start": "Seyðisfjörður",
+      "end": "Hirtshals",
+      "placeSlugs": [
+        "266"
+      ],
+      "operatorSlug": "smyril-line",
+      "colour": "#222220",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "stykkisholmur-flatey-brjanslaekur",
+      "number": "SSB",
+      "title": "SSB Stykkishólmur - Flatey - Brjánslækur",
+      "alternativeName": "",
+      "start": "Stykkishólmur",
+      "end": "Brjánslækur",
+      "placeSlugs": [
+        "brjanslaekur",
+        "flatey",
+        "stykkisholmur"
+      ],
+      "operatorSlug": "seatours",
+      "colour": "#000000",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 3,
+      "website": "",
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=181&searchParameter=stykkish%C3%B3lmur"
+    },
+    {
+      "slug": "stykkisholmur-hellissandur",
+      "number": "82",
+      "title": "82 Stykkishólmur - Hellissandur",
+      "alternativeName": "",
+      "start": "Stykkishólmur",
+      "end": "Hellissandur",
+      "placeSlugs": [
+        "grundarfjordur",
+        "hellissandur",
+        "olafsvik",
+        "rif",
+        "stykkisholmur",
+        "vatnaleid"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "txl-landmannalaugar-reykjavik",
+      "number": "TXL",
+      "title": "TXL Landmannalaugar - Reykjavík",
+      "alternativeName": "",
+      "start": "Landmannalaugar",
+      "end": "Reykjavík",
+      "placeSlugs": [
+        "hella",
+        "landmannalaugar",
+        "rjupnavellir"
+      ],
+      "operatorSlug": "trex",
+      "colour": "#81d742",
+      "mode": "bus",
+      "oneWay": true,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "txth-reykjavik-thorsmork",
+      "number": "TXÞ",
+      "title": "TXÞ Reykjavík - Þórsmörk - Reykjavík",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Þórsmörk",
+      "placeSlugs": [
+        "hella",
+        "hvolsvollur",
+        "reykjavik",
+        "thorsmork"
+      ],
+      "operatorSlug": "trex",
+      "colour": "#81d742",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "vestmannaeyjar-landeyjahofn",
+      "number": "HVE",
+      "title": "HVE Vestmannaeyjar - Landeyjahöfn",
+      "alternativeName": "",
+      "start": "Vestmannaeyjar",
+      "end": "Landeyjahöfn",
+      "placeSlugs": [
+        "landeyjahofn",
+        "vestmannaeyjar"
+      ],
+      "operatorSlug": "herjolfur",
+      "colour": "#6F6F6E",
+      "mode": "ferry",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "vogar-vogar-crossroads",
+      "number": "87",
+      "title": "87 Vogar - Vogar Crossroads",
+      "alternativeName": "",
+      "start": "Vogar",
+      "end": "Vogar Crossroads",
+      "placeSlugs": [
+        "vogar",
+        "vogar-crossroads"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    }
+  ],
+  "operators": [
+    {
+      "slug": "akranesstraeto",
+      "title": "Akranesstrætó",
+      "description": "Innanbæjarleiðir á Akranes, frítt í vagninn",
+      "phone": "433 1000",
+      "website": "https://www.akranes.is/thjonusta/samgongur-og-framkvaemdir/akranesstraeto",
+      "logo": null,
+      "colour": "#DFBC12",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "arborgarstraeto",
+      "title": "Árborgarstrætó",
+      "description": "",
+      "phone": "4801200",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "bjorgvin",
+      "title": "Björgvin",
+      "description": "Mjóifjörður - Neskaupstaður",
+      "phone": "8494790",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "bolungarvik-isafjordur",
+      "title": "Bolungarvík - Ísafjörður",
+      "description": "Bolungarvík - Ísafjörður - airport",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "borea",
+      "title": "Borea",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#723888",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "brjanslaekur-patreksfjordur-latrabjarg",
+      "title": "Brjánslækur - Patreksfjörður - Látrabjarg",
+      "description": "",
+      "phone": "4565006",
+      "website": "",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "destination-blue-lagoon",
+      "title": "Destination Blue Lagoon",
+      "description": "",
+      "phone": "4208800",
+      "website": "",
+      "logo": null,
+      "colour": "#1B61AA",
+      "partner": false,
+      "serviceType": "bltransfers"
+    },
+    {
+      "slug": "eagle-air",
+      "title": "Eagle Air",
+      "description": "",
+      "phone": "5624200",
+      "website": "",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "domesticflights"
+    },
+    {
+      "slug": "elding",
+      "title": "Elding",
+      "description": "Reykjavík - Viðey",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "flybus",
+      "title": "Flybus",
+      "description": "",
+      "phone": "5805400",
+      "website": "",
+      "logo": null,
+      "colour": "#5EA443",
+      "partner": true,
+      "serviceType": "kefairporttransfers"
+    },
+    {
+      "slug": "gentle-giants",
+      "title": "Gentle Giants",
+      "description": "Húsavík - Flatey",
+      "phone": "4641500",
+      "website": "",
+      "logo": null,
+      "colour": "rgba(255, 255, 255, 1)",
+      "partner": true,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "grimsey-dalvik",
+      "title": "Grímsey - Dalvík",
+      "description": "",
+      "phone": "8532211",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "herjolfur",
+      "title": "Herjólfur",
+      "description": "Vestmannaeyjar - Landeyjahöfn/Þorlákshöfn",
+      "phone": "4812800",
+      "website": "",
+      "logo": null,
+      "colour": "#6F6F6E",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "highland-bus",
+      "title": "Highland bus",
+      "description": "Iceland on your own",
+      "phone": "580 5400",
+      "website": "https://www.re.is/highland-bus/",
+      "logo": null,
+      "colour": "#009DE0",
+      "partner": true,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "hornstrandaferdir",
+      "title": "Hornstrandaferðir",
+      "description": "Ferry to Hornstrandir",
+      "phone": "8622221",
+      "website": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir",
+      "logo": null,
+      "colour": "#222220",
+      "partner": true,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "hriseydalvik",
+      "title": "Hrísey - Dalvík",
+      "description": "Bílaferja í Hrísey",
+      "phone": "8532211",
+      "website": "",
+      "logo": null,
+      "colour": "#6F6F6E",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "hriseysaevar",
+      "title": "Hrísey - Sævar",
+      "description": "Árskógssandur - Hrísey",
+      "phone": "6955544",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "icelandair",
+      "title": "Icelandair",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#1B61AA",
+      "partner": false,
+      "serviceType": "domesticflights"
+    },
+    {
+      "slug": "isafjordur-holmavik",
+      "title": "Ísafjörður - Hólmavík",
+      "description": "",
+      "phone": "4508060",
+      "website": "https://wp.publictransport.local/wp-content/uploads/latest_en.pdf",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "malarhorn",
+      "title": "Malarhorn",
+      "description": "Drangsnes - Grímsey",
+      "phone": "4614345",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "mulathing",
+      "title": "Múlaþing",
+      "description": "Fellabær - Egilsstaðir",
+      "phone": "867 0528",
+      "website": "https://www.mulathing.is/is/thjonusta/samgongur/straeto#",
+      "logo": null,
+      "colour": "#956447",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "myvatn-tours",
+      "title": "Mývatn Tours",
+      "description": "Mývatn - Askja",
+      "phone": "861 1920",
+      "website": "https://myvatntours.is/tours/askja-1/",
+      "logo": null,
+      "colour": "#222220",
+      "partner": true,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "nordlandair",
+      "title": "Nordlandair",
+      "description": "",
+      "phone": "4146910",
+      "website": "",
+      "logo": null,
+      "colour": "#5EA443",
+      "partner": false,
+      "serviceType": "domesticflights"
+    },
+    {
+      "slug": "patreksfjordur-bildudalur",
+      "title": "Patreksfjörður - Bíldudalur",
+      "description": "",
+      "phone": "8574826",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "patreksfjordur-bildudalur-airport",
+      "title": "Patreksfjörður - Bíldudalur airport",
+      "description": "",
+      "phone": "8930809",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "patreksfjordur-isafjordur",
+      "title": "Patreksfjörður - Ísafjörður",
+      "description": "",
+      "phone": "4565006",
+      "website": "",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "reykjavik-excursions",
+      "title": "Reykjavík Excursions",
+      "description": "",
+      "phone": "5805400",
+      "website": "",
+      "logo": null,
+      "colour": "#1B61AA",
+      "partner": true,
+      "serviceType": "bltransfers"
+    },
+    {
+      "slug": "saefari",
+      "title": "Sæfari",
+      "description": "Car ferry ",
+      "phone": "8532211",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "saudarkrokur-drangey",
+      "title": "Sauðárkrókur - Drangey",
+      "description": "",
+      "phone": "8210090",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "seatours",
+      "title": "Seatours",
+      "description": "",
+      "phone": "4332254",
+      "website": "",
+      "logo": null,
+      "colour": "#1B61AA",
+      "partner": true,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "smyril-line",
+      "title": "Smyril Line",
+      "description": "",
+      "phone": "+298 34 5900",
+      "website": "",
+      "logo": null,
+      "colour": "#222220",
+      "partner": false,
+      "serviceType": "scheduledferries"
+    },
+    {
+      "slug": "snaefellsbaer-straeto",
+      "title": "Snæfellsbær strætó",
+      "description": "Hellissandur - Rif - Ólafsvík, free bus",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "southcoast-adventure",
+      "title": "Southcoast Adventure",
+      "description": "",
+      "phone": "8673535",
+      "website": "",
+      "logo": null,
+      "colour": "#6F6F6E",
+      "partner": false,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "straetisvagnar-isafjardar",
+      "title": "Strætisvagnar Ísafjarðar",
+      "description": "",
+      "phone": "8936356",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "straeto",
+      "title": "Strætó",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#C20D19",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "strandferdir",
+      "title": "Strandferðir",
+      "description": "Norðurfjörður - Hornstrandir",
+      "phone": "8494079",
+      "website": "",
+      "logo": null,
+      "colour": "#6F6F6E",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "teitur",
+      "title": "Teitur",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "tourdesk",
+      "title": "TourDesk",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "rgba(255, 255, 255, 1)",
+      "partner": true,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "trex",
+      "title": "TREX",
+      "description": "",
+      "phone": "5876000",
+      "website": "",
+      "logo": null,
+      "colour": "#ACC434",
+      "partner": false,
+      "serviceType": "uncategorized"
+    },
+    {
+      "slug": "vesturferdir-west-tours",
+      "title": "Vesturferðir / West Tours",
+      "description": "",
+      "phone": "4565111",
+      "website": "",
+      "logo": null,
+      "colour": "#DC911B",
+      "partner": false,
+      "serviceType": "passengerferries"
+    },
+    {
+      "slug": "westfjords-local",
+      "title": "Main lines in the Westfords",
+      "description": "",
+      "phone": "",
+      "website": "",
+      "logo": null,
+      "colour": "#A88BBC",
+      "partner": false,
+      "serviceType": "schedpublic"
+    },
+    {
+      "slug": "westfords-adventures",
+      "title": "Westfjords Adventures",
+      "description": "CULTURAL WEST - jeep tour Westfjords",
+      "phone": "+354 456 5006",
+      "website": "https://westfjordsadventures.com/",
+      "logo": null,
+      "colour": "#A88BBC",
+      "partner": true,
+      "serviceType": "guided-tours"
+    }
+  ],
+  "serviceTypes": [
+    {
+      "slug": "uncategorized",
+      "name": "Uncategorized",
+      "season": "",
+      "prebooking": false,
+      "position": 0
+    },
+    {
+      "slug": "schedpublic",
+      "name": "Scheduled Public Buses",
+      "season": "",
+      "prebooking": false,
+      "position": 1
+    },
+    {
+      "slug": "passengerferries",
+      "name": "Passenger Ferries",
+      "season": "",
+      "prebooking": false,
+      "position": 2
+    },
+    {
+      "slug": "scheduledferries",
+      "name": "Scheduled Ferries",
+      "season": "",
+      "prebooking": false,
+      "position": 3
+    },
+    {
+      "slug": "domesticflights",
+      "name": "Domestic Flights",
+      "season": "",
+      "prebooking": false,
+      "position": 4
+    },
+    {
+      "slug": "kefairporttransfers",
+      "name": "Keflavik Airport Transfers",
+      "season": "",
+      "prebooking": false,
+      "position": 5
+    },
+    {
+      "slug": "bltransfers",
+      "name": "Blue Lagoon Transfers",
+      "season": "",
+      "prebooking": false,
+      "position": 6
+    },
+    {
+      "slug": "guided-tours",
+      "name": "Guided tours",
+      "season": "",
+      "prebooking": false,
+      "position": 7
+    }
+  ],
+  "regions": [
+    {
+      "slug": "capital-area",
+      "name": "Capital Area"
+    },
+    {
+      "slug": "east-iceland",
+      "name": "East Iceland"
+    },
+    {
+      "slug": "highlands",
+      "name": "Highlands"
+    },
+    {
+      "slug": "north-iceland",
+      "name": "North Iceland"
+    },
+    {
+      "slug": "reykjanes",
+      "name": "Reykjanes"
+    },
+    {
+      "slug": "south-iceland",
+      "name": "South Iceland"
+    },
+    {
+      "slug": "west-iceland",
+      "name": "West Iceland"
+    },
+    {
+      "slug": "westfjords",
+      "name": "Westfjords"
+    }
+  ],
+  "ads": [],
+  "options": {
+    "pdfLinks": [
+      {
+        "title": "PDF á íslensku",
+        "url": "https://wp.publictransport.local/wp-content/uploads/2026/05/PT2026_IS_06may2026.pdf"
+      },
+      {
+        "title": "PDF in English",
+        "url": "https://wp.publictransport.local/wp-content/uploads/2026/05/PT2026_EN_06may2026.pdf"
+      },
+      {
+        "title": "PDF am Deutsch",
+        "url": "https://wp.publictransport.local/wp-content/uploads/2026/05/PT2026_DE_06may2026.pdf"
+      }
+    ],
+    "pdfHeading": "Operator map 2026",
+    "infoLink": "https://cyclingiceland.is/wp-content/uploads/2022/06/CI2022_Usefulinfo_ENweb_24apr2022.pdf"
+  }
+}

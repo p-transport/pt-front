@@ -1,0 +1,17 @@
+<?php
+/**
+ * Plugin Name: PublicTransport
+ * Description: Post types, fields and the pt/v2 dataset endpoint for PublicTransport.is.
+ * Version: 1.0.0
+ * Requires PHP: 8.1
+ *
+ * Needs Advanced Custom Fields Pro and the ACF Color Palette field (operator colour).
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once __DIR__ . '/includes/post-types.php';
+require_once __DIR__ . '/includes/fields.php';
+require_once __DIR__ . '/includes/dataset.php';
