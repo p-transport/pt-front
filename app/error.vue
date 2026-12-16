@@ -2,7 +2,7 @@
   <NuxtLayout>
     <div class="subpage">
       <article class="subpage-article">
-        <h1 class="subpage-title">{{ notFound ? "This page doesn't exist." : 'Something went wrong.' }}</h1>
+        <h1 class="subpage-title">{{ notFound ? 'This page doesn’t exist.' : 'Something went wrong.' }}</h1>
         <p class="richtext">
           <a href="/" @click.prevent="clearError({ redirect: '/' })">Go to the map</a>
         </p>
