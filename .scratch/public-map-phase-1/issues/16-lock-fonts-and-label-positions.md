@@ -1,6 +1,6 @@
 # 16: Lock the fonts and settle label positions
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
@@ -22,3 +22,7 @@ The map on the site reads like the source drawing. A side-by-side render of the 
 
 - 02: Tokens, fonts and the app shell
 - 06: Tag segments and places
+
+## Comments
+
+- Started 2026-12-16 while ticket 06 is built and merged but still open for Arnór's route review. That review can change which routes a segment or place carries, not where labels sit or which fonts they use, so this ticket does not wait for it.
