@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const PT_POST_TYPES = [ 'markers', 'routes', 'providers', 'regions' ];
+const PT_POST_TYPES = [ 'markers', 'routes', 'providers', 'regions', 'ads' ];
 
 /**
  * The labels Custom Post Type UI generated from a plural and singular name.

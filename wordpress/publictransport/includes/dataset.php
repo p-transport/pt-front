@@ -127,7 +127,7 @@ function pt_dataset_build(): array {
 		'operators'    => [],
 		'serviceTypes' => [],
 		'regions'      => [],
-		'ads'          => [],
+		'ads'          => pt_dataset_ads( $place_slugs, $region_slugs ),
 		'options'      => pt_dataset_options(),
 	];
 

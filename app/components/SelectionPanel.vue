@@ -131,6 +131,8 @@
       </template>
 
       <NuxtLink v-else :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
+
+      <AdSlot class="panel-ad" placement="panel" :place="panel.kind === 'place' ? panel.slug : null" :panel="true" />
     </div>
   </section>
 </template>
@@ -141,6 +143,7 @@ import { ArrowLeft, Bus, ExternalLink, Globe, Phone, Plane, Ship, X } from '@luc
 import type { RouteMode } from '~~/shared/types/dataset'
 import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
+import AdSlot from '~/components/AdSlot.vue'
 
 const props = defineProps<{ panel: Panel }>()
 const emit = defineEmits<{ close: [] }>()
@@ -229,6 +232,10 @@ function onHandleClick() {
 </script>
 
 <style scoped>
+.panel-ad {
+  margin-top: var(--space-5);
+}
+
 .panel {
   display: flex;
   flex-direction: column;
