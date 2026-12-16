@@ -34,7 +34,7 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preload', href: '/pt20260609_en.svg', as: 'image', type: 'image/svg+xml' },
+        { rel: 'preload', href: '/map/background.svg', as: 'image', type: 'image/svg+xml' },
         { rel: 'preload', href: '/fonts/source-sans-3-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
       ],
       style: [
@@ -61,7 +61,6 @@ export default defineNuxtConfig({
   css: [
     '~/assets/css/tokens.css',
     '~/assets/css/main.css',
-    '~/assets/css/leaflet.css',
   ],
 
   // Modules
@@ -77,11 +76,6 @@ export default defineNuxtConfig({
       })
     },
   ],
-
-  // Build Configuration
-  build: {
-    transpile: ['leaflet', '@vue-leaflet/vue-leaflet'],
-  },
 
   // Nuxt.js Runtime Config
   runtimeConfig: {
