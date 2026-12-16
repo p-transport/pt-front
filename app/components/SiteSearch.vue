@@ -69,7 +69,7 @@ const results = computed(() => searchDataset(dataset.value, query.value, limit))
 const hasQuery = computed(() => query.value.trim() !== '')
 const listOpen = computed(() => open.value && results.value.length > 0)
 const noMatch = computed(() => open.value && hasQuery.value && results.value.length === 0)
-const emptyText = computed(() => `No places or operators match '${query.value.trim()}'.`)
+const emptyText = computed(() => `No places or operators match ‘${query.value.trim()}’.`)
 const activeId = computed(() => (listOpen.value && active.value >= 0 ? `site-search-option-${active.value}` : undefined))
 
 const announcement = computed(() => {

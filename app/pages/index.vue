@@ -1,6 +1,21 @@
 <template>
   <div class="map-home" :class="{ 'map-home--panel': selected.panel }">
     <ModeFilter class="map-filter" :filter="filter" @toggle="toggleMode" />
+    <!-- Before the map in the tab order, beside the filter, not after its 245 stops. -->
+    <div class="map-controls">
+      <button type="button" class="map-button map-button--text" @click="showWholeMap">
+        Show whole map
+      </button>
+      <div class="map-zoom">
+        <button type="button" class="map-button" aria-label="Zoom in" :disabled="isMaxZoom" @click="zoomIn">
+          <Plus :size="20" aria-hidden="true" />
+        </button>
+        <button type="button" class="map-button" aria-label="Zoom out" :disabled="isWholeMap" @click="zoomOut">
+          <Minus :size="20" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
+
     <div
       ref="viewport"
       class="map-viewport"
@@ -25,20 +40,6 @@
       </ClientOnly>
     </div>
     <p id="map-keys" class="sr-only">Use the arrow keys to pan and plus and minus to zoom. Press Tab to move between places, then between route lines.</p>
-
-    <div class="map-controls">
-      <button type="button" class="map-button map-button--text" @click="showWholeMap">
-        Show whole map
-      </button>
-      <div class="map-zoom">
-        <button type="button" class="map-button" aria-label="Zoom in" :disabled="isMaxZoom" @click="zoomIn">
-          <Plus :size="20" aria-hidden="true" />
-        </button>
-        <button type="button" class="map-button" aria-label="Zoom out" :disabled="isWholeMap" @click="zoomOut">
-          <Minus :size="20" aria-hidden="true" />
-        </button>
-      </div>
-    </div>
 
     <AdSlot
       class="floating-ad-container"
@@ -396,6 +397,7 @@ onMounted(async () => {
 
 .map-controls {
   position: absolute;
+  z-index: 1;
   top: var(--space-3);
   right: calc(var(--space-3) + env(safe-area-inset-right, 0px));
   display: flex;

@@ -216,7 +216,7 @@ const headingText = computed(() => {
     case 'stretch':
       return 'Routes on this stretch'
     case 'notFound':
-      return "This page doesn't exist."
+      return 'This page doesn’t exist.'
   }
 })
 
@@ -306,6 +306,8 @@ function onHandleClick() {
 @media (max-width: 839.98px) {
   .panel {
     position: absolute;
+    /* Over the map's filter and buttons when pulled to full height. */
+    z-index: 2;
     left: 0;
     right: 0;
     bottom: 0;
