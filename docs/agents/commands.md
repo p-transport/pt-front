@@ -12,8 +12,10 @@ What agents run in this repo. Package manager: `npm`. Requires Node 22 or newer.
 | Test (full suite) | `npm test` |
 | Test one file | `npx vitest run tests/dataset-integrity/dataset-integrity.test.ts` |
 | Typecheck | `npm run typecheck` |
+| Dev server with the local WordPress | `TMPDIR=/tmp NUXT_PUBLIC_API_BASE_URL=http://localhost:10024/wp-json npm run dev` |
+| Save the local dataset as the test fixture | see `docs/map-update-process.md`, "A route or a place changes in WordPress" |
 
-Tests are Vitest, in `tests/`. `npm run typecheck` covers the app and `shared/` but not `tests/`, and currently fails on one error in `app/plugins/leaflet.client.ts`, which goes when Leaflet is removed. No lint command is configured. Add a row here when one is.
+Tests are Vitest, in `tests/`. `npm run typecheck` covers the app and `shared/` but not `tests/`. No lint command is configured. Add a row here when one is.
 
 ## Importing the map drawing
 
