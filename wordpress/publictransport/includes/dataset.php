@@ -176,7 +176,10 @@ function pt_dataset_build(): array {
 
 		if ( in_array( 'isflight', $mode_flags, true ) ) {
 			$mode = 'flight';
-		} elseif ( array_intersect( [ 'isferry', 'iscarferry' ], $mode_flags ) ) {
+		} elseif ( in_array( 'iscarferry', $mode_flags, true ) ) {
+			// A car ferry carries foot passengers too, so it wins when both are ticked.
+			$mode = 'carFerry';
+		} elseif ( in_array( 'isferry', $mode_flags, true ) ) {
 			$mode = 'ferry';
 		} else {
 			$mode = 'bus';
@@ -205,7 +208,14 @@ function pt_dataset_build(): array {
 		'hide_empty' => false,
 		'orderby'    => 'term_id',
 	] );
+	// WordPress always keeps its default category. It is a service type only
+	// while an operator is still filed under it.
+	$default_term = (int) get_option( 'default_category' );
+	$used_types   = array_column( $data['operators'], 'serviceType' );
 	foreach ( is_array( $terms ) ? $terms : [] as $position => $term ) {
+		if ( $term->term_id === $default_term && ! in_array( $term->slug, $used_types, true ) ) {
+			continue;
+		}
 		$data['serviceTypes'][] = [
 			'slug'       => $term->slug,
 			'name'       => $term->name,

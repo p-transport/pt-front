@@ -32,3 +32,4 @@ A visitor opening About, How to use or the cookie page sees the new look from `D
 - Inert until their tickets: the search field is disabled (ticket 12); Operators links to `/operators`, which is a 404 until ticket 10.
 - `Lpolymarker.vue` and `AdBanner.vue` still hard-code their old colours; they are replaced by tickets 05, 07 and 13.
 - For Arnór to confirm: the phone header has no logo (the spec names only the search field and the menu button); "Map" in the menu is the way home.
+- Arnór, 16 Dec 2026: the phone header gets a PT logo top left. Added: the short mark "PT" below 840px, the full name from 840px, both linking to the map. Not yet looked at in a browser; it is on the list for the interface review.

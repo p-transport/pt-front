@@ -21,3 +21,8 @@ A traveller switches bus, ferry or flight off and on. The map dims the segments 
 ## Blocked by
 
 - 07: Place selection and the panel
+
+## Comments
+
+- Arnór, 16 Dec 2026: a car ferry is different from a ferry, and the dataset now has `carFerry` as its own mode. The spec's filter has three choices (bus, ferry, flight). Open for Arnór before this ticket starts: does the ferry choice cover car ferries, or does the filter get a fourth choice?
+- Arnór, 16 Dec 2026: answered. The filter keeps three choices and "Ferry" covers passenger ferries and car ferries. Route lists still label a car ferry as a car ferry.

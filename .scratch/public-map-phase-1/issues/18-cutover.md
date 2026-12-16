@@ -22,3 +22,7 @@ The new site replaces the old one at www.publictransport.is with no gap. The old
 ## Blocked by
 
 - 17: Launch checks and docs
+
+## Comments
+
+- Content changes made on the local WordPress that production needs too (Arnór, 16 Dec 2026): create the service type "Scheduled Tourist Buses" and move Highland bus, TREX, Southcoast Adventure and Mývatn Tours into it; move Teitur to "Scheduled Public Buses"; remove TourDesk from the operators.

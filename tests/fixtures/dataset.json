@@ -1,5 +1,5 @@
 {
-  "version": "72b632e4c503",
+  "version": "7ae47e75e8d4",
   "places": [
     {
       "slug": "265",
@@ -1438,7 +1438,7 @@
       ],
       "operatorSlug": "saefari",
       "colour": "#222220",
-      "mode": "ferry",
+      "mode": "carFerry",
       "oneWay": false,
       "priority": 4,
       "website": "",
@@ -1457,7 +1457,7 @@
       ],
       "operatorSlug": "saefari",
       "colour": "#222220",
-      "mode": "ferry",
+      "mode": "carFerry",
       "oneWay": false,
       "priority": 4,
       "website": "",
@@ -2512,7 +2512,7 @@
       ],
       "operatorSlug": "smyril-line",
       "colour": "#222220",
-      "mode": "ferry",
+      "mode": "carFerry",
       "oneWay": false,
       "priority": 4,
       "website": "",
@@ -2532,7 +2532,7 @@
       ],
       "operatorSlug": "seatours",
       "colour": "#000000",
-      "mode": "ferry",
+      "mode": "carFerry",
       "oneWay": false,
       "priority": 3,
       "website": "",
@@ -2615,7 +2615,7 @@
       ],
       "operatorSlug": "herjolfur",
       "colour": "#6F6F6E",
-      "mode": "ferry",
+      "mode": "carFerry",
       "oneWay": false,
       "priority": 4,
       "website": "",
@@ -2794,7 +2794,7 @@
       "logo": null,
       "colour": "#009DE0",
       "partner": true,
-      "serviceType": "uncategorized"
+      "serviceType": "scheduled-tourist-buses"
     },
     {
       "slug": "hornstrandaferdir",
@@ -2882,7 +2882,7 @@
       "logo": null,
       "colour": "#222220",
       "partner": true,
-      "serviceType": "uncategorized"
+      "serviceType": "scheduled-tourist-buses"
     },
     {
       "slug": "nordlandair",
@@ -3003,7 +3003,7 @@
       "logo": null,
       "colour": "#6F6F6E",
       "partner": false,
-      "serviceType": "uncategorized"
+      "serviceType": "scheduled-tourist-buses"
     },
     {
       "slug": "straetisvagnar-isafjardar",
@@ -3047,18 +3047,7 @@
       "logo": null,
       "colour": "#DC911B",
       "partner": false,
-      "serviceType": "uncategorized"
-    },
-    {
-      "slug": "tourdesk",
-      "title": "TourDesk",
-      "description": "",
-      "phone": "",
-      "website": "",
-      "logo": null,
-      "colour": "rgba(255, 255, 255, 1)",
-      "partner": true,
-      "serviceType": "uncategorized"
+      "serviceType": "schedpublic"
     },
     {
       "slug": "trex",
@@ -3069,7 +3058,7 @@
       "logo": null,
       "colour": "#ACC434",
       "partner": false,
-      "serviceType": "uncategorized"
+      "serviceType": "scheduled-tourist-buses"
     },
     {
       "slug": "vesturferdir-west-tours",
@@ -3106,13 +3095,6 @@
     }
   ],
   "serviceTypes": [
-    {
-      "slug": "uncategorized",
-      "name": "Uncategorized",
-      "season": "",
-      "prebooking": false,
-      "position": 0
-    },
     {
       "slug": "schedpublic",
       "name": "Scheduled Public Buses",
@@ -3161,6 +3143,13 @@
       "season": "",
       "prebooking": false,
       "position": 7
+    },
+    {
+      "slug": "scheduled-tourist-buses",
+      "name": "Scheduled Tourist Buses",
+      "season": "",
+      "prebooking": false,
+      "position": 8
     }
   ],
   "regions": [

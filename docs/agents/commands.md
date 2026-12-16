@@ -13,7 +13,7 @@ What agents run in this repo. Package manager: `npm`. Requires Node 22 or newer.
 | Test one file | `npx vitest run tests/dataset-integrity/dataset-integrity.test.ts` |
 | Typecheck | `npm run typecheck` |
 
-Tests are Vitest, in `tests/`. `npm run typecheck` covers the app and `shared/` but not `tests/`, and currently fails on errors in legacy files (`app/plugins/*`, `nuxt.config.ts`) that the rebuild removes. No lint command is configured. Add a row here when one is.
+Tests are Vitest, in `tests/`. `npm run typecheck` covers the app and `shared/` but not `tests/`, and currently fails on one error in `app/plugins/leaflet.client.ts`, which goes when Leaflet is removed. No lint command is configured. Add a row here when one is.
 
 ## Importing the map drawing
 

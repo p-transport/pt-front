@@ -1,7 +1,10 @@
 <template>
   <header ref="header" class="nav" @keydown.esc="closeAll">
     <div class="nav-row">
-      <NuxtLink to="/" class="nav-logo">PublicTransport.is</NuxtLink>
+      <NuxtLink to="/" class="nav-logo" aria-label="PublicTransport.is, the map">
+        <span class="nav-logo-short" aria-hidden="true">PT</span>
+        <span class="nav-logo-full" aria-hidden="true">PublicTransport.is</span>
+      </NuxtLink>
 
       <div role="search" class="nav-search">
         <label for="site-search" class="sr-only">Search places and operators</label>
@@ -186,7 +189,7 @@ onBeforeUnmount(() => {
 
 /* Logo: the only place red appears */
 .nav-logo {
-  display: none;
+  display: block;
   flex-shrink: 0;
   padding: var(--space-1) var(--space-3);
   background: var(--color-logo);
@@ -197,6 +200,11 @@ onBeforeUnmount(() => {
   border-radius: var(--radius-sm);
   text-decoration: none;
   white-space: nowrap;
+}
+
+/* On a phone the logo is the short mark; the full name shows from 840px */
+.nav-logo-full {
+  display: none;
 }
 
 /* Search field (its behaviour comes with search) */
@@ -405,8 +413,12 @@ onBeforeUnmount(() => {
     padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
   }
 
-  .nav-logo {
-    display: block;
+  .nav-logo-short {
+    display: none;
+  }
+
+  .nav-logo-full {
+    display: inline;
   }
 
   .nav-search {

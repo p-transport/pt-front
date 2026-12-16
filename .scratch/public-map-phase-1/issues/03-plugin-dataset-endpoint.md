@@ -36,3 +36,4 @@ A developer requests one address on the local WordPress and gets everything the 
 - Provisional until later tickets: `placeSlugs` in slug order and three routes with none (08); `season`, `prebooking` and `position` on service types (10); `ads` always empty (13).
 - Data gaps, for ticket 08's cleanup: place `dettifoss` has no region; route `bl-kef-airport-blue-lagoon-ad` points at a deleted operator; five routes have no number.
 - For Arnór: the five car-ferry routes come back as mode `ferry`. "Uncategorized" is listed as a service type and covers 6 operators. The ACF options page is still added by the theme, not the plugin.
+- Arnór, 16 Dec 2026: a car ferry is different from a ferry. `mode` is now `bus | ferry | carFerry | flight`; a route ticked as both ferry and car ferry is a car ferry. Five routes are car ferries. Fixture version `c2356894c038`.
