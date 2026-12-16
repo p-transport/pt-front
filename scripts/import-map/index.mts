@@ -7,7 +7,8 @@
 // skips the unused routes and the German and Icelandic text layers. Matches
 // each place label to a place in the dataset by its text and prints the
 // labels it could not match. It keeps the tagging (routes on segments, badges
-// and symbols, and place matches) of the map document it replaces. The output
+// and symbols, and place matches) and the hand-moved labels of the map
+// document it replaces. It stops on a font cut with no open stand-in. The output
 // depends only on the inputs.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -15,6 +16,7 @@ import { dirname, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import type { LineStyle, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapRouteBadge, MapSegment, MapSymbol, MapSymbolPath, MapTextLine, TextStyle } from '../../shared/types/map-document.ts'
 import type { Dataset } from '../../shared/types/dataset.ts'
+import { sourceCutOf, standInFor } from '../../shared/utils/map-fonts.ts'
 import { readPdfPage, type PdfPath, type PdfTextRun } from './read-pdf.mts'
 
 const root = resolve(import.meta.dirname, '../..')
@@ -387,6 +389,11 @@ marks.forEach((m, i) => {
 })
 if (lonelyMarks.length) throw new Error(`Place marks with no label near them: ${lonelyMarks.map(m => `${m.position.x},${m.position.y}`).join('; ')}`)
 
+// Every text style must have an open stand-in for the site to draw it in.
+const textStyles = [...places.map(p => p.label), ...notes].filter(t => t.text).flatMap(t => [t.style, ...(t.lines ?? []).flatMap(l => l.style ? [l.style] : [])])
+const noStandIn = [...new Set(textStyles.filter(s => !standInFor(s)).map(sourceCutOf))]
+if (noStandIn.length) throw new Error(`No open stand-in for the source cuts ${noStandIn.join(', ')}: add them to shared/utils/map-fonts.ts.`)
+
 // ---------------------------------------------------------------------------
 // Match place labels to the dataset by text.
 
@@ -421,14 +428,14 @@ places.forEach((p, i) => {
 
 // ---------------------------------------------------------------------------
 // Keep the tagging. The map document being replaced holds the routes on each
-// segment, badge and symbol and the place matches made since (on the tagging
-// page or by hand). Each is carried over to the item drawn at the same
+// segment, badge and symbol, the place matches made since (on the tagging
+// page or by hand) and the labels moved by hand. Each is carried over to the item drawn at the same
 // geometry and position in the new import; what no longer matches is printed.
 
 const outPath = resolve(root, args.out)
 const previous = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) as MapDocument : undefined
 const at = (a: { x: number, y: number }, b: { x: number, y: number }) => a.x === b.x && a.y === b.y
-const kept = { segments: 0, places: 0, routeBadges: 0, symbols: 0 }
+const kept = { segments: 0, places: 0, routeBadges: 0, symbols: 0, moved: 0 }
 const lost: string[] = []
 if (previous) {
   for (const old of previous.segments) {
@@ -458,6 +465,10 @@ if (previous) {
     if (p) {
       p.slug = old.slug
       if (old.orientation) p.orientation = true
+      if (old.label.offset) {
+        p.label.offset = { ...old.label.offset }
+        kept.moved++
+      }
       if (p.slug || p.orientation) unmatchedWhy.delete(p)
       kept.places++
     }
@@ -479,6 +490,15 @@ if (previous) {
       kept.symbols++
     }
     else if (old.route) lost.push(`  ${old.kind} symbol (${old.route}): no symbol of that kind at the same position`)
+  }
+  for (const old of previous.notes) {
+    if (!old.offset) continue
+    const n = notes.find(n => n.text === old.text && at(n.position, old.position))
+    if (n) {
+      n.offset = { ...old.offset }
+      kept.moved++
+    }
+    else lost.push(`  moved note ${JSON.stringify(old.text)}: no note with the same text and position`)
   }
 }
 for (const s of symbols) if (s.route === '') delete s.route
@@ -552,7 +572,7 @@ console.log(`  ${notes.length} notes`)
 console.log(`  background: ${backgroundPaths.length} paths (${leftovers.length} from ${NETWORK}); ${backgroundImages.length} images not carried`)
 console.log(`Skipped layers: ${SKIPPED.join(', ')}`)
 if (previous) {
-  console.log(`Kept the tagging of ${kept.segments} segments, ${kept.places} places, ${kept.routeBadges} route badges and ${kept.symbols} symbols from the previous map document.`)
+  console.log(`Kept the tagging of ${kept.segments} segments, ${kept.places} places, ${kept.routeBadges} route badges and ${kept.symbols} symbols, and ${kept.moved} labels and notes moved by hand, from the previous map document.`)
   console.log(`${lost.length} tagged items not found in the new drawing:`)
   console.log(lost.join('\n') || '  none')
 }
