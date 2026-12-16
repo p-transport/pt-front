@@ -146,6 +146,11 @@ import { ref } from 'vue'
 
 const resetDone = ref(false)
 
+useSeoMeta({
+  title: 'Cookie & privacy policy | PublicTransport.is',
+  description: 'How PublicTransport.is uses cookies and browser storage, and how to change your choice.',
+})
+
 function resetConsent() {
   localStorage.removeItem('cookie_consent')
   resetDone.value = true

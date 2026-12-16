@@ -4,7 +4,9 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  ssr: false,
+  // Generation renders every page's title, description and panel into its
+  // HTML; the map itself renders in the browser (spec, "Site").
+  ssr: true,
 
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
@@ -34,23 +36,6 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'preload', href: '/map/background.svg', as: 'image', type: 'image/svg+xml' },
         { rel: 'preload', href: '/fonts/source-sans-3-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
-      ],
-      style: [
-        {
-          innerHTML: [
-            'html{background-color:#E3E3E3}',
-            '#page-loader{position:fixed;inset:0;background:#E3E3E3;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s ease}',
-            '#page-loader.out{opacity:0;pointer-events:none}',
-            '@keyframes pl-spin{to{transform:rotate(360deg)}}',
-            '#page-loader-ring{width:144px;height:144px;border:6px solid rgba(17,17,17,.12);border-top-color:#111;border-radius:50%;animation:pl-spin .75s linear infinite}',
-            '@media (prefers-reduced-motion:reduce){#page-loader-ring{animation:none}}',
-          ].join('')
-        }
-      ],
-      script: [
-        {
-          innerHTML: '(function(){function mk(){var d=document.createElement("div");d.id="page-loader";var r=document.createElement("div");r.id="page-loader-ring";d.appendChild(r);document.body.appendChild(d);}if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();'
-        }
       ]
     }
   },
@@ -78,7 +63,8 @@ export default defineNuxtConfig({
   // Nuxt.js Runtime Config
   runtimeConfig: {
     public: {
-      apiBaseUrl: 'https://wp.publictransport.is/wp-json',
+      // Read by the build (`modules/dataset.ts`) and by the refresh on load.
+      apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'https://wp.publictransport.is/wp-json',
       // From the environment only; without an ID, analytics is off.
       googleAnalyticsMeasurementId: process.env.GOOGLE_ANALYTICS_ID ?? ''
     }
