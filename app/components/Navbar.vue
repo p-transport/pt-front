@@ -1,7 +1,7 @@
 <template>
   <header ref="header" class="nav" @keydown.esc="closeAll">
     <div class="nav-row">
-      <NuxtLink to="/" class="nav-logo" aria-label="PublicTransport.is, the map">
+      <NuxtLink to="/" class="nav-logo" aria-label="PublicTransport.is, the map" :aria-current="current('/')">
         <span class="nav-logo-short" aria-hidden="true">PT</span>
         <span class="nav-logo-full" aria-hidden="true">PublicTransport.is</span>
       </NuxtLink>
@@ -10,12 +10,12 @@
 
       <nav aria-label="Main" class="nav-links">
         <ul class="nav-list">
-          <li><NuxtLink :to="operatorsLink" class="nav-link">Operators</NuxtLink></li>
+          <li><NuxtLink :to="operatorsLink" class="nav-link" :aria-current="current('/operators')">Operators</NuxtLink></li>
           <li><NuxtLink to="/about" class="nav-link">About</NuxtLink></li>
           <li><NuxtLink to="/howtouse" class="nav-link">How to use</NuxtLink></li>
           <li v-if="infoLink">
-            <a :href="infoLink.link_url" target="_blank" rel="noopener" class="nav-link">
-              {{ infoLink.link_title }}
+            <a :href="infoLink.url" target="_blank" rel="noopener" class="nav-link">
+              {{ infoLink.title }}
               <ExternalLink class="nav-link-icon" :size="14" aria-hidden="true" />
               <span class="sr-only">(opens in a new tab)</span>
             </a>
@@ -34,9 +34,9 @@
             </button>
             <Transition name="nav-pop">
               <ul v-show="pdfOpen" id="nav-pdf-list" class="nav-pdf-list">
-                <li v-for="link in pdfLinks" :key="link.file">
-                  <a :href="link.file" target="_blank" rel="noopener" class="nav-pdf-link" @click="pdfOpen = false; openPdf(link)">
-                    {{ link.link_title }}
+                <li v-for="link in pdfLinks" :key="link.url">
+                  <a :href="link.url" target="_blank" rel="noopener" class="nav-pdf-link" @click="pdfOpen = false; openPdf(link)">
+                    {{ link.title }}
                     <ExternalLink class="nav-link-icon" :size="14" aria-hidden="true" />
                     <span class="sr-only">(opens in a new tab)</span>
                   </a>
@@ -64,13 +64,13 @@
     <Transition name="nav-pop">
       <nav v-show="menuOpen" id="nav-menu" aria-label="Main" class="nav-menu">
         <ul class="nav-menu-list">
-          <li><NuxtLink to="/" class="nav-menu-link">Map</NuxtLink></li>
-          <li><NuxtLink :to="operatorsLink" class="nav-menu-link">Operators</NuxtLink></li>
+          <li><NuxtLink to="/" class="nav-menu-link" :aria-current="current('/')">Map</NuxtLink></li>
+          <li><NuxtLink :to="operatorsLink" class="nav-menu-link" :aria-current="current('/operators')">Operators</NuxtLink></li>
           <li><NuxtLink to="/about" class="nav-menu-link">About</NuxtLink></li>
           <li><NuxtLink to="/howtouse" class="nav-menu-link">How to use</NuxtLink></li>
           <li v-if="infoLink">
-            <a :href="infoLink.link_url" target="_blank" rel="noopener" class="nav-menu-link">
-              {{ infoLink.link_title }}
+            <a :href="infoLink.url" target="_blank" rel="noopener" class="nav-menu-link">
+              {{ infoLink.title }}
               <ExternalLink class="nav-link-icon" :size="16" aria-hidden="true" />
               <span class="sr-only">(opens in a new tab)</span>
             </a>
@@ -79,9 +79,9 @@
         <template v-if="pdfLinks.length">
           <h2 id="nav-menu-pdf-heading" class="nav-menu-heading">{{ pdfTitle }}</h2>
           <ul class="nav-menu-list" aria-labelledby="nav-menu-pdf-heading">
-            <li v-for="link in pdfLinks" :key="link.file">
-              <a :href="link.file" target="_blank" rel="noopener" class="nav-menu-link" @click="openPdf(link)">
-                {{ link.link_title }}
+            <li v-for="link in pdfLinks" :key="link.url">
+              <a :href="link.url" target="_blank" rel="noopener" class="nav-menu-link" @click="openPdf(link)">
+                {{ link.title }}
                 <ExternalLink class="nav-link-icon" :size="16" aria-hidden="true" />
                 <span class="sr-only">(opens in a new tab)</span>
               </a>
@@ -96,14 +96,17 @@
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import { ChevronDown, ExternalLink, Menu, X } from '@lucide/vue'
+import { useDataset } from '~/composables/useDataset'
+import type { DatasetOptions } from '~~/shared/types/dataset'
 
-interface InfoLink { link_title: string, link_url: string }
-interface PdfLink { link_title: string, file: string }
+type PdfLink = DatasetOptions['pdfLinks'][number]
 
 const route = useRoute()
 // The operator list keeps the map's mode filter, which lives in the address.
 const operatorsLink = computed(() => ({ path: '/operators', query: route.query.modes ? { modes: route.query.modes } : {} }))
-const config = useRuntimeConfig()
+// `/operators` and every map address are aliases of one page, which the
+// router would mark current on all of them: compare the path instead.
+const current = (path: string) => (route.path.replace(/(.)\/$/, '$1') === path ? 'page' : undefined)
 
 const header = ref<HTMLElement | null>(null)
 const pdfMenu = ref<HTMLElement | null>(null)
@@ -112,9 +115,12 @@ const pdfButton = ref<HTMLButtonElement | null>(null)
 
 const menuOpen = ref(false)
 const pdfOpen = ref(false)
-const infoLink = ref<InfoLink | null>(null)
-const pdfLinks = ref<PdfLink[]>([])
-const pdfTitle = ref('PDF maps')
+// The info link and the PDF menu come from the dataset's options, so they
+// are in the generated HTML and follow the live refresh.
+const dataset = useDataset()
+const infoLink = computed(() => (dataset.value.options.infoLink.url ? dataset.value.options.infoLink : null))
+const pdfLinks = computed(() => dataset.value.options.pdfLinks)
+const pdfTitle = computed(() => dataset.value.options.pdfHeading || 'PDF maps')
 
 function closeAll() {
   if (menuOpen.value) menuButton.value?.focus()
@@ -126,8 +132,8 @@ function closeAll() {
 // A PDF has no slug of its own: its file name stands in for one.
 const { $track } = useNuxtApp()
 function openPdf(link: PdfLink) {
-  const slug = (link.file.split('/').pop() ?? '').replace(/\.pdf$/i, '')
-  $track('pdf_open', { slug, title: link.link_title })
+  const slug = (link.url.split('/').pop() ?? '').replace(/\.pdf$/i, '')
+  $track('pdf_open', { slug, title: link.title })
 }
 
 function onPdfFocusOut(event: FocusEvent) {
@@ -146,18 +152,8 @@ watch(() => route.path, () => {
   pdfOpen.value = false
 })
 
-onMounted(async () => {
+onMounted(() => {
   document.addEventListener('pointerdown', onPointerDown)
-  try {
-    const res = await fetch(`${config.public.apiBaseUrl}/pt/v1/options`)
-    if (!res.ok) return
-    const data = await res.json()
-    if (data?.info?.link_url) infoLink.value = data.info
-    if (Array.isArray(data?.links)) pdfLinks.value = data.links
-    if (data?.links_title) pdfTitle.value = data.links_title
-  } catch (error) {
-    console.error('Error fetching navigation links:', error)
-  }
 })
 
 onBeforeUnmount(() => {
