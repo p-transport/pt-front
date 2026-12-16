@@ -25,3 +25,11 @@ The maintainer opens a route in WordPress and sees the places it serves, in orde
 
 - 03: Plugin with `pt/v2/dataset` from today's content
 - 06: Tag segments and places
+
+## Comments
+
+- Arnór, 16 Dec 2026, decisions for the cleanup (from ticket 06's findings):
+  - The June drawing's Strætó numbering is current and WordPress is behind. Renumber Reykjavík–Höfn from 51 to 52 and Reykjavík–Landeyjahöfn from 52 to 53. Add route 50 (Reykjavík–Akranes–Borgarnes) and route 51 (Reykjavík–Selfoss), and assign the five unassigned 50 and 51 badges and their segments to them.
+  - Delete route 61 Ísafjörður–Hólmavík, route 83 Hvammstangi–Hvammstangavegur and the Drangsnes–Grímsey ferry. Their entries leave `data/known-integrity-faults.json`.
+  - Still open from ticket 06's known faults: `bl-kef-airport-blue-lagoon-ad` (deleted operator); the stops `skeida-og-thjorsardalsvegur`, `thoroddsstadir` and `thrastalundur`, which the drawing does not show; the labels Hofsjökull and Papey, which have no place in WordPress.
+  - The changes go in the migration so production gets them too.

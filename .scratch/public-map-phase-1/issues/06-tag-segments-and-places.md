@@ -24,3 +24,12 @@ Arnór opens a development-only tagging page, sees the draft map, and reviews wh
 - 01: Test runner, dataset types and the integrity check
 - 03: Plugin with `pt/v2/dataset` from today's content
 - 04: Import the drawing into a draft map document
+
+## Comments
+
+- Built in `7f4da40`, `1b48269`, `b730375` and `f30a226`, merged into `rebuild`. Not finished: a follow-up is fixing one typecheck error and moving the tagging page onto the shared map renderer, and Arnór's review of the assignments is outstanding.
+- Open the page with `TMPDIR=/tmp npm run dev`, then `/dev/tagging`. (`nuxt dev` fails without `TMPDIR=/tmp`: the default temp path is too long for a unix socket.)
+- Known faults are listed with reasons in `data/known-integrity-faults.json` (10). The tests and the build fail on a new fault and on a listed fault that no longer occurs.
+- The 14 stub segments are kept and carry the routes of the dashed line they end. `segment-015` (an invisible white line at Geysir) and `segment-118` (a brown line from Akureyri to its airport) have no routes on purpose.
+- Re-import keeps the tagging: routes, place matches and mark splits carry over by geometry or position.
+- Arnór, 16 Dec 2026: the drawing's route numbers are current (50, 51, 52, 53); routes 61, 83 and Drangsnes–Grímsey are deleted. Both are carried out in ticket 08.
