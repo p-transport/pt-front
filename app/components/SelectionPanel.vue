@@ -28,9 +28,14 @@
       <span class="panel-grip" aria-hidden="true" />
     </button>
 
+    <NuxtLink v-if="panel.kind === 'operator'" :to="keepFilter('/operators')" class="panel-back">
+      <ArrowLeft :size="16" aria-hidden="true" />
+      All operators
+    </NuxtLink>
+
     <header class="panel-head">
       <h2 id="panel-heading" ref="heading" tabindex="-1" class="panel-heading">
-        {{ panel.kind === 'place' ? panel.title : "This page doesn't exist." }}
+        {{ headingText }}
       </h2>
       <button type="button" class="panel-close" aria-label="Close" @click="emit('close')">
         <X :size="20" aria-hidden="true" />
@@ -38,7 +43,30 @@
     </header>
 
     <div class="panel-body">
-      <template v-if="panel.kind === 'place'">
+      <template v-if="panel.kind === 'operator'">
+        <div v-if="panel.logo || panel.description || panel.phone || panel.website" class="operator-details">
+          <img v-if="panel.logo" :src="panel.logo" alt="" class="operator-logo">
+          <p v-if="panel.description" class="operator-description">{{ panel.description }}</p>
+          <ul v-if="panel.phone || panel.website" class="operator-contact">
+            <li v-if="panel.phone">
+              <a :href="`tel:${panel.phone.replace(/[^\d+]/g, '')}`" class="operator-contact-link">
+                <Phone :size="16" aria-hidden="true" />
+                {{ panel.phone }}
+              </a>
+            </li>
+            <li v-if="panel.website">
+              <a :href="panel.website" target="_blank" rel="noopener" class="operator-contact-link">
+                <Globe :size="16" aria-hidden="true" />
+                Website<span class="sr-only"> of {{ panel.title }} (opens in a new tab)</span>
+                <ExternalLink :size="14" aria-hidden="true" />
+              </a>
+            </li>
+          </ul>
+        </div>
+        <h3 class="panel-subheading">Routes</h3>
+      </template>
+
+      <template v-if="panel.kind === 'place' || panel.kind === 'operator'">
         <ul v-if="panel.routes.length" class="panel-routes" aria-label="Routes">
           <li v-for="r in panel.routes" :key="r.slug" class="route-row">
             <span
@@ -53,9 +81,9 @@
                   <component :is="modeIcon[r.mode]" :size="16" aria-hidden="true" />
                   {{ modeLabel[r.mode] }}
                 </span>
-                <template v-if="r.operator">
+                <template v-if="r.operator && panel.kind !== 'operator'">
                   <span aria-hidden="true">·</span>
-                  <span>{{ r.operator.title }}</span>
+                  <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(r.operator.slug)}`)" class="route-operator">{{ r.operator.title }}</NuxtLink>
                 </template>
               </p>
             </div>
@@ -66,27 +94,52 @@
           </li>
         </ul>
         <p v-else-if="panel.hiddenByFilter" class="panel-empty">
-          {{ panel.hiddenByFilter === 1 ? '1 route stops' : `${panel.hiddenByFilter} routes stop` }} here, but the filter on the map hides
-          {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          <template v-if="panel.kind === 'place'">
+            {{ panel.hiddenByFilter === 1 ? '1 route stops' : `${panel.hiddenByFilter} routes stop` }} here, but the filter on the map hides
+            {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          </template>
+          <template v-else>
+            {{ panel.title }} runs {{ panel.hiddenByFilter === 1 ? '1 route' : `${panel.hiddenByFilter} routes` }}, but the filter on the map hides
+            {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
+          </template>
         </p>
-        <p v-else class="panel-empty">No scheduled routes stop here.</p>
+        <p v-else class="panel-empty">{{ panel.kind === 'place' ? 'No scheduled routes stop here.' : 'No routes listed.' }}</p>
 
-        <a v-if="panel.toursUrl" :href="panel.toursUrl" target="_blank" rel="noopener" class="panel-tours">
+        <a v-if="panel.kind === 'place' && panel.toursUrl" :href="panel.toursUrl" target="_blank" rel="noopener" class="panel-tours">
           Find tours around {{ panel.title }}<span class="sr-only"> (opens in a new tab)</span>
           <ExternalLink :size="16" aria-hidden="true" />
         </a>
       </template>
 
-      <NuxtLink v-else to="/" class="panel-tours">Go to the map</NuxtLink>
+      <template v-else-if="panel.kind === 'operators'">
+        <p v-if="panel.hiddenByFilter" class="panel-empty">
+          The filter on the map hides {{ panel.hiddenByFilter === 1 ? '1 operator' : `${panel.hiddenByFilter} operators` }}.
+        </p>
+        <section v-for="group in panel.groups" :key="group.slug" class="operator-group" :aria-labelledby="`group-${group.slug}`">
+          <h3 :id="`group-${group.slug}`" class="panel-subheading">{{ group.name }}</h3>
+          <p v-if="groupLine(group)" class="operator-group-line">{{ groupLine(group) }}</p>
+          <ul class="operator-list">
+            <li v-for="o in group.operators" :key="o.slug">
+              <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(o.slug)}`)" class="operator-row">
+                <span class="operator-swatch" :style="{ backgroundColor: o.colour }" aria-hidden="true" />
+                <span class="operator-name">{{ o.title }}</span>
+                <span class="operator-count">{{ routeCount(o.routeCount) }}</span>
+              </NuxtLink>
+            </li>
+          </ul>
+        </section>
+      </template>
+
+      <NuxtLink v-else :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref, watch } from 'vue'
-import { Bus, ExternalLink, Plane, Ship, X } from '@lucide/vue'
+import { computed, ref, watch } from 'vue'
+import { ArrowLeft, Bus, ExternalLink, Globe, Phone, Plane, Ship, X } from '@lucide/vue'
 import type { RouteMode } from '~~/shared/types/dataset'
-import type { Panel } from '~~/shared/utils/selection'
+import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
 
 const props = defineProps<{ panel: Panel }>()
@@ -94,6 +147,36 @@ const emit = defineEmits<{ close: [] }>()
 
 const modeLabel: Record<RouteMode, string> = { bus: 'Bus', ferry: 'Ferry', carFerry: 'Car ferry', flight: 'Flight' }
 const modeIcon: Record<RouteMode, typeof Bus> = { bus: Bus, ferry: Ship, carFerry: Ship, flight: Plane }
+
+const headingText = computed(() => {
+  switch (props.panel.kind) {
+    case 'place':
+    case 'operator':
+      return props.panel.title
+    case 'operators':
+      return 'Operators'
+    case 'notFound':
+      return "This page doesn't exist."
+  }
+})
+
+/**
+ * A service type's season and pre-booking line, as the printed map words it:
+ * "All year, without pre-booking", the season alone when pre-booking is not
+ * stated, nothing when neither is.
+ */
+function groupLine(group: OperatorGroup): string {
+  const parts = [group.season.trim()].filter(Boolean)
+  if (group.prebooking) parts.push(`${group.prebooking} pre-booking`)
+  const line = parts.join(', ')
+  return line.charAt(0).toUpperCase() + line.slice(1)
+}
+
+// Moving between selections keeps the map's mode filter, which lives in the address.
+const route = useRoute()
+const keepFilter = (path: string) => ({ path, query: route.query.modes ? { modes: route.query.modes } : {} })
+
+const routeCount = (n: number) => n === 0 ? 'No routes' : n === 1 ? '1 route' : `${n} routes`
 
 const sheet = ref<HTMLElement | null>(null)
 const heading = ref<HTMLElement | null>(null)
@@ -402,6 +485,167 @@ function onHandleClick() {
 .panel-tours:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+.panel-back {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  align-self: flex-start;
+  min-height: 44px;
+  margin: 0 var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+@media (min-width: 840px) {
+  .panel-back {
+    margin-top: var(--space-2);
+  }
+
+  .panel-back + .panel-head {
+    padding-top: 0;
+  }
+}
+
+.panel-back:hover {
+  background: var(--color-surface-hover);
+}
+
+.panel-back:focus-visible,
+.route-operator:focus-visible,
+.operator-row:focus-visible,
+.operator-contact-link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.route-operator {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.route-operator:hover {
+  color: var(--color-text);
+}
+
+.operator-details {
+  padding-top: var(--space-2);
+}
+
+.operator-logo {
+  display: block;
+  max-width: 160px;
+  max-height: 64px;
+  margin-bottom: var(--space-3);
+  object-fit: contain;
+}
+
+.operator-description {
+  margin: 0 0 var(--space-3);
+  line-height: var(--leading-normal);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.operator-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.operator-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.operator-contact-link:hover,
+.operator-row:hover {
+  background: var(--color-surface-hover);
+}
+
+.operator-contact-link:active,
+.operator-row:active {
+  background: var(--color-surface-pressed);
+}
+
+.panel-subheading {
+  margin: var(--space-5) 0 0;
+  font-size: var(--text-base);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-snug);
+}
+
+.operator-group:first-of-type .panel-subheading,
+.panel-body > .panel-subheading:first-child {
+  margin-top: var(--space-3);
+}
+
+.operator-group-line {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.operator-list {
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.operator-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 44px;
+  padding: var(--space-2) var(--space-2);
+  margin: 0 calc(var(--space-2) * -1);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.operator-swatch {
+  flex: none;
+  width: 24px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  /* Keeps a white or very light operator colour visible on the white panel. */
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.2);
+}
+
+.operator-name {
+  flex: 1;
+  min-width: 0;
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
+  overflow-wrap: anywhere;
+}
+
+.operator-count {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
 }
 
 .panel-empty {

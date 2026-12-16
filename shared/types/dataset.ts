@@ -49,8 +49,11 @@ export interface DatasetOperator {
 export interface DatasetServiceType {
   slug: string
   name: string
+  /** When it runs, such as "All year"; empty when not stated. */
   season: string
-  prebooking: boolean
+  /** Whether travellers book ahead: "with" or "without" pre-booking, or null when not stated. */
+  prebooking: 'with' | 'without' | null
+  /** Order in the operator list, lower first. */
   position: number
 }
 

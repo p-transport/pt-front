@@ -212,18 +212,26 @@ function pt_dataset_build(): array {
 	// while an operator is still filed under it.
 	$default_term = (int) get_option( 'default_category' );
 	$used_types   = array_column( $data['operators'], 'serviceType' );
-	foreach ( is_array( $terms ) ? $terms : [] as $position => $term ) {
+	$sort_keys    = [];
+	foreach ( is_array( $terms ) ? $terms : [] as $term ) {
 		if ( $term->term_id === $default_term && ! in_array( $term->slug, $used_types, true ) ) {
 			continue;
 		}
+		$position               = get_term_meta( $term->term_id, 'position', true );
+		$prebooking             = get_term_meta( $term->term_id, 'prebooking', true );
 		$data['serviceTypes'][] = [
 			'slug'       => $term->slug,
 			'name'       => $term->name,
-			'season'     => '',
-			'prebooking' => false,
-			'position'   => $position,
+			'season'     => trim( pt_dataset_text( get_term_meta( $term->term_id, 'season', true ) ) ),
+			// 'with', 'without', or null when the service type does not say.
+			'prebooking' => in_array( $prebooking, [ 'with', 'without' ], true ) ? $prebooking : null,
+			'position'   => is_numeric( $position ) ? (int) $position : 0,
 		];
+		$sort_keys[ $term->slug ] = is_numeric( $position ) ? [ 0, (int) $position ] : [ 1, 0 ];
 	}
+	// In their set order, a service type with no position yet after those
+	// with one. The sort is stable, so the term order breaks ties.
+	usort( $data['serviceTypes'], fn ( $a, $b ) => $sort_keys[ $a['slug'] ] <=> $sort_keys[ $b['slug'] ] );
 
 	foreach ( $regions as $region ) {
 		$data['regions'][] = [
