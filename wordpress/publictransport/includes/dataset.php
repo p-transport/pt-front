@@ -218,11 +218,13 @@ function pt_dataset_build(): array {
 			continue;
 		}
 		$position               = get_term_meta( $term->term_id, 'position', true );
+		$prebooking             = get_term_meta( $term->term_id, 'prebooking', true );
 		$data['serviceTypes'][] = [
 			'slug'       => $term->slug,
 			'name'       => $term->name,
 			'season'     => trim( pt_dataset_text( get_term_meta( $term->term_id, 'season', true ) ) ),
-			'prebooking' => (bool) get_term_meta( $term->term_id, 'prebooking', true ),
+			// 'with', 'without', or null when the service type does not say.
+			'prebooking' => in_array( $prebooking, [ 'with', 'without' ], true ) ? $prebooking : null,
 			'position'   => is_numeric( $position ) ? (int) $position : 0,
 		];
 		$sort_keys[ $term->slug ] = is_numeric( $position ) ? [ 0, (int) $position ] : [ 1, 0 ];
