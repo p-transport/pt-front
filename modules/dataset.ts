@@ -18,6 +18,7 @@ import { resolve } from 'node:path'
 import { addTemplate, defineNuxtModule } from 'nuxt/kit'
 import type { Dataset } from '../shared/types/dataset'
 import type { MapDocument } from '../shared/types/map-document'
+import { isDataset } from '../shared/utils/dataset-refresh'
 import { checkDatasetIntegrity, compareWithKnownFaults, formatIntegrityFaults, type KnownFault } from '../shared/utils/dataset-integrity'
 
 const SAVED = 'tests/fixtures/dataset.json'
@@ -26,8 +27,8 @@ const CONTENT_PAGES = ['/about', '/howtouse', '/cookies']
 async function fetchDataset(url: string): Promise<Dataset> {
   const res = await fetch(url, { signal: AbortSignal.timeout(15_000) })
   if (!res.ok) throw new Error(`${res.status} ${res.statusText}`)
-  const data = await res.json() as Dataset
-  if (typeof data?.version !== 'string' || !Array.isArray(data.places)) throw new Error('the response is not a dataset')
+  const data: unknown = await res.json()
+  if (!isDataset(data)) throw new Error('the response is not a dataset')
   return data
 }
 

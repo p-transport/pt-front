@@ -3,14 +3,17 @@
 //
 // The embedded copy is the one the build read (`modules/dataset.ts`). In the
 // browser, `plugins/dataset-refresh.client.ts` fetches the dataset again once
-// the page has loaded and replaces the embedded copy when its version differs.
-// If that fetch fails the embedded copy stays and the traveller sees nothing.
+// the page has loaded and replaces the embedded copy when the answer is a whole
+// dataset with a different version (`shared/utils/dataset-refresh.ts`). If that
+// fetch fails or takes too long the embedded copy stays and the traveller sees
+// nothing.
 //
 // The copy is held outside `useState` so it is not repeated in every page's
 // payload: it is in the bundle already. The server never replaces it.
 
 import { readonly, ref, shallowRef } from 'vue'
 import type { Dataset } from '~~/shared/types/dataset'
+import { refreshedDataset } from '~~/shared/utils/dataset-refresh'
 import embedded from '#build/dataset.json'
 
 const dataset = shallowRef<Dataset>(embedded as Dataset)
@@ -28,12 +31,10 @@ export function useDatasetRefreshed() {
 
 export async function refreshDataset(url: string) {
   try {
-    const res = await fetch(url)
+    // A hanging endpoint must not hold back the not-found message for good.
+    const res = await fetch(url, { signal: AbortSignal.timeout(15_000) })
     if (!res.ok) return
-    const fresh = await res.json() as Dataset
-    if (typeof fresh?.version === 'string' && Array.isArray(fresh.places) && fresh.version !== dataset.value.version) {
-      dataset.value = fresh
-    }
+    dataset.value = refreshedDataset(dataset.value, await res.json())
   } catch {
     // Keep the embedded copy.
   } finally {
