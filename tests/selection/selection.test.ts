@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { selectionView } from '../../shared/utils/selection'
+import { segmentSelection, selectionView } from '../../shared/utils/selection'
 import { westFixture } from './fixtures'
 
 describe('selecting a place', () => {
@@ -228,5 +228,179 @@ describe('selecting an operator with the mode filter on', () => {
 
     expect(view.panel?.kind === 'operator' && view.panel.routes.map(r => r.number)).toEqual(['NRI'])
     expect(view.panel).toMatchObject({ hiddenByFilter: 0 })
+  })
+})
+
+describe('selecting a route', () => {
+  it('highlights its whole run and its places, and shows its details with its places in order', () => {
+    const { map, dataset } = westFixture()
+    dataset.routes[1]!.bookingUrl = 'https://book.example/57'
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: '57' })
+
+    expect(view.highlight).toEqual({
+      segments: ['seg-reykjavik-borgarnes', 'seg-borgarnes-north'],
+      places: ['reykjavik', 'borgarnes'],
+      routes: ['57'],
+    })
+    expect(view.panel).toEqual({
+      kind: 'route',
+      slug: '57',
+      number: '57',
+      start: 'Reykjavík',
+      end: 'Akureyri',
+      colour: '#dd3333',
+      mode: 'bus',
+      oneWay: false,
+      operator: { slug: 'straeto', title: 'Strætó' },
+      operatorWebsite: 'https://www.straeto.is',
+      bookingUrl: 'https://book.example/57',
+      places: [{ slug: 'reykjavik', title: 'Reykjavík' }, { slug: 'borgarnes', title: 'Borgarnes' }],
+      hiddenByFilter: false,
+    })
+  })
+
+  it('says it is one-way when it runs one way only', () => {
+    const { map, dataset } = westFixture()
+    dataset.routes[0]!.oneWay = true
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: '65' })
+
+    expect(view.panel).toMatchObject({ kind: 'route', number: '65', start: 'Borgarnes', end: 'Búðardalur', oneWay: true })
+    expect(view.highlight.segments).toEqual(['seg-borgarnes-budardalur'])
+  })
+
+  it('says the page does not exist for an unknown slug', () => {
+    const { map, dataset } = westFixture()
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: '999' })
+
+    expect(view.highlight).toEqual({ segments: [], places: [], routes: [] })
+    expect(view.panel).toEqual({ kind: 'notFound' })
+  })
+})
+
+describe('selecting a route with no line on the map', () => {
+  it('highlights its places only and lists them, and still appears in the lists of its places', () => {
+    const { map, dataset } = westFixture()
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: 'flight-isafjordur' })
+    const atIsafjordur = selectionView(dataset, map, { kind: 'place', slug: 'isafjordur' })
+
+    expect(view.highlight).toEqual({ segments: [], places: ['reykjavik', 'isafjordur'], routes: ['flight-isafjordur'] })
+    expect(view.panel).toMatchObject({
+      kind: 'route',
+      number: 'NRI',
+      mode: 'flight',
+      operator: { slug: 'icelandair', title: 'Icelandair' },
+      operatorWebsite: null,
+      bookingUrl: 'https://book.example/nri',
+      places: [{ slug: 'reykjavik', title: 'Reykjavík' }, { slug: 'isafjordur', title: 'Ísafjörður' }],
+    })
+    expect(atIsafjordur.panel?.kind === 'place' && atIsafjordur.panel.routes.map(r => r.number)).toEqual(['NRI'])
+  })
+})
+
+describe('selecting a route with the mode filter on', () => {
+  it('shows the route but highlights nothing and says the filter hides it when its mode is off', () => {
+    const { map, dataset } = westFixture()
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: '57' }, { bus: false, ferry: true, flight: true })
+
+    expect(view.highlight).toEqual({ segments: [], places: [], routes: [] })
+    expect(view.panel).toMatchObject({ kind: 'route', number: '57', hiddenByFilter: true, places: [{ slug: 'reykjavik', title: 'Reykjavík' }, { slug: 'borgarnes', title: 'Borgarnes' }] })
+  })
+
+  it('shows a route of a mode that is on as without the filter, one-way and no-line routes alike', () => {
+    const { map, dataset } = westFixture()
+    dataset.routes[0]!.oneWay = true
+    const busesOnly = { bus: true, ferry: false, flight: false }
+
+    const oneWay = selectionView(dataset, map, { kind: 'route', slug: '65' }, busesOnly)
+    const noLine = selectionView(dataset, map, { kind: 'route', slug: 'flight-isafjordur' }, { bus: false, ferry: false, flight: true })
+
+    expect(oneWay.highlight.segments).toEqual(['seg-borgarnes-budardalur'])
+    expect(oneWay.panel).toMatchObject({ oneWay: true, hiddenByFilter: false })
+    expect(noLine.highlight.places).toEqual(['reykjavik', 'isafjordur'])
+    expect(noLine.panel).toMatchObject({ hiddenByFilter: false })
+  })
+})
+
+describe('a stretch shared by several routes', () => {
+  /** Routes 57 and 65 share a stretch, drawn as a line with a short stub at its end, and again far away. */
+  function sharedFixture() {
+    const fixture = westFixture()
+    const line = { style: { kind: 'dashed' as const, colour: '#000', width: 1.4 }, routes: ['65', '57'] }
+    fixture.map.segments.push(
+      { id: 'seg-shared', geometry: 'M20 20L60 20', ...line },
+      { id: 'seg-shared-stub', geometry: 'M61 20L64 20', ...line, style: { kind: 'solid', colour: '#000', width: 1.4 } },
+      { id: 'seg-shared-elsewhere', geometry: 'M90 90L99 99', ...line },
+    )
+    return fixture
+  }
+
+  it('tapping it, or its stub, opens the stretch; tapping a line with one route selects that route', () => {
+    const { map, dataset } = sharedFixture()
+
+    expect(segmentSelection(dataset, map, 'seg-shared')).toEqual({ kind: 'stretch', segment: 'seg-shared' })
+    expect(segmentSelection(dataset, map, 'seg-shared-stub')).toEqual({ kind: 'stretch', segment: 'seg-shared' })
+    expect(segmentSelection(dataset, map, 'seg-borgarnes-budardalur')).toEqual({ kind: 'route', slug: '65' })
+  })
+
+  it('highlights the stretch with its stub and lists its routes under the stretch, in list order', () => {
+    const { map, dataset } = sharedFixture()
+
+    const view = selectionView(dataset, map, { kind: 'stretch', segment: 'seg-shared-stub' })
+
+    expect(view.highlight).toEqual({ segments: ['seg-shared', 'seg-shared-stub'], places: [], routes: ['57', '65'] })
+    expect(view.panel).toEqual({
+      kind: 'stretch',
+      segment: 'seg-shared',
+      hiddenByFilter: 0,
+      routes: [
+        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+      ],
+    })
+  })
+
+  it('says the page does not exist for an unknown segment', () => {
+    const { map, dataset } = sharedFixture()
+
+    expect(selectionView(dataset, map, { kind: 'stretch', segment: 'seg-atlantis' }).panel).toEqual({ kind: 'notFound' })
+  })
+})
+
+describe('a shared stretch with the mode filter on', () => {
+  function mixedFixture() {
+    const fixture = westFixture()
+    fixture.map.segments.push({ id: 'seg-mixed', geometry: 'M20 20L60 20', style: { kind: 'solid', colour: '#000', width: 2 }, routes: ['57', '65', 'flight-isafjordur'] })
+    return fixture
+  }
+
+  it('lists only the routes of modes that are on, says how many it hides, and highlights only those', () => {
+    const { map, dataset } = mixedFixture()
+
+    const view = selectionView(dataset, map, { kind: 'stretch', segment: 'seg-mixed' }, { bus: true, ferry: true, flight: false })
+
+    expect(view.highlight).toEqual({ segments: ['seg-mixed'], places: [], routes: ['57', '65'] })
+    expect(view.panel).toMatchObject({ kind: 'stretch', hiddenByFilter: 1 })
+    expect(view.panel?.kind === 'stretch' && view.panel.routes.map(r => r.number)).toEqual(['57', '65'])
+  })
+
+  it('tapping it selects the one route the filter leaves on', () => {
+    const { map, dataset } = mixedFixture()
+
+    expect(segmentSelection(dataset, map, 'seg-mixed', { bus: false, ferry: true, flight: true })).toEqual({ kind: 'route', slug: 'flight-isafjordur' })
+  })
+
+  it('lists nothing and says so when every route on it is switched off', () => {
+    const { map, dataset } = mixedFixture()
+
+    const view = selectionView(dataset, map, { kind: 'stretch', segment: 'seg-mixed' }, { bus: false, ferry: true, flight: false })
+
+    expect(segmentSelection(dataset, map, 'seg-mixed', { bus: false, ferry: true, flight: false })).toEqual({ kind: 'stretch', segment: 'seg-mixed' })
+    expect(view.highlight).toEqual({ segments: [], places: [], routes: [] })
+    expect(view.panel).toEqual({ kind: 'stretch', segment: 'seg-mixed', routes: [], hiddenByFilter: 3 })
   })
 })
