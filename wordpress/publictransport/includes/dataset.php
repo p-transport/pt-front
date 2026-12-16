@@ -22,10 +22,15 @@ function pt_dataset_register_route(): void {
 }
 
 function pt_dataset_response(): WP_REST_Response {
-	$dataset = get_transient( PT_DATASET_TRANSIENT );
-	if ( ! is_array( $dataset ) ) {
+	// The cached copy is tied to this file, so a plugin update that changes the
+	// response's shape is not answered from a copy built by the old code.
+	$code   = filemtime( __FILE__ );
+	$cached = get_transient( PT_DATASET_TRANSIENT );
+	if ( is_array( $cached ) && ( $cached['code'] ?? null ) === $code && is_array( $cached['dataset'] ?? null ) ) {
+		$dataset = $cached['dataset'];
+	} else {
 		$dataset = pt_dataset_build();
-		set_transient( PT_DATASET_TRANSIENT, $dataset );
+		set_transient( PT_DATASET_TRANSIENT, [ 'code' => $code, 'dataset' => $dataset ] );
 	}
 
 	$response = new WP_REST_Response( $dataset );
@@ -234,6 +239,9 @@ function pt_dataset_options(): array {
 	return [
 		'pdfLinks'   => $pdf_links,
 		'pdfHeading' => pt_dataset_text( get_field( 'pdf_links_title', 'options' ) ),
-		'infoLink'   => pt_dataset_text( $info['link_url'] ?? null ),
+		'infoLink'   => [
+			'title' => pt_dataset_text( $info['link_title'] ?? null ),
+			'url'   => pt_dataset_text( $info['link_url'] ?? null ),
+		],
 	];
 }

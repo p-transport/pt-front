@@ -39,7 +39,7 @@ export function cleanFixture(): { map: MapDocument; dataset: Dataset } {
     serviceTypes: [{ slug: 'buses', name: 'Buses', season: 'All year', prebooking: false, position: 1 }],
     regions: [{ slug: 'north', name: 'North' }],
     ads: [],
-    options: { pdfLinks: [], pdfHeading: '', infoLink: '' },
+    options: { pdfLinks: [], pdfHeading: '', infoLink: { title: '', url: '' } },
   }
   return { map, dataset }
 }

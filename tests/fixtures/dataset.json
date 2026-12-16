@@ -1,5 +1,5 @@
 {
-  "version": "505f87c1a59d",
+  "version": "72b632e4c503",
   "places": [
     {
       "slug": "265",
@@ -3214,6 +3214,9 @@
       }
     ],
     "pdfHeading": "Operator map 2026",
-    "infoLink": "https://cyclingiceland.is/wp-content/uploads/2022/06/CI2022_Usefulinfo_ENweb_24apr2022.pdf"
+    "infoLink": {
+      "title": "By bike",
+      "url": "https://cyclingiceland.is/wp-content/uploads/2022/06/CI2022_Usefulinfo_ENweb_24apr2022.pdf"
+    }
   }
 }
