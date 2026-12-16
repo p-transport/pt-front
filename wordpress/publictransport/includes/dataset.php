@@ -119,14 +119,7 @@ function pt_dataset_build(): array {
 
 	$region_slugs   = wp_list_pluck( $regions, 'post_name', 'ID' );
 	$operator_slugs = wp_list_pluck( $operators, 'post_name', 'ID' );
-
-	// A route's places are the places that list it.
-	$route_places = [];
-	foreach ( $places as $place ) {
-		foreach ( get_field( 'routes', $place->ID, false ) ?: [] as $route_id ) {
-			$route_places[ (int) $route_id ][] = $place->post_name;
-		}
-	}
+	$place_slugs    = wp_list_pluck( $places, 'post_name', 'ID' );
 
 	$data = [
 		'places'       => [],
@@ -192,7 +185,7 @@ function pt_dataset_build(): array {
 			'alternativeName' => pt_dataset_text( get_field( 'route_name', $route->ID ) ),
 			'start'           => pt_dataset_text( $destinations['start_point'] ?? null ),
 			'end'             => pt_dataset_text( $destinations['end_point'] ?? null ),
-			'placeSlugs'      => $route_places[ $route->ID ] ?? [],
+			'placeSlugs'      => pt_dataset_route_places( $route->ID, $place_slugs ),
 			'operatorSlug'    => $operator_slugs[ $operator_id ] ?? '',
 			'colour'          => pt_dataset_text( get_field( 'color', $route->ID ) ) ?: ( $operator_colours[ $operator_id ] ?? '' ),
 			'mode'            => $mode,
@@ -241,6 +234,22 @@ function pt_dataset_build(): array {
 	}
 
 	return [ 'version' => substr( sha1( wp_json_encode( $data ) ), 0, 12 ) ] + $data;
+}
+
+/**
+ * The slugs of the places a route serves, in its order, leaving out places
+ * that are not published.
+ *
+ * @param array<int, string> $place_slugs Published places' slugs by ID.
+ */
+function pt_dataset_route_places( int $route_id, array $place_slugs ): array {
+	$slugs = [];
+	foreach ( get_field( 'places', $route_id, false ) ?: [] as $place_id ) {
+		if ( isset( $place_slugs[ (int) $place_id ] ) ) {
+			$slugs[] = $place_slugs[ (int) $place_id ];
+		}
+	}
+	return array_values( array_unique( $slugs ) );
 }
 
 function pt_dataset_options(): array {
