@@ -18,6 +18,10 @@ _Avoid_: Line, trip, tour
 The company that runs a route and sells its tickets.
 _Avoid_: Provider, company, carrier
 
+**Service type**:
+The kind of service an operator runs, as the printed sheet groups them: scheduled public buses, scheduled tourist buses, passenger boats, scheduled ferries, domestic flights and airport or Blue Lagoon transfers. It carries the season and whether pre-booking is needed.
+_Avoid_: Category, mode, provider type
+
 **Region** (IS: landshluti):
 One of the eight parts of the country a place belongs to, such as Westfjords or Highlands.
 _Avoid_: Area, zone; also "region" in the old admin sense of a place's click polygon

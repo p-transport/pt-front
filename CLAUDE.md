@@ -65,3 +65,5 @@ iOS handling: `<body>` is `position: fixed` to disable overscroll, and `env(safe
 - `store/index.js` is entirely commented out — there is no Vuex/Pinia store in use.
 - `_reference/`, `85_vottun.sql.bz2`, and the `.vercel/` directory are local references; not part of the runtime app.
 - `pages/test-ad.vue` is an isolated playground for the `AdBanner` component.
+
+Agent config (tracker, domain docs, notes and plans folders, commands): see `docs/agents/`.
