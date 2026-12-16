@@ -9,6 +9,17 @@ import type { MapDocument } from '../types/map-document'
 export type Selection =
   | { kind: 'none' }
   | { kind: 'place'; slug: string }
+  | { kind: 'operator'; slug: string }
+  | { kind: 'operators' }
+
+/** One service type in the operator list, with its operators. */
+export interface OperatorGroup {
+  slug: string
+  name: string
+  season: string
+  prebooking: boolean
+  operators: { slug: string; title: string; colour: string; routeCount: number }[]
+}
 
 /** One route as a list in the panel shows it. */
 export interface PanelRoute {
@@ -25,6 +36,18 @@ export interface PanelRoute {
 
 export type Panel =
   | { kind: 'place'; slug: string; title: string; toursUrl: string | null; routes: PanelRoute[] }
+  | {
+    kind: 'operator'
+    slug: string
+    title: string
+    description: string
+    phone: string
+    website: string
+    logo: string | null
+    colour: string
+    routes: PanelRoute[]
+  }
+  | { kind: 'operators'; groups: OperatorGroup[] }
   /** The address names something the dataset does not have. */
   | { kind: 'notFound' }
 
@@ -86,6 +109,54 @@ export function selectionView(dataset: Dataset, map: MapDocument, selection: Sel
           slug: place.slug,
           title: place.title,
           toursUrl: place.toursUrl,
+          routes: routes.map(r => panelRoute(r, dataset)),
+        },
+      }
+    }
+
+    case 'operators': {
+      // Service types in their set order; operators by name within each.
+      const groups = [...dataset.serviceTypes]
+        .sort((a, b) => a.position - b.position)
+        .map(type => ({
+          slug: type.slug,
+          name: type.name,
+          season: type.season,
+          prebooking: type.prebooking,
+          operators: dataset.operators
+            .filter(o => o.serviceType === type.slug)
+            .sort((a, b) => a.title.localeCompare(b.title, 'is'))
+            .map(o => ({
+              slug: o.slug,
+              title: o.title,
+              colour: o.colour,
+              routeCount: dataset.routes.filter(r => r.operatorSlug === o.slug).length,
+            })),
+        }))
+        .filter(group => group.operators.length > 0)
+      return { highlight: nothing, panel: { kind: 'operators', groups } }
+    }
+
+    case 'operator': {
+      const operator = dataset.operators.find(o => o.slug === selection.slug)
+      if (!operator) return { highlight: nothing, panel: { kind: 'notFound' } }
+      const routes = dataset.routes.filter(r => r.operatorSlug === operator.slug).sort(byListOrder)
+      const routeSlugs = new Set(routes.map(r => r.slug))
+      return {
+        highlight: {
+          segments: map.segments.filter(s => s.routes.some(r => routeSlugs.has(r))).map(s => s.id),
+          places: [],
+          routes: [...routeSlugs],
+        },
+        panel: {
+          kind: 'operator',
+          slug: operator.slug,
+          title: operator.title,
+          description: operator.description,
+          phone: operator.phone,
+          website: operator.website,
+          logo: operator.logo,
+          colour: operator.colour,
           routes: routes.map(r => panelRoute(r, dataset)),
         },
       }

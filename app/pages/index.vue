@@ -61,7 +61,7 @@ import mapDocument from '~~/data/map-document.json'
 
 // One page for the map and every selection on it, so the map, its view and
 // focus survive a change of selection. The address is the selection.
-definePageMeta({ alias: ['/place/:slug'], key: 'map' })
+definePageMeta({ alias: ['/place/:slug', '/operators', '/operator/:slug'], key: 'map' })
 
 const doc = mapDocument as MapDocument
 const dataset = useDataset()
@@ -70,6 +70,8 @@ const router = useRouter()
 
 const selection = computed<Selection>(() => {
   const slug = route.params.slug
+  if (/^\/operators\/?$/.test(route.path)) return { kind: 'operators' }
+  if (typeof slug === 'string' && slug && route.path.startsWith('/operator/')) return { kind: 'operator', slug }
   return typeof slug === 'string' && slug ? { kind: 'place', slug } : { kind: 'none' }
 })
 const selected = computed(() => selectionView(dataset.value, doc, selection.value))
@@ -79,7 +81,9 @@ const placeLinks = computed(() =>
   Object.fromEntries(dataset.value.places.map(p => [p.slug, { name: p.title, href: placeHref(p.slug) }])))
 
 useHead(() => ({
-  title: selected.value.panel?.kind === 'place' ? `${selected.value.panel.title} | PublicTransport.is` : undefined,
+  title: selected.value.panel?.kind === 'place' || selected.value.panel?.kind === 'operator'
+    ? `${selected.value.panel.title} | PublicTransport.is`
+    : selected.value.panel?.kind === 'operators' ? 'Operators | PublicTransport.is' : undefined,
 }))
 
 function onActivate(activation: MapActivation) {
@@ -136,11 +140,18 @@ function onPlaceFocus(e: FocusEvent) {
   if (place && (e.target as Element).matches(':focus-visible')) reveal(place.symbol?.position ?? place.label.position)
 }
 
-/** Keeps the selected place in sight. */
+/** Keeps the selected place, or the middle of an operator's places, in sight. */
 function revealSelection(instant = false) {
-  const slug = selected.value.highlight.places[0]
-  const place = slug ? doc.places.find(p => p.slug === slug) : undefined
-  if (place) reveal(place.symbol?.position ?? place.label.position, { instant })
+  const panel = selected.value.panel
+  const slugs = panel?.kind === 'operator'
+    ? dataset.value.routes.filter(r => r.operatorSlug === panel.slug).flatMap(r => r.placeSlugs)
+    : selected.value.highlight.places.slice(0, 1)
+  const points = doc.places.filter(p => slugs.includes(p.slug)).map(p => p.symbol?.position ?? p.label.position)
+  if (!points.length) return
+  reveal({
+    x: points.reduce((sum, p) => sum + p.x, 0) / points.length,
+    y: points.reduce((sum, p) => sum + p.y, 0) / points.length,
+  }, { instant })
 }
 
 // Opening a selection moves focus to the panel heading.

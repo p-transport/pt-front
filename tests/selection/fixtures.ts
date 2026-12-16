@@ -32,7 +32,7 @@ const route = (r: Partial<DatasetRoute> & Pick<DatasetRoute, 'slug' | 'number' |
 /**
  * A small part of the west: Borgarnes is served by a bus to Reykjavík and a
  * bus to Búðardalur, Reykjavík also by a flight to Ísafjörður; Hraunfossar has
- * no routes but a tours link.
+ * no routes but a tours link. Westfjords Adventures runs no routes.
  */
 export function westFixture(): { map: MapDocument; dataset: Dataset } {
   const map: MapDocument = {
@@ -75,7 +75,13 @@ export function westFixture(): { map: MapDocument; dataset: Dataset } {
       }),
     ],
     operators: [
-      { slug: 'straeto', title: 'Strætó', description: '', phone: '', website: '', logo: null, colour: '#dd3333', partner: false, serviceType: 'buses' },
+      {
+        slug: 'straeto', title: 'Strætó', description: 'Buses around the capital area and across the country.', phone: '540 2700', website: 'https://www.straeto.is', logo: null, colour: '#dd3333', partner: false, serviceType: 'buses',
+      },
+      {
+        slug: 'westfjords-adventures', title: 'Westfjords Adventures', description: 'Tours from Patreksfjörður.', phone: '+354 456 5006',
+        website: 'https://westfjordsadventures.example', logo: 'https://cdn.example/westfjords-adventures.png', colour: '#A88BBC', partner: true, serviceType: 'buses',
+      },
       { slug: 'icelandair', title: 'Icelandair', description: '', phone: '', website: '', logo: null, colour: '#1B61AA', partner: false, serviceType: 'flights' },
     ],
     serviceTypes: [

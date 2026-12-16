@@ -1,5 +1,5 @@
 {
-  "version": "7ae47e75e8d4",
+  "version": "f37499b4b63b",
   "places": [
     {
       "slug": "265",
@@ -3098,55 +3098,55 @@
     {
       "slug": "schedpublic",
       "name": "Scheduled Public Buses",
-      "season": "",
+      "season": "All year",
       "prebooking": false,
       "position": 1
     },
     {
+      "slug": "scheduled-tourist-buses",
+      "name": "Scheduled Tourist Buses",
+      "season": "Summer only",
+      "prebooking": true,
+      "position": 2
+    },
+    {
       "slug": "passengerferries",
       "name": "Passenger Ferries",
-      "season": "",
+      "season": "Summer only",
       "prebooking": false,
-      "position": 2
+      "position": 3
     },
     {
       "slug": "scheduledferries",
       "name": "Scheduled Ferries",
-      "season": "",
+      "season": "All year",
       "prebooking": false,
-      "position": 3
+      "position": 4
     },
     {
       "slug": "domesticflights",
       "name": "Domestic Flights",
       "season": "",
       "prebooking": false,
-      "position": 4
+      "position": 5
     },
     {
       "slug": "kefairporttransfers",
       "name": "Keflavik Airport Transfers",
       "season": "",
       "prebooking": false,
-      "position": 5
+      "position": 6
     },
     {
       "slug": "bltransfers",
       "name": "Blue Lagoon Transfers",
       "season": "",
       "prebooking": false,
-      "position": 6
+      "position": 7
     },
     {
       "slug": "guided-tours",
       "name": "Guided tours",
-      "season": "",
-      "prebooking": false,
-      "position": 7
-    },
-    {
-      "slug": "scheduled-tourist-buses",
-      "name": "Scheduled Tourist Buses",
       "season": "",
       "prebooking": false,
       "position": 8
