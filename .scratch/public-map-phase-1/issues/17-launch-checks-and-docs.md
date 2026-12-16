@@ -1,6 +1,6 @@
 # 17: Launch checks and docs
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
