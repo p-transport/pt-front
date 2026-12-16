@@ -6,9 +6,11 @@
 // Reads the network layer, the English text layer and the background layers;
 // skips the unused routes and the German and Icelandic text layers. Matches
 // each place label to a place in the dataset by its text and prints the
-// labels it could not match. The output depends only on the inputs.
+// labels it could not match. It keeps the tagging (routes on segments, badges
+// and symbols, and place matches) of the map document it replaces. The output
+// depends only on the inputs.
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import type { LineStyle, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapRouteBadge, MapSegment, MapSymbol, MapSymbolPath, MapTextLine, TextStyle } from '../../shared/types/map-document.ts'
@@ -410,15 +412,77 @@ const candidates = places.map((p) => {
 })
 const claims = new Map<string, number>()
 for (const c of candidates) if (c.length === 1) claims.set(c[0]!.slug, (claims.get(c[0]!.slug) ?? 0) + 1)
-const unmatched: string[] = []
+const unmatchedWhy = new Map<MapPlace, string>()
 places.forEach((p, i) => {
   const c = candidates[i]!
   if (c.length === 1 && claims.get(c[0]!.slug) === 1) p.slug = c[0]!.slug
-  else {
-    const why = !p.label.text ? 'no label' : c.length > 1 ? 'several places have this name' : c.length === 1 ? `another label also matches "${c[0]!.slug}"` : 'no place has this name'
-    unmatched.push(`  ${JSON.stringify(p.label.text || `(mark at ${p.symbol!.position.x}, ${p.symbol!.position.y})`)}: ${why}`)
-  }
+  else unmatchedWhy.set(p, !p.label.text ? 'no label' : c.length > 1 ? 'several places have this name' : c.length === 1 ? `another label also matches "${c[0]!.slug}"` : 'no place has this name')
 })
+
+// ---------------------------------------------------------------------------
+// Keep the tagging. The map document being replaced holds the routes on each
+// segment, badge and symbol and the place matches made since (on the tagging
+// page or by hand). Each is carried over to the item drawn at the same
+// geometry and position in the new import; what no longer matches is printed.
+
+const outPath = resolve(root, args.out)
+const previous = existsSync(outPath) ? JSON.parse(readFileSync(outPath, 'utf8')) as MapDocument : undefined
+const at = (a: { x: number, y: number }, b: { x: number, y: number }) => a.x === b.x && a.y === b.y
+const kept = { segments: 0, places: 0, routeBadges: 0, symbols: 0 }
+const lost: string[] = []
+if (previous) {
+  for (const old of previous.segments) {
+    const s = segments.find(s => s.geometry === old.geometry)
+    if (s) {
+      s.routes = [...old.routes]
+      kept.segments++
+    }
+    else if (old.routes.length) lost.push(`  ${old.id} (${old.routes.join(', ')}): no segment with the same path`)
+  }
+  for (const old of previous.places) {
+    // A place drawn as a mark only was split out of another place's marks: split it again.
+    if (!old.label.text && old.symbol) {
+      const owner = places.find(p => p.marks?.some(m => at(m.position, old.symbol!.position)))
+      if (!owner) {
+        lost.push(`  place ${old.slug}: no mark at ${old.symbol.position.x}, ${old.symbol.position.y}`)
+        continue
+      }
+      const mark = owner.marks!.find(m => at(m.position, old.symbol!.position))!
+      owner.marks = owner.marks!.filter(m => m !== mark)
+      if (!owner.marks.length) delete owner.marks
+      places.push({ slug: old.slug, symbol: mark, label: old.label })
+      kept.places++
+      continue
+    }
+    const p = places.find(p => p.label.text === old.label.text && at(p.label.position, old.label.position))
+    if (p) {
+      p.slug = old.slug
+      if (p.slug) unmatchedWhy.delete(p)
+      kept.places++
+    }
+    else if (old.slug) lost.push(`  place ${old.slug} (${JSON.stringify(old.label.text)}): no label with the same text and position`)
+  }
+  for (const old of previous.routeBadges) {
+    const b = routeBadges.find(b => b.text === old.text && at(b.position, old.position))
+    if (b) {
+      b.route = old.route
+      kept.routeBadges++
+    }
+    else if (old.route) lost.push(`  badge ${old.text} (${old.route}): no badge with the same text and position`)
+  }
+  for (const old of previous.symbols) {
+    const s = symbols.find(s => s.kind === old.kind && at(s.position, old.position))
+    if (s) {
+      if (old.route) s.route = old.route
+      else delete s.route
+      kept.symbols++
+    }
+    else if (old.route) lost.push(`  ${old.kind} symbol (${old.route}): no symbol of that kind at the same position`)
+  }
+}
+for (const s of symbols) if (s.route === '') delete s.route
+
+const unmatched = [...unmatchedWhy].map(([p, why]) => `  ${JSON.stringify(p.label.text || `(mark at ${p.symbol!.position.x}, ${p.symbol!.position.y})`)}: ${why}`)
 const matchedSlugs = new Set(places.map(p => p.slug).filter(Boolean))
 const unplaced = dataset.places.filter(p => !matchedSlugs.has(p.slug)).map(p => `  ${p.slug} (${decode(p.title)})`)
 
@@ -461,7 +525,6 @@ const svg = [
 // ---------------------------------------------------------------------------
 // Write.
 
-const outPath = resolve(root, args.out)
 const backgroundPath = resolve(root, args.background)
 const publicDir = resolve(root, 'public')
 const doc: MapDocument = {
@@ -487,6 +550,11 @@ console.log(`  ${symbols.length} symbols (${count(symbols)})`)
 console.log(`  ${notes.length} notes`)
 console.log(`  background: ${backgroundPaths.length} paths (${leftovers.length} from ${NETWORK}); ${backgroundImages.length} images not carried`)
 console.log(`Skipped layers: ${SKIPPED.join(', ')}`)
+if (previous) {
+  console.log(`Kept the tagging of ${kept.segments} segments, ${kept.places} places, ${kept.routeBadges} route badges and ${kept.symbols} symbols from the previous map document.`)
+  console.log(`${lost.length} tagged items not found in the new drawing:`)
+  console.log(lost.join('\n') || '  none')
+}
 console.log(`\n${unmatched.length} place labels not matched to the dataset:`)
 console.log(unmatched.join('\n') || '  none')
 console.log(`\n${unplaced.length} dataset places with no matched label on the map:`)

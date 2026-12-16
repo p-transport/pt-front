@@ -49,6 +49,16 @@ describe('dataset integrity check', () => {
     expect(faults).toMatchObject([{ kind: 'place-not-in-dataset', subject: 'b' }])
   })
 
+  it('names a place label that is not matched to any place by its text', () => {
+    const { map, dataset } = cleanFixture()
+    map.places.push({ slug: '', label: { ...map.places[0].label, text: 'Papey' } })
+
+    const faults = checkDatasetIntegrity(map, dataset)
+
+    expect(faults).toMatchObject([{ kind: 'place-not-in-dataset', subject: 'Papey' }])
+    expect(faults[0].message).toBe('Place label "Papey" on the map is not matched to a place in the dataset.')
+  })
+
   it('reports a route whose place list names an unknown place', () => {
     const { map, dataset } = cleanFixture()
     dataset.routes[0].placeSlugs.push('nowhere')

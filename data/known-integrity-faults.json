@@ -1,0 +1,52 @@
+[
+  {
+    "kind": "route-not-on-map",
+    "subject": "isafjordur-holmavik",
+    "reason": "Route 61. The 5 June 2026 drawing removed it (spec, Further notes); WordPress still has it. Ticket 08's cleanup, on Arnór's word: delete the route or draw it."
+  },
+  {
+    "kind": "route-not-on-map",
+    "subject": "hvammstangi-hvammstangavegur",
+    "reason": "Route 83. The drawing has a Hvammstangi mark but no line to Hvammstangavegur crossroads. Arnór decides whether the route is still run (ticket 08) and, if so, a segment is added to the map document."
+  },
+  {
+    "kind": "route-not-on-map",
+    "subject": "drangsnes-grimsey",
+    "reason": "Ferry Drangsnes–Grímsey V. The drawing has the Grímsey V mark but no ferry line or symbol. Arnór decides whether the route is still run (ticket 08) and, if so, a segment or symbol is added."
+  },
+  {
+    "kind": "route-not-on-map",
+    "subject": "bl-kef-airport-blue-lagoon-ad",
+    "reason": "A third copy of KEF airport–Blue Lagoon whose operator was deleted. Left off the map on purpose; ticket 08's cleanup deletes it or gives it an operator."
+  },
+  {
+    "kind": "route-no-operator",
+    "subject": "bl-kef-airport-blue-lagoon-ad",
+    "reason": "Points at a deleted operator (ticket 03's data gaps). Ticket 08's cleanup."
+  },
+  {
+    "kind": "place-not-on-map",
+    "subject": "skeida-og-thjorsardalsvegur",
+    "reason": "A stop of routes 72 and 73 that the drawing does not show. Arnór decides whether it gets a mark on the map or leaves the routes' place lists (ticket 08)."
+  },
+  {
+    "kind": "place-not-on-map",
+    "subject": "thoroddsstadir",
+    "reason": "A stop of route 73 that the drawing does not show. As skeida-og-thjorsardalsvegur."
+  },
+  {
+    "kind": "place-not-on-map",
+    "subject": "thrastalundur",
+    "reason": "A stop of routes 72 and 73 that the drawing does not show. As skeida-og-thjorsardalsvegur."
+  },
+  {
+    "kind": "place-not-in-dataset",
+    "subject": "Hofsjökull",
+    "reason": "Glacier name drawn as a place label; WordPress has no such place, though Langjökull, Mýrdalsjökull, Vatnajökull and Drangajökull are places there. Arnór decides: add the place in WordPress, or make the label a note."
+  },
+  {
+    "kind": "place-not-in-dataset",
+    "subject": "Papey",
+    "reason": "An island with a place mark and no route; WordPress has no such place. Arnór decides: add the place in WordPress, or make the label a note."
+  }
+]

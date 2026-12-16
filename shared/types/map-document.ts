@@ -89,6 +89,7 @@ export interface MapPlace {
   symbol?: MapPlaceSymbol
   /** Drawing: further marks of the place, where it is drawn on parallel lines or at line ends. */
   marks?: MapPlaceSymbol[]
+  /** Text is empty for a place drawn as an unlabelled mark, such as an airport beside its town. */
   label: MapLabel
 }
 
