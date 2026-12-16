@@ -79,7 +79,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     public: {
       apiBaseUrl: 'https://wp.publictransport.is/wp-json',
-      googleAnalyticsMeasurementId: process.env.GOOGLE_ANALYTICS_ID || "G-877BES8YN8" // Set to empty string if no ID provided
+      // From the environment only; without an ID, analytics is off.
+      googleAnalyticsMeasurementId: process.env.GOOGLE_ANALYTICS_ID ?? ''
     }
   },
 

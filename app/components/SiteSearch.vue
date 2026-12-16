@@ -55,6 +55,7 @@ import { searchDataset, type SearchResult } from '~~/shared/utils/search'
 const dataset = useDataset()
 const route = useRoute()
 const router = useRouter()
+const { $track } = useNuxtApp()
 
 // Seven matches fit under the field on a phone without scrolling.
 const limit = 7
@@ -85,6 +86,7 @@ function close() {
 
 /** A pick goes to the place's or operator's address and keeps the mode filter. */
 function pick(result: SearchResult) {
+  $track('search', { slug: result.slug, kind: result.kind, search_term: query.value.trim() })
   const path = result.kind === 'place'
     ? `/place/${encodeURIComponent(result.slug)}`
     : `/operator/${encodeURIComponent(result.slug)}`

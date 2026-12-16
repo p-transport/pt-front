@@ -12,7 +12,7 @@
 -->
 <template>
   <aside v-if="ad" class="ad" :class="`ad--${placement}`" aria-label="Ad">
-    <a :href="ad.link" target="_blank" rel="noopener sponsored" class="ad-link">
+    <a :href="ad.link" target="_blank" rel="noopener sponsored" class="ad-link" @click="$track('ad_click', { slug: ad.slug, placement })">
       <img v-if="ad.image" :src="ad.image" alt="" class="ad-image">
       <span class="ad-text">
         <span class="ad-label" aria-hidden="true">Ad</span>

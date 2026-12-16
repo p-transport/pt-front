@@ -19,7 +19,7 @@ Requires **Node 22+**.
 
 | Variable | Description |
 |---|---|
-| `GOOGLE_ANALYTICS_ID` | GA4 Measurement ID (e.g. `G-XXXXXXXXXX`). Omit or leave as placeholder to disable tracking. |
+| `GOOGLE_ANALYTICS_ID` | GA4 measurement ID (`G-…`). Leave unset to turn analytics off; there is no fallback ID. |
 
 ## Architecture
 
@@ -53,7 +53,7 @@ All data comes from the WordPress REST API at `https://wp.publictransport.is/wp-
 
 ### Analytics
 
-`plugins/google-analytics.client.js` provides `$gtag(eventName, action, params)` via `useNuxtApp()`. It is a no-op when no valid `G-…` ID is configured. See `ANALYTICS.md` for the full event catalogue.
+`app/plugins/analytics.client.ts` provides `$track(event, params)` via `useNuxtApp()`. It sends nothing before analytics consent or without a valid `G-…` ID. See `ANALYTICS.md` for the full event catalogue.
 
 ### Styling
 
