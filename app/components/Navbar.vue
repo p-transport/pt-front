@@ -6,18 +6,7 @@
         <span class="nav-logo-full" aria-hidden="true">PublicTransport.is</span>
       </NuxtLink>
 
-      <div role="search" class="nav-search">
-        <label for="site-search" class="sr-only">Search places and operators</label>
-        <Search class="nav-search-icon" :size="18" aria-hidden="true" />
-        <input
-          id="site-search"
-          type="search"
-          class="nav-search-input"
-          placeholder="Search"
-          autocomplete="off"
-          disabled
-        >
-      </div>
+      <SiteSearch />
 
       <nav aria-label="Main" class="nav-links">
         <ul class="nav-list">
@@ -106,7 +95,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch, onMounted, onBeforeUnmount } from 'vue'
-import { ChevronDown, ExternalLink, Menu, Search, X } from '@lucide/vue'
+import { ChevronDown, ExternalLink, Menu, X } from '@lucide/vue'
 
 interface InfoLink { link_title: string, link_url: string }
 interface PdfLink { link_title: string, file: string }
@@ -209,7 +198,7 @@ onBeforeUnmount(() => {
   display: none;
 }
 
-/* Search field (its behaviour comes with search) */
+/* Search field (SiteSearch) */
 .nav-search {
   position: relative;
   flex: 1 1 auto;
@@ -241,10 +230,6 @@ onBeforeUnmount(() => {
 .nav-search-input::placeholder {
   color: var(--color-text-muted);
   opacity: 1;
-}
-
-.nav-search-input:disabled {
-  cursor: not-allowed;
 }
 
 /* Top-row links, from 840px */
