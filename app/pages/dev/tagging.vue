@@ -51,6 +51,7 @@
     <aside v-if="doc" class="tag__panel">
       <header class="tag__head">
         <h1>Tagging</h1>
+        <NuxtLink to="/dev/review" class="tag__link tag__review">Review by route</NuxtLink>
         <button type="button" class="tag__save" :disabled="!dirty || saving" @click="save">{{ saving ? 'Saving…' : 'Save map document' }}</button>
         <p class="tag__status" role="status">{{ status }}</p>
         <p :class="['tag__faults', unexpected.length || resolved.length ? 'is-bad' : '']">
@@ -468,6 +469,9 @@ useHead({ title: 'Tagging (development)' })
   display: inline;
   margin: 0 12px 0 0;
   font-size: 18px;
+}
+.tag__review {
+  margin-right: 12px;
 }
 .tag__save {
   padding: 4px 12px;
