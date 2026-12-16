@@ -31,3 +31,8 @@ A traveller opens Operators and sees every operator grouped by service type, eac
 
 - Arnór, 16 Dec 2026, on the uncategorized operators: a new service type "Scheduled Tourist Buses" (as on the printed map, where it reads "Summer only, with pre-booking") holds Highland bus, TREX, Southcoast Adventure and Mývatn Tours. Teitur goes to "Scheduled Public Buses". TourDesk is removed from the operators. Applied to the local WordPress (TourDesk is in the trash, not deleted) and the fixture is refreshed (version `7ae47e75e8d4`). Production WordPress still needs the same three changes at or before cutover.
 - "Uncategorized" is WordPress's default category; the endpoint leaves it out when no operator is filed under it.
+- Arnór, 16 Dec 2026:
+  - Zero-route entries: decided, and carried out in ticket 08's migration (six route-named operators deleted, Brjánslækur - Patreksfjörður - Látrabjarg becomes a route of Westfjords Adventures, Akranesstrætó stays with "No routes listed.").
+  - Pre-booking has three states: with, without, not stated. Headings read "Summer only, with pre-booking", "All year, without pre-booking", or the season alone when not stated. This changes the spec's "pre-booking flag".
+  - The service type order is the draft: Scheduled Public Buses, Scheduled Tourist Buses, Passenger Ferries, Scheduled Ferries, Domestic Flights, Keflavik Airport Transfers, Blue Lagoon Transfers, Guided tours.
+  - The four service types without a season text stay empty; their headings show the name alone.
