@@ -1,0 +1,153 @@
+/*
+ * Design tokens for PublicTransport.is (see DESIGN.md).
+ * The one token file: the public site and the map editor both import it.
+ * Primitives are private to this file; components use the semantic tokens only.
+ */
+
+/* Fonts, self-hosted from public/fonts (SIL Open Font License, latin subset,
+   which covers þ, ð, æ, ö and the acute vowels). Each file is variable, so
+   every weight in its range comes from the same glyph set. */
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-sans-3-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Source Sans 3';
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('/fonts/source-sans-3-latin-wght-italic.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('/fonts/open-sans-latin-wdth-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Open Sans';
+  font-style: italic;
+  font-weight: 300 800;
+  font-stretch: 75% 100%;
+  font-display: swap;
+  src: url('/fonts/open-sans-latin-wdth-italic.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/libre-franklin-latin-wght-normal.woff2') format('woff2-variations');
+}
+
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/libre-franklin-latin-wght-italic.woff2') format('woff2-variations');
+}
+
+:root {
+  /* ---- Primitives: one pure grey ramp, and the logo red ---- */
+  --grey-0: #ffffff;
+  --grey-50: #f7f7f7;
+  --grey-100: #efefef;
+  --grey-200: #e3e3e3;
+  --grey-300: #cfcfcf;
+  --grey-500: #767676;
+  --grey-600: #5c5c5c;
+  --grey-700: #444444;
+  --grey-800: #2b2b2b;
+  --grey-950: #111111;
+  --red-logo: #a10b0b;
+
+  /* ---- Colour (semantic) ---- */
+  --color-canvas: var(--grey-200);            /* behind surfaces; matches the map's background */
+  --color-surface: var(--grey-0);             /* solid surfaces: bars, panels, menus, dialogs */
+  --color-surface-subtle: var(--grey-50);     /* table headers, inline code */
+  --color-surface-hover: var(--grey-100);
+  --color-surface-pressed: var(--grey-200);
+  --color-text: var(--grey-950);
+  --color-text-secondary: var(--grey-700);
+  --color-text-muted: var(--grey-600);
+  --color-border: var(--grey-300);            /* decorative dividers */
+  --color-border-strong: var(--grey-500);     /* control outlines, 3:1 or more on surfaces */
+  --color-action: var(--grey-950);            /* the one primary action per view */
+  --color-action-hover: var(--grey-800);
+  --color-on-action: var(--grey-0);
+  --color-focus: var(--grey-950);
+  --color-logo: var(--red-logo);              /* red appears in the logo only */
+  --color-on-logo: var(--grey-0);
+
+  /* ---- Type ---- */
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --font-map: 'Source Sans 3', sans-serif;            /* stands in for Myriad Pro, normal width */
+  --font-map-condensed: 'Open Sans', sans-serif;      /* stands in for Myriad Pro Condensed */
+  --font-map-condensed-stretch: 75%;
+  --font-map-franklin: 'Libre Franklin', sans-serif;  /* stands in for Franklin Gothic */
+
+  --text-xs: 0.8125rem;   /* 13px */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px; Source Sans 3 runs small */
+  --text-lg: 1.25rem;     /* 20px */
+  --text-xl: 1.5rem;      /* 24px */
+  --text-2xl: 2rem;       /* 32px */
+
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+
+  --weight-regular: 400;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  --measure: 66ch;        /* subpage text column */
+
+  /* ---- Spacing: 4px-based ---- */
+  --space-1: 0.25rem;  /* 4 */
+  --space-2: 0.5rem;   /* 8 */
+  --space-3: 0.75rem;  /* 12 */
+  --space-4: 1rem;     /* 16 */
+  --space-5: 1.5rem;   /* 24 */
+  --space-6: 2rem;     /* 32 */
+  --space-7: 3rem;     /* 48 */
+  --space-8: 4rem;     /* 64 */
+
+  /* ---- Radius ---- */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* ---- Elevation: panel, menu, dialog ---- */
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.08), 0 1px 3px rgb(0 0 0 / 0.06);
+  --shadow-menu: 0 4px 12px rgb(0 0 0 / 0.12), 0 1px 3px rgb(0 0 0 / 0.08);
+  --shadow-dialog: 0 12px 32px rgb(0 0 0 / 0.16), 0 2px 6px rgb(0 0 0 / 0.08);
+
+  /* ---- Motion ---- */
+  --duration-fast: 120ms;   /* hover, press, highlight fades */
+  --duration-base: 200ms;   /* menus, page cross-fade */
+  --duration-slow: 320ms;   /* panel slide, map glide */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --motion-shift: 8px;      /* travel of a small entering element */
+}
+
+/* Reduced motion: nothing travels; fades (cross-fades) stay. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-shift: 0px;
+  }
+}
