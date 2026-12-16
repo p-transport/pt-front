@@ -890,6 +890,28 @@ function pt_register_field_groups(): void {
 				'allow_quickedit' => 0,
 				'allow_bulkedit' => 0,
 			],
+			[
+				'key' => 'field_pt_route_places',
+				'label' => 'Places',
+				'name' => 'places',
+				'type' => 'relationship',
+				'instructions' => 'The places this route serves, in the order it serves them. Drag to reorder. A place lists the routes that list it here.',
+				'required' => 0,
+				'post_type' => [
+					'markers',
+				],
+				'post_status' => [
+					'publish',
+				],
+				'taxonomy' => '',
+				'filters' => [
+					'search',
+				],
+				'elements' => '',
+				'min' => '',
+				'max' => '',
+				'return_format' => 'id',
+			],
 		],
 		'location' => [
 			[
@@ -914,3 +936,11 @@ function pt_register_field_groups(): void {
 		'ai_description' => '',
 	] );
 }
+
+/**
+ * A place's routes are the routes whose place list names it. The place's old
+ * routes field is no longer shown, so it is no longer edited; it stays
+ * registered, and its stored values stay, because the pt/v1 endpoints of the
+ * old plugins still read it until cutover.
+ */
+add_filter( 'acf/prepare_field/key=field_5cf66a10c6245', '__return_false' );

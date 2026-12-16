@@ -83,8 +83,13 @@ export interface MapPlaceSymbol {
 }
 
 export interface MapPlace {
-  /** The place slug; empty until the label is matched. */
+  /** The place slug; empty until the label is matched, and always empty on an orientation label. */
   slug: string
+  /**
+   * An orientation label, such as a glacier or an island name: it helps
+   * travellers see where they are and is not a place (Arnór, ticket 08).
+   */
+  orientation?: boolean
   /** Drawing: absent for a place drawn as a label only, such as a glacier. */
   symbol?: MapPlaceSymbol
   /** Drawing: further marks of the place, where it is drawn on parallel lines or at line ends. */

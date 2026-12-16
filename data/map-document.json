@@ -45,7 +45,8 @@
       },
       "routes": [
         "reykjavik-hofn",
-        "reykjavik-landeyjahofn"
+        "reykjavik-landeyjahofn",
+        "51-reykjavik-selfoss"
       ]
     },
     {
@@ -72,8 +73,6 @@
       },
       "routes": [
         "reykjavik-landmannalaugar-txl",
-        "txl-landmannalaugar-reykjavik",
-        "reykjavik-thorsmork-txth",
         "txth-reykjavik-thorsmork"
       ]
     },
@@ -123,8 +122,6 @@
       },
       "routes": [
         "reykjavik-landmannalaugar-txl",
-        "txl-landmannalaugar-reykjavik",
-        "reykjavik-thorsmork-txth",
         "txth-reykjavik-thorsmork"
       ]
     },
@@ -227,8 +224,7 @@
         "width": 2.54
       },
       "routes": [
-        "reykjavik-landmannalaugar-txl",
-        "txl-landmannalaugar-reykjavik"
+        "reykjavik-landmannalaugar-txl"
       ]
     },
     {
@@ -666,7 +662,8 @@
         "width": 2.54
       },
       "routes": [
-        "reykjavik-akureyri-akureyri-reykjavik"
+        "reykjavik-akureyri-akureyri-reykjavik",
+        "50-reykjavik-akranes-borgarnes"
       ]
     },
     {
@@ -1164,8 +1161,7 @@
         "width": 2.54
       },
       "routes": [
-        "sca-hvolsvollur-thorsmork-skogar",
-        "hvolsvollur-thorsmork-skogar"
+        "sca-hvolsvollur-thorsmork-skogar"
       ]
     },
     {
@@ -1264,7 +1260,6 @@
         "width": 2.54
       },
       "routes": [
-        "reykjavik-kef-airport-flybus",
         "kef-airport-reykjavik"
       ]
     },
@@ -1349,7 +1344,6 @@
         "width": 2.54
       },
       "routes": [
-        "reykjavik-thorsmork-txth",
         "txth-reykjavik-thorsmork"
       ]
     },
@@ -1374,8 +1368,7 @@
         "width": 2.54
       },
       "routes": [
-        "sca-hvolsvollur-thorsmork-skogar",
-        "hvolsvollur-thorsmork-skogar"
+        "sca-hvolsvollur-thorsmork-skogar"
       ]
     },
     {
@@ -1387,8 +1380,7 @@
         "width": 2.54
       },
       "routes": [
-        "sca-hvolsvollur-thorsmork-skogar",
-        "hvolsvollur-thorsmork-skogar"
+        "sca-hvolsvollur-thorsmork-skogar"
       ]
     },
     {
@@ -1416,7 +1408,8 @@
         "width": 2.54
       },
       "routes": [
-        "reykjavik-akureyri-akureyri-reykjavik"
+        "reykjavik-akureyri-akureyri-reykjavik",
+        "50-reykjavik-akranes-borgarnes"
       ]
     },
     {
@@ -1797,7 +1790,8 @@
           "colour": "#2c2e35",
           "scaleX": 0.978
         }
-      }
+      },
+      "orientation": true
     },
     {
       "slug": "sprengisandur",
@@ -5555,7 +5549,8 @@
         },
         "geometry": "M1351.37 732.78C1351.37 734.57 1349.91 736.03 1348.12 736.03C1346.33 736.03 1344.87 734.57 1344.87 732.78C1344.87 730.99 1346.33 729.54 1348.12 729.54C1349.91 729.54 1351.37 730.99 1351.37 732.78Z",
         "strokeWidth": 0.85
-      }
+      },
+      "orientation": true
     },
     {
       "slug": "olafsfjordur",
@@ -7282,7 +7277,7 @@
       "colour": "#95cb45"
     },
     {
-      "route": "txl-landmannalaugar-reykjavik",
+      "route": "reykjavik-landmannalaugar-txl",
       "text": "TXL",
       "position": {
         "x": 938.01,
@@ -7337,7 +7332,7 @@
       "colour": "#31a5dc"
     },
     {
-      "route": "",
+      "route": "50-reykjavik-akranes-borgarnes",
       "text": "50",
       "position": {
         "x": 497.26,
@@ -7359,7 +7354,7 @@
       "colour": "#31a5dc"
     },
     {
-      "route": "reykjavik-thorsmork-txth",
+      "route": "txth-reykjavik-thorsmork",
       "text": "TXÞ",
       "position": {
         "x": 517.3,
@@ -7458,7 +7453,7 @@
       "colour": "#ffa93c"
     },
     {
-      "route": "",
+      "route": "51-reykjavik-selfoss",
       "text": "51",
       "position": {
         "x": 517.3,
@@ -7491,7 +7486,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "reykjavik-kef-airport-flybus",
+      "route": "kef-airport-reykjavik",
       "text": "KEF",
       "position": {
         "x": 497.26,
@@ -7733,7 +7728,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "51-reykjavik-selfoss",
       "text": "51",
       "position": {
         "x": 650.9,
@@ -7766,7 +7761,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "50-reykjavik-akranes-borgarnes",
       "text": "50",
       "position": {
         "x": 462.59,
@@ -7777,7 +7772,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "50-reykjavik-akranes-borgarnes",
       "text": "50",
       "position": {
         "x": 442.59,

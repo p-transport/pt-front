@@ -1,5 +1,5 @@
 {
-  "version": "22c5f0e4d536",
+  "version": "51d8aed1872f",
   "places": [
     {
       "slug": "265",
@@ -752,12 +752,6 @@
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=skagastr%C3%B6nd"
     },
     {
-      "slug": "skeida-og-thjorsardalsvegur",
-      "title": "Skeiða- og Þjórsárdalsvegur",
-      "region": "south-iceland",
-      "toursUrl": null
-    },
-    {
       "slug": "skjoldolfsstadir",
       "title": "Skjöldólfsstaðir",
       "region": "east-iceland",
@@ -848,12 +842,6 @@
       "toursUrl": "https://publictransport.tourdesk.is/Tour?searchParameter=%C3%9Eorl%C3%A1ksh%C3%B6fn"
     },
     {
-      "slug": "thoroddsstadir",
-      "title": "Þóroddsstaðir",
-      "region": "south-iceland",
-      "toursUrl": null
-    },
-    {
       "slug": "thorshofn",
       "title": "Þórshöfn",
       "region": "north-iceland",
@@ -864,12 +852,6 @@
       "title": "Þórsmörk",
       "region": "south-iceland",
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%9E%C3%B3rsm%C3%B6rk"
-    },
-    {
-      "slug": "thrastalundur",
-      "title": "Þrastalundur",
-      "region": "south-iceland",
-      "toursUrl": null
     },
     {
       "slug": "tjarnabyggd",
@@ -970,6 +952,48 @@
   ],
   "routes": [
     {
+      "slug": "50-reykjavik-akranes-borgarnes",
+      "number": "50",
+      "title": "50 Reykjavík - Akranes - Borgarnes",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Borgarnes",
+      "placeSlugs": [
+        "reykjavik",
+        "vallargrundkjalarnes",
+        "akranes",
+        "melahverfi",
+        "borgarnes"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "51-reykjavik-selfoss",
+      "number": "51",
+      "title": "51 Reykjavík - Selfoss",
+      "alternativeName": "",
+      "start": "Reykjavík",
+      "end": "Selfoss",
+      "placeSlugs": [
+        "reykjavik",
+        "hveragerdi",
+        "selfoss"
+      ],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
       "slug": "63-borgarnes-varmarlandsskoli",
       "number": "63",
       "title": "63 Borgarnes - Varmarlandsskóli",
@@ -977,8 +1001,8 @@
       "start": "Borgarnes",
       "end": "Varmarlandsskóli",
       "placeSlugs": [
-        "baula",
         "borgarnes",
+        "baula",
         "varmalandsskoli"
       ],
       "operatorSlug": "straeto",
@@ -1037,9 +1061,9 @@
       "end": "Neskaupstaður",
       "placeSlugs": [
         "egilsstadir",
+        "reydarfjordur",
         "eskifjordur",
-        "neskaupstadur",
-        "reydarfjordur"
+        "neskaupstadur"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
@@ -1057,9 +1081,9 @@
       "start": "Fáskrúðsfjörður",
       "end": "Breiðdalsvík",
       "placeSlugs": [
-        "breiddalsvik",
         "faskrudsfjordur",
-        "stodvarfjordur"
+        "stodvarfjordur",
+        "breiddalsvik"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
@@ -1077,10 +1101,10 @@
       "start": "Neskaupstaður",
       "end": "Fáskrúðsfjörður",
       "placeSlugs": [
-        "eskifjordur",
-        "faskrudsfjordur",
         "neskaupstadur",
-        "reydarfjordur"
+        "eskifjordur",
+        "reydarfjordur",
+        "faskrudsfjordur"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
@@ -1099,18 +1123,18 @@
       "end": "Egilsstaðir",
       "placeSlugs": [
         "akureyri",
-        "egilsstadir",
-        "einarsstadaskali",
-        "fellabaer",
         "fnjoskarbru",
-        "godafoss-fossholl",
-        "jokulsa-a-fjollum",
-        "laugar",
-        "myvatn",
         "nordausturvegur",
-        "skjoldolfsstadir",
+        "godafoss-fossholl",
+        "einarsstadaskali",
+        "laugar",
         "skutustadir",
-        "vopnafjordur-crossroads"
+        "myvatn",
+        "jokulsa-a-fjollum",
+        "vopnafjordur-crossroads",
+        "skjoldolfsstadir",
+        "fellabaer",
+        "egilsstadir"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -1147,14 +1171,14 @@
       "start": "Akureyri",
       "end": "Húsavík",
       "placeSlugs": [
-        "adaldalsvegur",
         "akureyri",
-        "einarsstadaskali",
         "fnjoskarbru",
+        "nordausturvegur",
         "godafoss-fossholl",
-        "husavik",
+        "einarsstadaskali",
         "laugar",
-        "nordausturvegur"
+        "adaldalsvegur",
+        "husavik"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -1173,9 +1197,9 @@
       "end": "Siglufjörður",
       "placeSlugs": [
         "akureyri",
-        "dalvik",
         "hjalteyri-crossroads",
         "litli-arsskogssandur-crossroads",
+        "dalvik",
         "olafsfjordur",
         "siglufjordur"
       ],
@@ -1245,22 +1269,6 @@
       "bookingUrl": ""
     },
     {
-      "slug": "bl-kef-airport-blue-lagoon-ad",
-      "number": "BL",
-      "title": "BL KEF airport – Blue Lagoon (AD)",
-      "alternativeName": "",
-      "start": "KEF airport",
-      "end": "Blue Lagoon",
-      "placeSlugs": [],
-      "operatorSlug": "",
-      "colour": "#1e73be",
-      "mode": "bus",
-      "oneWay": true,
-      "priority": 4,
-      "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/22287/1/Transfer_from_Keflavik_Airport_to_Blue_Lagoon_"
-    },
-    {
       "slug": "blafjoll",
       "number": "TRB",
       "title": "TRB Reykjavík - Bláfjöll",
@@ -1268,8 +1276,8 @@
       "start": "Reykjavík",
       "end": "Bláfjöll",
       "placeSlugs": [
-        "blafjoll",
-        "reykjavik"
+        "reykjavik",
+        "blafjoll"
       ],
       "operatorSlug": "teitur",
       "colour": "#dd9933",
@@ -1366,13 +1374,13 @@
       "start": "Borgarnes",
       "end": "Hólmavík",
       "placeSlugs": [
-        "baula",
-        "bifrost",
         "borgarnes",
+        "bifrost",
+        "baula",
         "budardalur",
-        "holmavik",
+        "skriduland",
         "kroksfjardarnes",
-        "skriduland"
+        "holmavik"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -1390,11 +1398,11 @@
       "start": "Borgarnes",
       "end": "Borgarnes",
       "placeSlugs": [
-        "baula",
         "borgarnes",
-        "hvanneyri",
+        "baula",
+        "reykholt-2",
         "kleppjarnsreykir",
-        "reykholt-2"
+        "hvanneyri"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -1413,15 +1421,35 @@
       "end": "Stykkishólmur",
       "placeSlugs": [
         "borgarnes",
-        "stykkisholmur",
+        "vegamot",
         "vatnaleid",
-        "vegamot"
+        "stykkisholmur"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
+      "website": "",
+      "bookingUrl": ""
+    },
+    {
+      "slug": "brjanslaekur-patreksfjordur-latrabjarg",
+      "number": "",
+      "title": "Brjánslækur - Patreksfjörður - Látrabjarg",
+      "alternativeName": "",
+      "start": "Brjánslækur",
+      "end": "Látrabjarg",
+      "placeSlugs": [
+        "brjanslaekur",
+        "patreksfjordur",
+        "latrabjarg"
+      ],
+      "operatorSlug": "westfords-adventures",
+      "colour": "#A88BBC",
+      "mode": "bus",
+      "oneWay": false,
+      "priority": 4,
       "website": "",
       "bookingUrl": ""
     },
@@ -1485,25 +1513,6 @@
       "bookingUrl": ""
     },
     {
-      "slug": "drangsnes-grimsey",
-      "number": "MAL",
-      "title": "MAL Drangsnes - Grímsey",
-      "alternativeName": "",
-      "start": "Drangsnes",
-      "end": "Grímsey",
-      "placeSlugs": [
-        "drangsnes",
-        "grimsey-v"
-      ],
-      "operatorSlug": "malarhorn",
-      "colour": "#222220",
-      "mode": "ferry",
-      "oneWay": false,
-      "priority": 4,
-      "website": "",
-      "bookingUrl": ""
-    },
-    {
       "slug": "egilsstadir-fellabaer",
       "number": "EF",
       "title": "Egilsstaðir - Fellabær",
@@ -1549,10 +1558,10 @@
       "start": "Reykjavík",
       "end": "Þórsmörk",
       "placeSlugs": [
-        "hella",
-        "hvolsvollur",
         "reykjavik",
-        "selfoss"
+        "selfoss",
+        "hella",
+        "hvolsvollur"
       ],
       "operatorSlug": "highland-bus",
       "colour": "#23aee0",
@@ -1571,8 +1580,8 @@
       "end": "Ólafsvík",
       "placeSlugs": [
         "hellissandur",
-        "olafsvik",
-        "rif"
+        "rif",
+        "olafsvik"
       ],
       "operatorSlug": "snaefellsbaer-straeto",
       "colour": "#dd9933",
@@ -1590,8 +1599,8 @@
       "start": "Húsavík",
       "end": "Flatey (Skjálfandi)",
       "placeSlugs": [
-        "flatey-n",
-        "husavik"
+        "husavik",
+        "flatey-n"
       ],
       "operatorSlug": "gentle-giants",
       "colour": "#000000",
@@ -1600,22 +1609,6 @@
       "priority": 4,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=15&vendors=Gentle%20Giants"
-    },
-    {
-      "slug": "hvammstangi-hvammstangavegur",
-      "number": "83",
-      "title": "83 Hvammstangi - Hvammstangavegur",
-      "alternativeName": "",
-      "start": "Hvammstangi",
-      "end": "Hvammstangavegur",
-      "placeSlugs": [],
-      "operatorSlug": "straeto",
-      "colour": "#C20D19",
-      "mode": "bus",
-      "oneWay": false,
-      "priority": 5,
-      "website": "",
-      "bookingUrl": ""
     },
     {
       "slug": "hveragerdi-thorlakshofn",
@@ -1637,24 +1630,6 @@
       "bookingUrl": ""
     },
     {
-      "slug": "hvolsvollur-thorsmork-skogar",
-      "number": "HÞS",
-      "title": "Hvolsvöllur - Þórsmörk - Skógar",
-      "alternativeName": "",
-      "start": "Hvolsvöllur",
-      "end": "Þórsmörk - Skógar",
-      "placeSlugs": [
-        "hvolsvollur"
-      ],
-      "operatorSlug": "southcoast-adventure",
-      "colour": "#515151",
-      "mode": "bus",
-      "oneWay": false,
-      "priority": 5,
-      "website": "",
-      "bookingUrl": ""
-    },
-    {
       "slug": "iceland-on-your-own-hiking-pass",
       "number": "HB2",
       "title": "HB2 Reykjavík - Landmannalaugar - Reykjavík",
@@ -1662,11 +1637,11 @@
       "start": "Reykjavík ",
       "end": "Landmannalaugar",
       "placeSlugs": [
-        "hella",
-        "landmannalaugar",
         "reykjavik",
-        "rjupnavellir",
         "selfoss",
+        "hella",
+        "rjupnavellir",
+        "landmannalaugar",
         "thorsmork"
       ],
       "operatorSlug": "highland-bus",
@@ -1678,28 +1653,6 @@
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542"
     },
     {
-      "slug": "isafjordur-holmavik",
-      "number": "61",
-      "title": "61 Ísafjörður - Hólmavík",
-      "alternativeName": "",
-      "start": "Ísafjörður",
-      "end": "Hólmavík",
-      "placeSlugs": [
-        "heydalur-crossroads",
-        "holmavik",
-        "isafjordur",
-        "reykjanes",
-        "sudavik"
-      ],
-      "operatorSlug": "straeto",
-      "colour": "#dd3333",
-      "mode": "bus",
-      "oneWay": false,
-      "priority": 5,
-      "website": "",
-      "bookingUrl": ""
-    },
-    {
       "slug": "isafjordur-hornstrandir",
       "number": "BOR",
       "title": "BOR Ísafjörður - Hornstrandir",
@@ -1707,8 +1660,8 @@
       "start": "Ísafjörður",
       "end": "Hornstrandir",
       "placeSlugs": [
-        "hornstrandir-area",
-        "isafjordur"
+        "isafjordur",
+        "hornstrandir-area"
       ],
       "operatorSlug": "borea",
       "colour": "#723888",
@@ -1726,8 +1679,8 @@
       "start": "Ísafjörður",
       "end": "Hornstrandir",
       "placeSlugs": [
-        "hornstrandir-area",
-        "isafjordur"
+        "isafjordur",
+        "hornstrandir-area"
       ],
       "operatorSlug": "vesturferdir-west-tours",
       "colour": "#DC911B",
@@ -1745,10 +1698,10 @@
       "start": "Þingeyri",
       "end": "Ísafjörður",
       "placeSlugs": [
+        "thingeyri",
         "flateyri",
         "isafjordur",
-        "sudureyri",
-        "thingeyri"
+        "sudureyri"
       ],
       "operatorSlug": "straetisvagnar-isafjardar",
       "colour": "#DC911B",
@@ -1785,8 +1738,8 @@
       "start": "KEF airport",
       "end": "Blue Lagoon",
       "placeSlugs": [
-        "blue-lagoon",
-        "keflavik-international-airport"
+        "keflavik-international-airport",
+        "blue-lagoon"
       ],
       "operatorSlug": "destination-blue-lagoon",
       "colour": "#1B61AA",
@@ -1804,8 +1757,8 @@
       "start": "KEF airport",
       "end": "Blue Lagoon",
       "placeSlugs": [
-        "blue-lagoon",
-        "keflavik-international-airport"
+        "keflavik-international-airport",
+        "blue-lagoon"
       ],
       "operatorSlug": "reykjavik-excursions",
       "colour": "#1B61AA",
@@ -1829,7 +1782,7 @@
       "operatorSlug": "flybus",
       "colour": "#1e73be",
       "mode": "bus",
-      "oneWay": true,
+      "oneWay": false,
       "priority": 2,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
@@ -1861,9 +1814,9 @@
       "start": "Mývatn",
       "end": "Askja",
       "placeSlugs": [
-        "askja-2",
+        "myvatn",
         "herdubreidarlindir",
-        "myvatn"
+        "askja-2"
       ],
       "operatorSlug": "myvatn-tours",
       "colour": "#222220",
@@ -1881,10 +1834,10 @@
       "start": "Norðurfjörður",
       "end": "Hornvík",
       "placeSlugs": [
-        "hornstrandir-area",
-        "hornvik",
         "nordurfjordur",
-        "reykjarfjordur"
+        "reykjarfjordur",
+        "hornstrandir-area",
+        "hornvik"
       ],
       "operatorSlug": "strandferdir",
       "colour": "#6F6F6E",
@@ -1902,9 +1855,9 @@
       "start": "Patreksfjörður",
       "end": "Bíldudalur",
       "placeSlugs": [
-        "bildudalur",
         "patreksfjordur",
-        "talknafjordur"
+        "talknafjordur",
+        "bildudalur"
       ],
       "operatorSlug": "westfjords-local",
       "colour": "#A88BBC",
@@ -1922,10 +1875,10 @@
       "start": "Patreksfjörður",
       "end": "Bíldudalur Airport",
       "placeSlugs": [
-        "bildudalur",
-        "bildudalur-airport",
         "patreksfjordur",
-        "talknafjordur"
+        "talknafjordur",
+        "bildudalur",
+        "bildudalur-airport"
       ],
       "operatorSlug": "westfjords-local",
       "colour": "#A88BBC",
@@ -1943,12 +1896,12 @@
       "start": "Patreksfjörður",
       "end": "Ísafjörður",
       "placeSlugs": [
-        "brjanslaekur",
-        "dynjandi",
-        "flokalundur",
-        "isafjordur",
         "patreksfjordur",
-        "thingeyri"
+        "brjanslaekur",
+        "flokalundur",
+        "dynjandi",
+        "thingeyri",
+        "isafjordur"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
@@ -1966,9 +1919,9 @@
       "start": "Reykjanesbær",
       "end": "Sandgerði",
       "placeSlugs": [
-        "gardur",
         "reykjanesbaer",
-        "sandgerdi"
+        "sandgerdi",
+        "gardur"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -1986,8 +1939,8 @@
       "start": "Reykjavík",
       "end": "Akureyri",
       "placeSlugs": [
-        "akureyri",
-        "reykjavik"
+        "reykjavik",
+        "akureyri"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1e73be",
@@ -2005,20 +1958,20 @@
       "start": "Reykjavík",
       "end": "Akureyri",
       "placeSlugs": [
-        "akranes",
-        "akureyri",
-        "baula",
-        "bifrost",
-        "blonduos-2",
-        "borgarnes",
-        "hvammstangavegur-crossroads",
-        "melahverfi",
         "reykjavik",
-        "saudarkrokur",
-        "stadarskali",
         "vallargrundkjalarnes",
+        "akranes",
+        "melahverfi",
+        "borgarnes",
+        "bifrost",
+        "baula",
+        "stadarskali",
+        "hvammstangavegur-crossroads",
+        "vidigerdi",
+        "blonduos-2",
         "varmahlid",
-        "vidigerdi"
+        "saudarkrokur",
+        "akureyri"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
@@ -2036,8 +1989,8 @@
       "start": "Reykjavík",
       "end": "Bíldudalur",
       "placeSlugs": [
-        "bildudalur-airport",
-        "reykjavik"
+        "reykjavik",
+        "bildudalur-airport"
       ],
       "operatorSlug": "nordlandair",
       "colour": "#59c13c",
@@ -2055,8 +2008,8 @@
       "start": "Reykjavík",
       "end": "Blue Lagoon",
       "placeSlugs": [
-        "blue-lagoon",
-        "reykjavik"
+        "reykjavik",
+        "blue-lagoon"
       ],
       "operatorSlug": "destination-blue-lagoon",
       "colour": "#1B61AA",
@@ -2074,8 +2027,8 @@
       "start": "Reykjavík",
       "end": "Blue Lagoon",
       "placeSlugs": [
-        "blue-lagoon",
-        "reykjavik"
+        "reykjavik",
+        "blue-lagoon"
       ],
       "operatorSlug": "reykjavik-excursions",
       "colour": "#1B61AA",
@@ -2093,8 +2046,8 @@
       "start": "Reykjavík",
       "end": "Egilsstaðir",
       "placeSlugs": [
-        "egilsstadir",
-        "reykjavik"
+        "reykjavik",
+        "egilsstadir"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1B61AA",
@@ -2112,8 +2065,8 @@
       "start": "Reykjavík",
       "end": "Gjögur",
       "placeSlugs": [
-        "gjogur",
-        "reykjavik"
+        "reykjavik",
+        "gjogur"
       ],
       "operatorSlug": "nordlandair",
       "colour": "#41bc3a",
@@ -2125,24 +2078,24 @@
     },
     {
       "slug": "reykjavik-hofn",
-      "number": "51",
-      "title": "51 Reykjavík - Höfn",
+      "number": "52",
+      "title": "52 Reykjavík - Höfn",
       "alternativeName": "",
       "start": "Reykjavík",
       "end": "Höfn",
       "placeSlugs": [
-        "300",
-        "hella",
-        "hofn",
-        "hveragerdi",
-        "hvolsvollur",
-        "jokulsarlon",
-        "kirkjubaejarklaustur",
         "reykjavik",
+        "hveragerdi",
         "selfoss",
-        "skaftafell",
+        "hella",
+        "hvolsvollur",
         "skogar",
-        "vik"
+        "vik",
+        "kirkjubaejarklaustur",
+        "skaftafell",
+        "300",
+        "jokulsarlon",
+        "hofn"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -2160,9 +2113,9 @@
       "start": "Reykjavík",
       "end": "Höfn",
       "placeSlugs": [
-        "hofn",
+        "reykjavik",
         "hofn-airport",
-        "reykjavik"
+        "hofn"
       ],
       "operatorSlug": "eagle-air",
       "colour": "#db324b",
@@ -2180,8 +2133,8 @@
       "start": "Reykjavík",
       "end": "Húsavík",
       "placeSlugs": [
-        "husavik",
-        "reykjavik"
+        "reykjavik",
+        "husavik"
       ],
       "operatorSlug": "eagle-air",
       "colour": "#C20D19",
@@ -2199,9 +2152,9 @@
       "start": "Reykjavík",
       "end": "Ísafjörður",
       "placeSlugs": [
-        "isafjordur",
+        "reykjavik",
         "isafjordur-airport",
-        "reykjavik"
+        "isafjordur"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1B61AA",
@@ -2219,10 +2172,10 @@
       "start": "Reykjavík",
       "end": "KEF Airport",
       "placeSlugs": [
+        "reykjavik",
         "grindavik-crossroads",
-        "keflavik-international-airport",
         "reykjanesbaer",
-        "reykjavik"
+        "keflavik-international-airport"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -2233,38 +2186,19 @@
       "bookingUrl": ""
     },
     {
-      "slug": "reykjavik-kef-airport-flybus",
-      "number": "FB",
-      "title": "FB Reykjavík - KEF airport (Flybus)",
-      "alternativeName": "",
-      "start": "Reykjavík",
-      "end": "KEF airport",
-      "placeSlugs": [
-        "keflavik-international-airport",
-        "reykjavik"
-      ],
-      "operatorSlug": "flybus",
-      "colour": "#1e73be",
-      "mode": "bus",
-      "oneWay": true,
-      "priority": 2,
-      "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
-    },
-    {
       "slug": "reykjavik-landeyjahofn",
-      "number": "52",
-      "title": "52 Reykjavík - Landeyjahöfn",
+      "number": "53",
+      "title": "53 Reykjavík - Landeyjahöfn",
       "alternativeName": "",
       "start": "Reykjavík",
       "end": "Landeyjahöfn",
       "placeSlugs": [
-        "hella",
-        "hveragerdi",
-        "hvolsvollur",
-        "landeyjahofn",
         "reykjavik",
-        "selfoss"
+        "hveragerdi",
+        "selfoss",
+        "hella",
+        "hvolsvollur",
+        "landeyjahofn"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -2282,12 +2216,15 @@
       "start": "Reykjavík",
       "end": "Landmannalaugar",
       "placeSlugs": [
-        "reykjavik"
+        "reykjavik",
+        "hella",
+        "rjupnavellir",
+        "landmannalaugar"
       ],
       "operatorSlug": "trex",
       "colour": "#81d742",
       "mode": "bus",
-      "oneWay": true,
+      "oneWay": false,
       "priority": 5,
       "website": "",
       "bookingUrl": ""
@@ -2300,10 +2237,10 @@
       "start": "Reykjavík",
       "end": "Skógar",
       "placeSlugs": [
-        "hella",
-        "hvolsvollur",
         "reykjavik",
         "selfoss",
+        "hella",
+        "hvolsvollur",
         "skogar"
       ],
       "operatorSlug": "highland-bus",
@@ -2313,22 +2250,6 @@
       "priority": 3,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Highland%20sk%C3%B3gar"
-    },
-    {
-      "slug": "reykjavik-thorsmork-txth",
-      "number": "TXÞ",
-      "title": "TXÞ Reykjavík - Þórsmörk",
-      "alternativeName": "",
-      "start": "Reykjavík",
-      "end": "Þórsmörk",
-      "placeSlugs": [],
-      "operatorSlug": "trex",
-      "colour": "#81d742",
-      "mode": "bus",
-      "oneWay": true,
-      "priority": 4,
-      "website": "",
-      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-vestmannaeyjar",
@@ -2376,8 +2297,8 @@
       "start": "Sauðárkrókur",
       "end": "Drangey",
       "placeSlugs": [
-        "drangey",
-        "saudarkrokur"
+        "saudarkrokur",
+        "drangey"
       ],
       "operatorSlug": "saudarkrokur-drangey",
       "colour": "#000000",
@@ -2395,9 +2316,10 @@
       "start": "Hvolsvöllur",
       "end": "Þórsmörk - Skógar",
       "placeSlugs": [
+        "hvolsvollur",
         "bru",
-        "skogar",
-        "thorsmork"
+        "thorsmork",
+        "skogar"
       ],
       "operatorSlug": "southcoast-adventure",
       "colour": "#424242",
@@ -2415,16 +2337,13 @@
       "start": "Selfoss",
       "end": "Selfoss",
       "placeSlugs": [
-        "borg",
-        "brautarholt",
-        "fludir",
-        "laugaras",
-        "laugarvatn",
-        "reykholt",
         "selfoss",
-        "skeida-og-thjorsardalsvegur",
-        "thoroddsstadir",
-        "thrastalundur"
+        "borg",
+        "reykholt",
+        "fludir",
+        "brautarholt",
+        "laugarvatn",
+        "laugaras"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -2442,14 +2361,12 @@
       "start": "Selfoss",
       "end": "Selfoss",
       "placeSlugs": [
-        "borg",
-        "brautarholt",
-        "fludir",
-        "laugaras",
-        "reykholt",
         "selfoss",
-        "skeida-og-thjorsardalsvegur",
-        "thrastalundur"
+        "borg",
+        "reykholt",
+        "fludir",
+        "brautarholt",
+        "laugaras"
       ],
       "operatorSlug": "straeto",
       "colour": "#C20D19",
@@ -2467,11 +2384,11 @@
       "start": "Selfoss",
       "end": "Eyrarbakki",
       "placeSlugs": [
-        "eyrarbakki",
-        "sandvik",
         "selfoss",
-        "stokkseyri",
-        "tjarnabyggd"
+        "sandvik",
+        "tjarnabyggd",
+        "eyrarbakki",
+        "stokkseyri"
       ],
       "operatorSlug": "arborgarstraeto",
       "colour": "#e2b434",
@@ -2526,9 +2443,9 @@
       "start": "Stykkishólmur",
       "end": "Brjánslækur",
       "placeSlugs": [
-        "brjanslaekur",
+        "stykkisholmur",
         "flatey",
-        "stykkisholmur"
+        "brjanslaekur"
       ],
       "operatorSlug": "seatours",
       "colour": "#000000",
@@ -2546,37 +2463,17 @@
       "start": "Stykkishólmur",
       "end": "Hellissandur",
       "placeSlugs": [
+        "stykkisholmur",
+        "vatnaleid",
         "grundarfjordur",
-        "hellissandur",
         "olafsvik",
         "rif",
-        "stykkisholmur",
-        "vatnaleid"
+        "hellissandur"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
-      "priority": 5,
-      "website": "",
-      "bookingUrl": ""
-    },
-    {
-      "slug": "txl-landmannalaugar-reykjavik",
-      "number": "TXL",
-      "title": "TXL Landmannalaugar - Reykjavík",
-      "alternativeName": "",
-      "start": "Landmannalaugar",
-      "end": "Reykjavík",
-      "placeSlugs": [
-        "hella",
-        "landmannalaugar",
-        "rjupnavellir"
-      ],
-      "operatorSlug": "trex",
-      "colour": "#81d742",
-      "mode": "bus",
-      "oneWay": true,
       "priority": 5,
       "website": "",
       "bookingUrl": ""
@@ -2589,9 +2486,9 @@
       "start": "Reykjavík",
       "end": "Þórsmörk",
       "placeSlugs": [
+        "reykjavik",
         "hella",
         "hvolsvollur",
-        "reykjavik",
         "thorsmork"
       ],
       "operatorSlug": "trex",
@@ -2610,8 +2507,8 @@
       "start": "Vestmannaeyjar",
       "end": "Landeyjahöfn",
       "placeSlugs": [
-        "landeyjahofn",
-        "vestmannaeyjar"
+        "vestmannaeyjar",
+        "landeyjahofn"
       ],
       "operatorSlug": "herjolfur",
       "colour": "#6F6F6E",
@@ -2698,17 +2595,6 @@
       "serviceType": "passengerferries"
     },
     {
-      "slug": "brjanslaekur-patreksfjordur-latrabjarg",
-      "title": "Brjánslækur - Patreksfjörður - Látrabjarg",
-      "description": "",
-      "phone": "4565006",
-      "website": "",
-      "logo": null,
-      "colour": "#C20D19",
-      "partner": false,
-      "serviceType": "schedpublic"
-    },
-    {
       "slug": "destination-blue-lagoon",
       "title": "Destination Blue Lagoon",
       "description": "",
@@ -2764,17 +2650,6 @@
       "serviceType": "passengerferries"
     },
     {
-      "slug": "grimsey-dalvik",
-      "title": "Grímsey - Dalvík",
-      "description": "",
-      "phone": "8532211",
-      "website": "",
-      "logo": null,
-      "colour": "#222220",
-      "partner": false,
-      "serviceType": "scheduledferries"
-    },
-    {
       "slug": "herjolfur",
       "title": "Herjólfur",
       "description": "Vestmannaeyjar - Landeyjahöfn/Þorlákshöfn",
@@ -2808,17 +2683,6 @@
       "serviceType": "passengerferries"
     },
     {
-      "slug": "hriseydalvik",
-      "title": "Hrísey - Dalvík",
-      "description": "Bílaferja í Hrísey",
-      "phone": "8532211",
-      "website": "",
-      "logo": null,
-      "colour": "#6F6F6E",
-      "partner": false,
-      "serviceType": "scheduledferries"
-    },
-    {
       "slug": "hriseysaevar",
       "title": "Hrísey - Sævar",
       "description": "Árskógssandur - Hrísey",
@@ -2839,17 +2703,6 @@
       "colour": "#1B61AA",
       "partner": false,
       "serviceType": "domesticflights"
-    },
-    {
-      "slug": "isafjordur-holmavik",
-      "title": "Ísafjörður - Hólmavík",
-      "description": "",
-      "phone": "4508060",
-      "website": "https://wp.publictransport.local/wp-content/uploads/latest_en.pdf",
-      "logo": null,
-      "colour": "#C20D19",
-      "partner": false,
-      "serviceType": "schedpublic"
     },
     {
       "slug": "malarhorn",
@@ -2894,39 +2747,6 @@
       "colour": "#5EA443",
       "partner": false,
       "serviceType": "domesticflights"
-    },
-    {
-      "slug": "patreksfjordur-bildudalur",
-      "title": "Patreksfjörður - Bíldudalur",
-      "description": "",
-      "phone": "8574826",
-      "website": "",
-      "logo": null,
-      "colour": "#DC911B",
-      "partner": false,
-      "serviceType": "schedpublic"
-    },
-    {
-      "slug": "patreksfjordur-bildudalur-airport",
-      "title": "Patreksfjörður - Bíldudalur airport",
-      "description": "",
-      "phone": "8930809",
-      "website": "",
-      "logo": null,
-      "colour": "#DC911B",
-      "partner": false,
-      "serviceType": "schedpublic"
-    },
-    {
-      "slug": "patreksfjordur-isafjordur",
-      "title": "Patreksfjörður - Ísafjörður",
-      "description": "",
-      "phone": "4565006",
-      "website": "",
-      "logo": null,
-      "colour": "#C20D19",
-      "partner": false,
-      "serviceType": "schedpublic"
     },
     {
       "slug": "reykjavik-excursions",

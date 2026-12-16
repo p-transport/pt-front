@@ -457,10 +457,11 @@ if (previous) {
     const p = places.find(p => p.label.text === old.label.text && at(p.label.position, old.label.position))
     if (p) {
       p.slug = old.slug
-      if (p.slug) unmatchedWhy.delete(p)
+      if (old.orientation) p.orientation = true
+      if (p.slug || p.orientation) unmatchedWhy.delete(p)
       kept.places++
     }
-    else if (old.slug) lost.push(`  place ${old.slug} (${JSON.stringify(old.label.text)}): no label with the same text and position`)
+    else if (old.slug || old.orientation) lost.push(`  place ${old.slug || 'orientation label'} (${JSON.stringify(old.label.text)}): no label with the same text and position`)
   }
   for (const old of previous.routeBadges) {
     const b = routeBadges.find(b => b.text === old.text && at(b.position, old.position))
