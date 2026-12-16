@@ -21,6 +21,10 @@ Tests are Vitest, in `tests/`. `npm run typecheck` covers the app and `shared/` 
 
 In development, `/dev/map-import` draws the draft over the background, and `/dev/tagging` is the tagging page: assign routes to segments, badges and symbols, confirm or correct place matches, and save `data/map-document.json`. Its notes on uncertain drafted assignments are in `data/map-review-notes.json`. Pages under `/dev`, and the tagging page's save route, are left out of `npm run build` and `npm run generate`. If `npm run dev` fails with `connect EINVAL ….sock`, the temporary directory's path is too long for a socket: run `TMPDIR=/tmp npm run dev`.
 
+## The dataset at build
+
+`npm run build` and `npm run generate` read the dataset from `{NUXT_PUBLIC_API_BASE_URL}/pt/v2/dataset` (default `https://wp.publictransport.is/wp-json`), embed it and generate a page for every place, route and operator in it. When the endpoint cannot be read, the build embeds the saved `tests/fixtures/dataset.json` and prints a warning. The site fetches the dataset again from the same base on load. Against the local WordPress: `NUXT_PUBLIC_API_BASE_URL=http://localhost:10024/wp-json npm run generate`.
+
 ## The integrity check
 
-`npm test`, `npm run build` and `npm run generate` run the integrity check over `data/map-document.json` and the saved dataset. Faults listed with a reason in `data/known-integrity-faults.json` are allowed; any other fault fails, and so does a listed fault that no longer occurs. Remove an entry when its fault is fixed.
+`npm test` runs the integrity check over `data/map-document.json` and the saved dataset; `npm run build` and `npm run generate` run it over the dataset the build embeds. Faults listed with a reason in `data/known-integrity-faults.json` are allowed; any other fault fails, and so does a listed fault that no longer occurs. Remove an entry when its fault is fixed.

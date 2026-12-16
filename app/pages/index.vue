@@ -10,16 +10,19 @@
       aria-describedby="map-keys"
       @focusin="onPlaceFocus"
     >
-      <MapRenderer
-        :document="doc"
-        :view="view"
-        :highlight="selected.highlight"
-        :dimmed="selected.dimmed"
-        :place-links="placeLinks"
-        :segment-links="segmentLinks"
-        class="map-drawing"
-        @activate="onActivate"
-      />
+      <!-- The map renders in the browser; the panel and navigation work before it does. -->
+      <ClientOnly>
+        <MapRenderer
+          :document="doc"
+          :view="view"
+          :highlight="selected.highlight"
+          :dimmed="selected.dimmed"
+          :place-links="placeLinks"
+          :segment-links="segmentLinks"
+          class="map-drawing"
+          @activate="onActivate"
+        />
+      </ClientOnly>
     </div>
     <p id="map-keys" class="sr-only">Use the arrow keys to pan and plus and minus to zoom. Press Tab to move between places, then between route lines.</p>
 
@@ -61,7 +64,8 @@ import AdSlot from '~/components/AdSlot.vue'
 import ModeFilter from '~/components/ModeFilter.vue'
 import SelectionPanel from '~/components/SelectionPanel.vue'
 import { usePanZoom } from '~/composables/usePanZoom'
-import { useDataset } from '~/composables/useDataset'
+import { useDataset, useDatasetRefreshed } from '~/composables/useDataset'
+import { pageMeta } from '~/utils/page-meta'
 import type { MapDocument } from '~~/shared/types/map-document'
 import { mapLines, modeFilterValue, parseModeFilter, segmentSelection, selectionView, type FilterChoice, type Selection } from '~~/shared/utils/selection'
 import mapDocument from '~~/data/map-document.json'
@@ -88,7 +92,13 @@ const selection = computed<Selection>(() => {
 })
 // The filter is in the address, so a reload or a shared link keeps it.
 const filter = computed(() => parseModeFilter(route.query.modes))
-const selected = computed(() => selectionView(dataset.value, doc, selection.value, filter.value))
+const refreshed = useDatasetRefreshed()
+const selected = computed(() => {
+  const view = selectionView(dataset.value, doc, selection.value, filter.value)
+  // An address with no generated page may name something newer than the
+  // embedded dataset: wait for the fresh one before saying it doesn't exist.
+  return view.panel?.kind === 'notFound' && !refreshed.value ? { ...view, panel: null } : view
+})
 
 function toggleMode(choice: FilterChoice) {
   const next = { ...filter.value, [choice]: !filter.value[choice] }
@@ -127,23 +137,17 @@ const segmentLinks = computed(() => lines.map((line) => {
   return { segments: line.segments, name, href: selectionHref(segmentSelection(dataset.value, doc, line.id, filter.value)) }
 }))
 
-const pageTitle = computed(() => {
-  const panel = selected.value.panel
-  switch (panel?.kind) {
-    case 'place':
-    case 'operator':
-      return panel.title
-    case 'route':
-      return `${panel.number ? `${panel.number} ` : ''}${panel.start} – ${panel.end}`
-    case 'stretch':
-      return 'Routes on this stretch'
-    case 'operators':
-      return 'Operators'
-    default:
-      return undefined
-  }
+const meta = computed(() => pageMeta(selected.value.panel, route.path))
+useSeoMeta({
+  title: () => meta.value.title,
+  description: () => meta.value.description,
+  ogTitle: () => meta.value.title,
+  ogDescription: () => meta.value.description,
+  ogUrl: () => meta.value.url,
+  twitterTitle: () => meta.value.title,
+  twitterDescription: () => meta.value.description,
 })
-useHead(() => ({ title: pageTitle.value ? `${pageTitle.value} | PublicTransport.is` : undefined }))
+useHead({ link: [{ rel: 'canonical', href: () => meta.value.url }] })
 
 function onActivate(activation: MapActivation) {
   if (activation.kind === 'segment') {

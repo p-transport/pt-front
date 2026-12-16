@@ -33,7 +33,12 @@
 
 <script setup>
 const { content, load } = useWpContent(434)
+if (import.meta.server) await load()
 onMounted(load)
+useSeoMeta({
+  title: 'About | PublicTransport.is',
+  description: 'About PublicTransport.is, the map of scheduled public transport in Iceland, and the partners behind it.',
+})
 </script>
 
 <style>

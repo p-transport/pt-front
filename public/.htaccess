@@ -11,3 +11,8 @@
         Header set Cache-Control "public, max-age=31536000, immutable"
     </IfModule>
 </FilesMatch>
+
+# A place, route or operator added after the last deploy has no generated page:
+# the app shell answers, reads the fresh dataset and shows the item or
+# "This page doesn't exist."
+ErrorDocument 404 /404.html
