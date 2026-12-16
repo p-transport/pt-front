@@ -11,101 +11,44 @@
   says why (data/map-review-notes.json).
 -->
 <template>
-  <div v-if="doc" class="tag">
+  <div class="tag">
     <div class="tag__map">
       <div class="tag__mapbar">
-        <label>Zoom <input v-model.number="zoom" type="range" min="1" max="4" step="0.25"></label>
+        <button type="button" @click="showWholeMap">Show whole map</button>
+        <button type="button" :disabled="isMaxZoom" @click="zoomIn">Zoom in</button>
+        <button type="button" :disabled="isWholeMap" @click="zoomOut">Zoom out</button>
         <span v-if="focus.size" class="tag__focus">
           Showing {{ [...focus].map(routeName).join(', ') }}
           <button type="button" @click="focus = new Set()">Show all</button>
         </span>
       </div>
-      <div class="tag__scroll">
-        <svg
-          :viewBox="`${doc.box.x} ${doc.box.y} ${doc.box.width} ${doc.box.height}`"
-          :style="{ width: `${zoom * 100}%` }"
-          role="img"
-          aria-label="Map document"
-        >
-          <image :href="doc.background" :x="doc.box.x" :y="doc.box.y" :width="doc.box.width" :height="doc.box.height" />
-          <g fill="none">
+      <!-- The map renderer draws the map; the overlay on top marks the selection and what still needs a match. -->
+      <div ref="viewport" class="tag__viewport" tabindex="0" aria-label="Map; drag or use the arrow keys to pan">
+        <template v-if="doc">
+          <MapRenderer :document="doc" :view="view" :highlight="{ segments: highlightedSegments }" class="tag__drawing" @activate="onActivate" />
+          <svg class="tag__drawing tag__overlay" :viewBox="`${view.x} ${view.y} ${view.width} ${view.height}`" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
             <path
               v-if="selected.type === 'segment'"
               :d="doc.segments[selected.index]!.geometry"
-              stroke="#000"
-              :stroke-width="doc.segments[selected.index]!.style.width + 4"
+              fill="none"
+              stroke="#ff00cc"
+              :stroke-width="doc.segments[selected.index]!.style.width + 1"
+              stroke-opacity="0.6"
             />
-            <path
-              v-for="s in doc.segments"
-              :key="s.id"
-              :d="s.geometry"
-              :stroke="s.style.colour === '#ffffff' ? '#c8c8c8' : s.style.colour"
-              :stroke-width="s.style.width"
-              :stroke-dasharray="s.style.dash?.join(' ')"
-              :opacity="dimmed(s.routes) ? 0.12 : 1"
-            />
-            <path
-              v-for="(s, i) in doc.segments"
-              :key="`hit-${s.id}`"
-              :d="s.geometry"
-              stroke="transparent"
-              stroke-width="7"
-              class="tag__hit"
-              @click="select('segment', i)"
-            >
-              <title>{{ s.id }}: {{ s.routes.map(routeName).join(', ') || 'no routes' }}</title>
-            </path>
-          </g>
-          <g fill="#ffffff" stroke="#2c2e35">
             <template v-for="(p, i) in doc.places" :key="i">
-              <path
-                v-for="(m, j) in marksOf(p)"
-                :key="j"
-                :d="m.geometry"
-                :stroke-width="m.strokeWidth"
-                :fill="p.slug ? '#ffffff' : '#ff00cc'"
-                class="tag__hit"
-                @click="select('place', i)"
-              />
+              <path v-for="(m, j) in p.slug ? [] : marksOf(p)" :key="j" :d="m.geometry" fill="#ff00cc" />
             </template>
-          </g>
-          <g v-for="(s, i) in doc.symbols" :key="i" class="tag__hit" :opacity="dimmed(s.route ? [s.route] : []) ? 0.2 : 1" @click="select('symbol', i)">
-            <path
-              v-for="(q, j) in s.paths"
-              :key="j"
-              :d="q.d"
-              :fill="q.fill ?? 'none'"
-              :stroke="q.stroke"
-              :stroke-width="q.strokeWidth"
-              :fill-rule="q.evenOdd ? 'evenodd' : undefined"
-            />
-          </g>
-          <g v-for="(b, i) in doc.routeBadges" :key="i" class="tag__hit" :opacity="dimmed(b.route ? [b.route] : []) ? 0.2 : 1" @click="select('badge', i)">
-            <rect :x="b.position.x - b.width / 2" :y="b.position.y - b.height / 2" :width="b.width" :height="b.height" :fill="b.colour" :stroke="b.route ? 'none' : '#ff00cc'" stroke-width="2" />
-            <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" fill="#ffffff" v-bind="fontAttrs(badgeStyle)" font-size="10.76">{{ b.text }}</text>
-          </g>
-          <template v-for="(n, i) in doc.notes" :key="i">
-            <rect v-if="n.box" :x="n.box.x" :y="n.box.y" :width="n.box.width" :height="n.box.height" :fill="n.box.colour" />
-          </template>
-          <template v-for="(t, i) in texts" :key="i">
-            <text
-              v-for="(l, j) in linesOf(t)"
-              :key="j"
-              :transform="`translate(${l.position.x} ${l.position.y}) rotate(${t.angle ?? 0}) scale(${l.style.scaleX ?? 1} 1)`"
-              :text-anchor="t.alignment"
-              :fill="l.style.colour"
-              :font-size="l.style.size"
-              :letter-spacing="l.style.letterSpacing"
-              v-bind="fontAttrs(l.style)"
-              pointer-events="none"
-            >{{ l.text }}</text>
-          </template>
-          <circle v-if="ring" :cx="ring.x" :cy="ring.y" r="12" fill="none" stroke="#ff00cc" stroke-width="2.5" pointer-events="none" />
-        </svg>
+            <template v-for="(b, i) in doc.routeBadges" :key="i">
+              <rect v-if="!b.route" :x="b.position.x - b.width / 2 - 1" :y="b.position.y - b.height / 2 - 1" :width="b.width + 2" :height="b.height + 2" fill="none" stroke="#ff00cc" stroke-width="2" />
+            </template>
+            <circle v-if="ring" :cx="ring.x" :cy="ring.y" r="12" fill="none" stroke="#ff00cc" stroke-width="2.5" />
+          </svg>
+        </template>
+        <p v-else class="tag__loading">{{ status || 'Loading the map document…' }}</p>
       </div>
     </div>
 
-    <aside class="tag__panel">
+    <aside v-if="doc" class="tag__panel">
       <header class="tag__head">
         <h1>Tagging</h1>
         <button type="button" class="tag__save" :disabled="!dirty || saving" @click="save">{{ saving ? 'Saving…' : 'Save map document' }}</button>
@@ -247,13 +190,14 @@
       </section>
     </aside>
   </div>
-  <p v-else class="tag__loading">{{ status || 'Loading the map document…' }}</p>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import type { Dataset } from '~~/shared/types/dataset'
-import type { MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, TextStyle } from '~~/shared/types/map-document'
+import type { MapBox, MapDocument, MapPlace, MapPlaceSymbol } from '~~/shared/types/map-document'
+import MapRenderer, { type MapActivation } from '~/components/MapRenderer.vue'
+import { usePanZoom } from '~/composables/usePanZoom'
 import { checkDatasetIntegrity, compareWithKnownFaults, type KnownFault } from '~~/shared/utils/dataset-integrity'
 import savedDataset from '~~/tests/fixtures/dataset.json'
 import knownFaults from '~~/data/known-integrity-faults.json'
@@ -271,7 +215,6 @@ const doc = ref<MapDocument>()
 const dirty = ref(false)
 const saving = ref(false)
 const status = ref('')
-const zoom = ref(1.5)
 const tab = ref<'segments' | 'routes' | 'places' | 'badges' | 'symbols' | 'faults'>('segments')
 const tabs = [
   { id: 'segments', label: 'Segments' }, { id: 'routes', label: 'Routes' }, { id: 'places', label: 'Places' },
@@ -302,22 +245,15 @@ const placeOptions = [...dataset.places]
   .map(p => ({ slug: p.slug, label: `${decode(p.title)} (${p.slug})` }))
 const routesOfPlace = (slug: string) => dataset.routes.filter(r => r.placeSlugs.includes(slug)).map(r => r.slug)
 
-// ---- Drawing (from pages/dev/map-import.vue)
+// ---- Map: drawn by the map renderer, with pan and zoom
 
-const texts = computed<(MapLabel | MapNote)[]>(() => doc.value ? [...doc.value.places.map(p => p.label).filter(l => l.text), ...doc.value.notes] : [])
+// The box is the document's, known once it has loaded; pan and zoom read it lazily.
+const box: MapBox = { x: 0, y: 0, width: 1, height: 1 }
+const viewport = ref<HTMLElement | null>(null)
+const { view, zoomIn, zoomOut, showWholeMap, isWholeMap, isMaxZoom } = usePanZoom(viewport, box, {
+  start: () => ({ center: { x: box.x + box.width / 2, y: box.y + box.height / 2 }, zoom: 1 }),
+})
 const marksOf = (p: MapPlace): MapPlaceSymbol[] => [...(p.symbol ? [p.symbol] : []), ...(p.marks ?? [])]
-const linesOf = (t: MapLabel | MapNote) => (t.lines ?? [{ text: t.text, position: t.position }])
-  .map(l => ({ ...l, style: ('style' in l && l.style) ? l.style : t.style }))
-const badgeStyle: TextStyle = { font: 'Myriad Pro', size: 10.76, weight: '700', italic: false, colour: '#ffffff' }
-function fontAttrs(style: TextStyle) {
-  const franklin = style.font === 'Franklin Gothic'
-  return {
-    'font-family': franklin ? '\'Libre Franklin\', sans-serif' : style.condensed ? '\'Open Sans\', sans-serif' : '\'Source Sans 3\', sans-serif',
-    'font-weight': style.weight,
-    'font-style': style.italic ? 'italic' : 'normal',
-    'font-stretch': style.condensed ? '75%' : '100%',
-  }
-}
 const length = (d: string) => {
   const n = d.match(/-?\d+(\.\d+)?/g)!.map(Number)
   let total = 0
@@ -325,9 +261,12 @@ const length = (d: string) => {
   return total
 }
 
-// A segment, badge or symbol is dimmed when routes are in focus and it carries none of them.
+// While routes are in focus, the segments that carry none of them are dimmed.
 const shown = computed(() => hover.value ? new Set([hover.value]) : focus.value)
-const dimmed = (list: string[]) => shown.value.size > 0 && !list.some(r => shown.value.has(r))
+const highlightedSegments = computed(() => doc.value && shown.value.size
+  // A route with no segment still dims the rest, through an id no segment has.
+  ? [...doc.value.segments.filter(s => s.routes.some(r => shown.value.has(r))).map(s => s.id), '(none)']
+  : [])
 const focusOn = (list: string[]) => { focus.value = new Set(list.filter(Boolean)) }
 
 const ring = computed(() => {
@@ -394,6 +333,9 @@ function select(type: Selection['type'], index: number) {
     focusOn([d.symbols[index]!.route ?? ''])
   }
 }
+function onActivate({ kind, index }: MapActivation) {
+  if (kind !== 'note') select(kind, index)
+}
 function step(by: number) {
   const n = doc.value!.segments.length
   const from = selected.value.type === 'segment' ? selected.value.index : -1
@@ -447,7 +389,10 @@ onMounted(async () => {
   window.addEventListener('keydown', onKey)
   window.addEventListener('beforeunload', warnUnsaved)
   try {
-    doc.value = await $fetch<MapDocument>('/api/dev/map-document')
+    const loaded = await $fetch<MapDocument>('/api/dev/map-document')
+    Object.assign(box, loaded.box)
+    doc.value = loaded
+    showWholeMap()
   }
   catch (e) {
     status.value = `Could not load the map document: ${(e as Error).message}`
@@ -484,15 +429,28 @@ useHead({ title: 'Tagging (development)' })
   background: #fff;
   border-bottom: 1px solid #d4d4d4;
 }
-.tag__scroll {
+.tag__viewport {
+  position: relative;
   flex: 1;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
 }
-.tag__scroll svg {
-  display: block;
-  height: auto;
+.tag__drawing {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.tag__hit {
+.tag__overlay {
+  pointer-events: none;
+}
+.tag__viewport :deep([data-kind='segment'][data-highlight='off']) {
+  opacity: 0.12;
+}
+.tag__viewport :deep([data-kind]) {
   cursor: pointer;
 }
 .tag__panel {
