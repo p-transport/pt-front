@@ -59,6 +59,13 @@ describe('dataset integrity check', () => {
     expect(faults[0].message).toBe('Place label "Papey" on the map is not matched to a place in the dataset.')
   })
 
+  it('accepts an orientation label, such as a glacier name, that is not a place', () => {
+    const { map, dataset } = cleanFixture()
+    map.places.push({ slug: '', orientation: true, label: { ...map.places[0].label, text: 'Hofsjökull' } })
+
+    expect(checkDatasetIntegrity(map, dataset)).toEqual([])
+  })
+
   it('reports a route whose place list names an unknown place', () => {
     const { map, dataset } = cleanFixture()
     dataset.routes[0].placeSlugs.push('nowhere')

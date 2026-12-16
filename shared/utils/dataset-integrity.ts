@@ -60,6 +60,7 @@ export function checkDatasetIntegrity(map: MapDocument, dataset: Dataset): Integ
 
   const datasetPlaceSlugs = new Set(dataset.places.map((p) => p.slug))
   for (const place of map.places) {
+    if (place.orientation) continue
     if (!place.slug) {
       // An unmatched label has no slug: name it by its text.
       const name = place.label.text.replace(/\n/g, ' ')
