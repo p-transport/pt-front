@@ -176,7 +176,10 @@ function pt_dataset_build(): array {
 
 		if ( in_array( 'isflight', $mode_flags, true ) ) {
 			$mode = 'flight';
-		} elseif ( array_intersect( [ 'isferry', 'iscarferry' ], $mode_flags ) ) {
+		} elseif ( in_array( 'iscarferry', $mode_flags, true ) ) {
+			// A car ferry carries foot passengers too, so it wins when both are ticked.
+			$mode = 'carFerry';
+		} elseif ( in_array( 'isferry', $mode_flags, true ) ) {
 			$mode = 'ferry';
 		} else {
 			$mode = 'bus';

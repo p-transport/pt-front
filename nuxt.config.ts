@@ -6,8 +6,6 @@ export default defineNuxtConfig({
 
   ssr: false,
 
-  buildDir: 'node_modules/.cache/nuxt',
-
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
     head: {

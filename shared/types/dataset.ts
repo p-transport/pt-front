@@ -1,7 +1,8 @@
 // The response of `GET /pt/v2/dataset`. Field list follows the phase 1 spec
 // ("Dataset and the WordPress plugin"). Every list is an array, never null.
 
-export type RouteMode = 'bus' | 'ferry' | 'flight'
+/** A car ferry is its own mode: it is drawn and labelled differently from a passenger ferry. */
+export type RouteMode = 'bus' | 'ferry' | 'carFerry' | 'flight'
 
 export interface DatasetPlace {
   slug: string

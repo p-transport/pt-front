@@ -8,7 +8,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "build": "mkdir -p node_modules/.cache/nuxt && nuxt build",
+    "build": "nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
