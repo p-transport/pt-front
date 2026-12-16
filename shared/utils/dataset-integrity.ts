@@ -81,10 +81,14 @@ export function checkDatasetIntegrity(map: MapDocument, dataset: Dataset): Integ
   for (const route of dataset.routes) {
     for (const place of route.placeSlugs) {
       if (!datasetPlaceSlugs.has(place)) {
+        // The plugin lists a place that is not published as `missing:{post ID}`.
+        const missing = place.match(/^missing:(\d+)$/)
         faults.push({
           kind: 'route-unknown-place',
           subject: route.slug,
-          message: `Route "${route.slug}" lists place "${place}", which is not in the dataset.`,
+          message: missing
+            ? `Route "${route.slug}" lists the place with WordPress ID ${missing[1]}, which is not published.`
+            : `Route "${route.slug}" lists place "${place}", which is not in the dataset.`,
         })
       }
     }

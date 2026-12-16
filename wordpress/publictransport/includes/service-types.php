@@ -103,7 +103,7 @@ const PT_SERVICE_TYPE_FIELD_KEYS = [
  */
 add_action( 'init', 'pt_migrate_service_types', 20 );
 function pt_migrate_service_types(): void {
-	if ( get_option( 'pt_migration_service_types' ) ) {
+	if ( ! pt_migration_claim( 'pt_migration_service_types' ) ) {
 		return;
 	}
 
@@ -116,13 +116,10 @@ function pt_migrate_service_types(): void {
 			if ( metadata_exists( 'term', $term->term_id, $name ) ) {
 				continue;
 			}
-			// Stored as ACF stores a term field: the value and its field key.
-			update_term_meta( $term->term_id, $name, $value );
-			update_term_meta( $term->term_id, '_' . $name, PT_SERVICE_TYPE_FIELD_KEYS[ $name ] );
+			pt_store_acf_meta( 'term', $term->term_id, $name, $value, PT_SERVICE_TYPE_FIELD_KEYS[ $name ] );
 		}
 	}
 
-	update_option( 'pt_migration_service_types', 1, false );
 	pt_dataset_flush();
 }
 
@@ -135,7 +132,7 @@ function pt_migrate_service_types(): void {
  */
 add_action( 'init', 'pt_migrate_service_type_prebooking', 21 );
 function pt_migrate_service_type_prebooking(): void {
-	if ( get_option( 'pt_migration_service_type_prebooking' ) ) {
+	if ( ! pt_migration_claim( 'pt_migration_service_type_prebooking' ) ) {
 		return;
 	}
 
@@ -152,7 +149,6 @@ function pt_migrate_service_type_prebooking(): void {
 		update_term_meta( $term->term_id, 'prebooking', $value );
 	}
 
-	update_option( 'pt_migration_service_type_prebooking', 1, false );
 	pt_dataset_flush();
 }
 

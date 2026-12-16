@@ -163,7 +163,7 @@ const PT_ROUTE_FIELD_KEYS = [
 
 add_action( 'init', 'pt_migrate_cleanup', 22 );
 function pt_migrate_cleanup(): void {
-	if ( get_option( 'pt_migration_cleanup' ) ) {
+	if ( ! pt_migration_claim( 'pt_migration_cleanup' ) ) {
 		return;
 	}
 
@@ -221,7 +221,6 @@ function pt_migrate_cleanup(): void {
 		}
 	}
 
-	update_option( 'pt_migration_cleanup', 1, false );
 	pt_dataset_flush();
 }
 
@@ -264,8 +263,7 @@ function pt_cleanup_trash( string $post_type, string $slug ): void {
  * Stores a route field as ACF stores it: the value and its field key.
  */
 function pt_cleanup_meta( int $post_id, string $name, $value ): void {
-	update_post_meta( $post_id, $name, $value );
-	update_post_meta( $post_id, '_' . $name, PT_ROUTE_FIELD_KEYS[ $name ] );
+	pt_store_acf_meta( 'post', $post_id, $name, $value, PT_ROUTE_FIELD_KEYS[ $name ] );
 }
 
 /**
@@ -282,8 +280,7 @@ function pt_cleanup_service_types(): void {
 	if ( $term ) {
 		foreach ( PT_SERVICE_TYPE_SEEDS[ $slug ] as $name => $value ) {
 			if ( ! metadata_exists( 'term', $term->term_id, $name ) ) {
-				update_term_meta( $term->term_id, $name, $value );
-				update_term_meta( $term->term_id, '_' . $name, PT_SERVICE_TYPE_FIELD_KEYS[ $name ] );
+				pt_store_acf_meta( 'term', $term->term_id, $name, $value, PT_SERVICE_TYPE_FIELD_KEYS[ $name ] );
 			}
 		}
 	}

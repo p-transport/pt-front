@@ -126,8 +126,8 @@ function pt_register_ad_fields(): void {
 function pt_dataset_ads( array $place_slugs, array $region_slugs ): array {
 	$ads = [];
 	foreach ( pt_dataset_posts( 'ads' ) as $ad ) {
-		$link = pt_dataset_text( get_field( 'link', $ad->ID ) );
-		if ( ! get_field( 'active', $ad->ID ) || '' === $link ) {
+		$link = pt_dataset_url( get_field( 'link', $ad->ID ) );
+		if ( ! get_field( 'active', $ad->ID ) || null === $link ) {
 			continue;
 		}
 
@@ -143,7 +143,7 @@ function pt_dataset_ads( array $place_slugs, array $region_slugs ): array {
 			'title'  => $ad->post_title,
 			'text'   => pt_dataset_text( get_field( 'text', $ad->ID ) ),
 			'link'   => $link,
-			'image'  => is_array( $image ) ? pt_dataset_optional( $image['url'] ?? null ) : null,
+			'image'  => is_array( $image ) ? pt_dataset_url( $image['url'] ?? null ) : null,
 			'region' => $region_id ? $region_slugs[ $region_id ] : null,
 			'place'  => $place_id ? $place_slugs[ $place_id ] : null,
 		];
@@ -169,7 +169,7 @@ const PT_AD_SEEDS = [
  */
 add_action( 'init', 'pt_migrate_ads', 23 );
 function pt_migrate_ads(): void {
-	if ( get_option( 'pt_migration_ads' ) ) {
+	if ( ! pt_migration_claim( 'pt_migration_ads' ) ) {
 		return;
 	}
 
@@ -193,13 +193,10 @@ function pt_migrate_ads(): void {
 		if ( ! $id || is_wp_error( $id ) ) {
 			continue;
 		}
-		// Stored as ACF stores a field: the value and its field key.
 		foreach ( [ 'text' => $seed['text'], 'link' => $seed['link'], 'image' => '', 'region' => '', 'place' => '', 'active' => '1' ] as $name => $value ) {
-			update_post_meta( $id, $name, $value );
-			update_post_meta( $id, '_' . $name, PT_AD_FIELD_KEYS[ $name ] );
+			pt_store_acf_meta( 'post', $id, $name, $value, PT_AD_FIELD_KEYS[ $name ] );
 		}
 	}
 
-	update_option( 'pt_migration_ads', 1, false );
 	pt_dataset_flush();
 }

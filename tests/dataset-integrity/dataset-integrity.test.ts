@@ -76,6 +76,17 @@ describe('dataset integrity check', () => {
     expect(faults[0].message).toContain('nowhere')
   })
 
+  it('names the WordPress place a route lists that is not published', () => {
+    const { map, dataset } = cleanFixture()
+    // The plugin lists an unpublished place by its post ID.
+    dataset.routes[0].placeSlugs.push('missing:412')
+
+    const faults = checkDatasetIntegrity(map, dataset)
+
+    expect(faults).toMatchObject([{ kind: 'route-unknown-place', subject: 'r1' }])
+    expect(faults[0].message).toBe('Route "r1" lists the place with WordPress ID 412, which is not published.')
+  })
+
   it('reports a route that has no operator', () => {
     const { map, dataset } = cleanFixture()
     dataset.routes[0].operatorSlug = ''

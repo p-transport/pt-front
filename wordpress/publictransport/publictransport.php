@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/includes/migrations.php';
 require_once __DIR__ . '/includes/post-types.php';
 require_once __DIR__ . '/includes/fields.php';
 require_once __DIR__ . '/includes/service-types.php';

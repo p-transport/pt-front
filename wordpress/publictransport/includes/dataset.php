@@ -22,9 +22,9 @@ function pt_dataset_register_route(): void {
 }
 
 function pt_dataset_response(): WP_REST_Response {
-	// The cached copy is tied to this file, so a plugin update that changes the
-	// response's shape is not answered from a copy built by the old code.
-	$code   = filemtime( __FILE__ );
+	// The cached copy is tied to the plugin's code, so a plugin update that
+	// changes the response is not answered from a copy built by the old code.
+	$code   = pt_dataset_code_stamp();
 	$cached = get_transient( PT_DATASET_TRANSIENT );
 	if ( is_array( $cached ) && ( $cached['code'] ?? null ) === $code && is_array( $cached['dataset'] ?? null ) ) {
 		$dataset = $cached['dataset'];
@@ -37,6 +37,19 @@ function pt_dataset_response(): WP_REST_Response {
 	$response->header( 'Cache-Control', 'public, max-age=60' );
 	$response->header( 'ETag', '"' . $dataset['version'] . '"' );
 	return $response;
+}
+
+/**
+ * A stamp of the plugin's PHP files: their names and modification times, so
+ * it changes when any of them is changed, added or removed.
+ */
+function pt_dataset_code_stamp(): string {
+	$files = array_merge( glob( dirname( __DIR__ ) . '/*.php' ) ?: [], glob( __DIR__ . '/*.php' ) ?: [] );
+	$parts = [];
+	foreach ( $files as $file ) {
+		$parts[] = basename( $file ) . ':' . filemtime( $file );
+	}
+	return md5( implode( "\n", $parts ) );
 }
 
 function pt_dataset_flush(): void {
@@ -96,11 +109,14 @@ function pt_dataset_text( $value ): string {
 }
 
 /**
- * A text value, or null when it is empty, for the fields the dataset marks
- * as optional.
+ * A link, when it is an absolute http or https address, otherwise null, so a
+ * `javascript:` or other value saved in a field never reaches a link on the
+ * site.
  */
-function pt_dataset_optional( $value ): ?string {
-	return '' === pt_dataset_text( $value ) ? null : $value;
+function pt_dataset_url( $value ): ?string {
+	$url = trim( pt_dataset_text( $value ) );
+	$scheme = strtolower( (string) wp_parse_url( $url, PHP_URL_SCHEME ) );
+	return in_array( $scheme, [ 'http', 'https' ], true ) ? $url : null;
 }
 
 /**
@@ -137,7 +153,7 @@ function pt_dataset_build(): array {
 			'slug'     => $place->post_name,
 			'title'    => $place->post_title,
 			'region'   => $region_slugs[ $region_id ] ?? '',
-			'toursUrl' => pt_dataset_optional( get_field( 'sales_url', $place->ID ) ),
+			'toursUrl' => pt_dataset_url( get_field( 'sales_url', $place->ID ) ),
 		];
 	}
 
@@ -153,8 +169,8 @@ function pt_dataset_build(): array {
 			'title'       => $operator->post_title,
 			'description' => pt_dataset_text( get_field( 'description', $operator->ID ) ),
 			'phone'       => pt_dataset_text( get_field( 'phone', $operator->ID ) ),
-			'website'     => pt_dataset_text( get_field( 'url', $operator->ID ) ),
-			'logo'        => is_array( $logo ) ? pt_dataset_optional( $logo['url'] ?? null ) : null,
+			'website'     => pt_dataset_url( get_field( 'url', $operator->ID ) ) ?? '',
+			'logo'        => is_array( $logo ) ? pt_dataset_url( $logo['url'] ?? null ) : null,
 			'colour'      => $colour,
 			'partner'     => 'partner' === get_field( 'provider_status', $operator->ID ),
 			'serviceType' => is_array( $terms ) && $terms ? $terms[0]->slug : '',
@@ -191,8 +207,8 @@ function pt_dataset_build(): array {
 			'mode'            => $mode,
 			'oneWay'          => in_array( 'oneway', get_field( 'one_way_route', $route->ID ) ?: [], true ),
 			'priority'        => is_numeric( $priority ) ? (int) $priority : 4,
-			'website'         => pt_dataset_text( get_field( 'route_url', $route->ID ) ),
-			'bookingUrl'      => pt_dataset_text( get_field( 'sales_url', $route->ID ) ),
+			'website'         => pt_dataset_url( get_field( 'route_url', $route->ID ) ) ?? '',
+			'bookingUrl'      => pt_dataset_url( get_field( 'sales_url', $route->ID ) ) ?? '',
 		];
 	}
 
@@ -237,19 +253,19 @@ function pt_dataset_build(): array {
 }
 
 /**
- * The slugs of the places a route serves, in its order, leaving out places
- * that are not published.
+ * The slugs of the places a route serves, in its order, a place it visits
+ * twice listed twice. A place that is not published is listed as
+ * `missing:{id}`, so the site's build names it in its integrity check rather
+ * than the route losing a stop without a word.
  *
  * @param array<int, string> $place_slugs Published places' slugs by ID.
  */
 function pt_dataset_route_places( int $route_id, array $place_slugs ): array {
 	$slugs = [];
 	foreach ( get_field( 'places', $route_id, false ) ?: [] as $place_id ) {
-		if ( isset( $place_slugs[ (int) $place_id ] ) ) {
-			$slugs[] = $place_slugs[ (int) $place_id ];
-		}
+		$slugs[] = $place_slugs[ (int) $place_id ] ?? 'missing:' . (int) $place_id;
 	}
-	return array_values( array_unique( $slugs ) );
+	return $slugs;
 }
 
 function pt_dataset_options(): array {
@@ -257,7 +273,7 @@ function pt_dataset_options(): array {
 	foreach ( get_field( 'download_pdf_links', 'options' ) ?: [] as $row ) {
 		$pdf_links[] = [
 			'title' => pt_dataset_text( $row['link_title'] ?? null ),
-			'url'   => pt_dataset_text( $row['file'] ?? null ),
+			'url'   => pt_dataset_url( $row['file'] ?? null ) ?? '',
 		];
 	}
 
@@ -268,7 +284,7 @@ function pt_dataset_options(): array {
 		'pdfHeading' => pt_dataset_text( get_field( 'pdf_links_title', 'options' ) ),
 		'infoLink'   => [
 			'title' => pt_dataset_text( $info['link_title'] ?? null ),
-			'url'   => pt_dataset_text( $info['link_url'] ?? null ),
+			'url'   => pt_dataset_url( $info['link_url'] ?? null ) ?? '',
 		],
 	];
 }
