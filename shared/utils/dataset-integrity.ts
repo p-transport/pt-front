@@ -60,7 +60,16 @@ export function checkDatasetIntegrity(map: MapDocument, dataset: Dataset): Integ
 
   const datasetPlaceSlugs = new Set(dataset.places.map((p) => p.slug))
   for (const place of map.places) {
-    if (!datasetPlaceSlugs.has(place.slug)) {
+    if (!place.slug) {
+      // An unmatched label has no slug: name it by its text.
+      const name = place.label.text.replace(/\n/g, ' ')
+      faults.push({
+        kind: 'place-not-in-dataset',
+        subject: name,
+        message: `Place label "${name}" on the map is not matched to a place in the dataset.`,
+      })
+    }
+    else if (!datasetPlaceSlugs.has(place.slug)) {
       faults.push({
         kind: 'place-not-in-dataset',
         subject: place.slug,
@@ -109,4 +118,21 @@ export function checkDatasetIntegrity(map: MapDocument, dataset: Dataset): Integ
 /** One line per fault, for a build step to print before it fails. */
 export function formatIntegrityFaults(faults: IntegrityFault[]): string {
   return faults.map((f) => `${f.kind}: ${f.message}`).join('\n')
+}
+
+/** A fault that is known and accepted for now, with the reason it stays. */
+export interface KnownFault {
+  kind: IntegrityFaultKind
+  subject: string
+  reason: string
+}
+
+/**
+ * Holds the faults against the reviewed list of known faults: `unexpected`
+ * are faults not on the list, `resolved` are listed faults that no longer occur.
+ */
+export function compareWithKnownFaults(faults: IntegrityFault[], known: KnownFault[]): { unexpected: IntegrityFault[], resolved: KnownFault[] } {
+  const isKnown = (f: IntegrityFault) => known.some((k) => k.kind === f.kind && k.subject === f.subject)
+  const occurs = (k: KnownFault) => faults.some((f) => f.kind === k.kind && f.subject === k.subject)
+  return { unexpected: faults.filter((f) => !isKnown(f)), resolved: known.filter((k) => !occurs(k)) }
 }
