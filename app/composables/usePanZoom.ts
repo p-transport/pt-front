@@ -21,6 +21,8 @@ export interface PanZoomState {
 export interface PanZoomOptions {
   /** The view to open with, given the element's width in CSS pixels. */
   start: (width: number) => PanZoomState
+  /** Called once the element has a size and the start view is set. */
+  onStart?: () => void
 }
 
 const MAX_ZOOM = 8
@@ -144,6 +146,22 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
   const zoomIn = () => go(zoomedAbout(state.value, STEP, middle()))
   const zoomOut = () => go(zoomedAbout(state.value, 1 / STEP, middle()))
   const showWholeMap = () => go({ center: { x: box.x + box.width / 2, y: box.y + box.height / 2 }, zoom: 1 })
+  /**
+   * Bring `point` (drawing coordinates) into view at the current zoom,
+   * gliding only when it is not already well inside the element.
+   */
+  function reveal(point: Point, options: { instant?: boolean } = {}) {
+    const margin = 32
+    const scale = fit() * state.value.zoom
+    const v = view.value
+    const px = (point.x - v.x) * scale
+    const py = (point.y - v.y) * scale
+    if (px >= margin && px <= size.value.width - margin && py >= margin && py <= size.value.height - margin) return
+    const to = { zoom: state.value.zoom, center: point }
+    if (options.instant) set(to)
+    else go(to)
+  }
+
   const isWholeMap = computed(() => state.value.zoom <= 1)
   const isMaxZoom = computed(() => state.value.zoom >= MAX_ZOOM)
 
@@ -297,6 +315,7 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     if (!started) {
       started = true
       set(options.start(size.value.width))
+      options.onStart?.()
     }
     else {
       set(state.value)
@@ -334,5 +353,5 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     el.removeEventListener('keydown', onKeyDown)
   })
 
-  return { view, zoomIn, zoomOut, showWholeMap, isWholeMap, isMaxZoom }
+  return { view, zoomIn, zoomOut, showWholeMap, reveal, isWholeMap, isMaxZoom }
 }
