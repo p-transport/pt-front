@@ -17,6 +17,7 @@
     "update-map": "bash scripts/update-map.sh"
   },
   "dependencies": {
+    "@lucide/vue": "^1.93.0",
     "@vue-leaflet/vue-leaflet": "^0.10.1",
     "axios": "^1.6.7",
     "file-uri-to-path": "^2.0.0",
@@ -24,15 +25,14 @@
   },
   "devDependencies": {
     "@nuxt/devtools": "latest",
-    "@nuxtjs/google-fonts": "^3.2.0",
     "@nuxtjs/tailwindcss": "^6.11.3",
     "@types/leaflet": "^1.9.8",
     "@types/node": "^22.13.10",
     "nuxt": "^4.4.7",
     "postcss": "^8.4.35",
     "sass": "^1.71.1",
-    "tailwindcss": "^3.4.1",
     "svgo": "^3.3.2",
+    "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3"
   }
 }

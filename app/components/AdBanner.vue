@@ -6,19 +6,22 @@
       rel="noopener noreferrer"
       class="ad-link"
     >
-      <span class="material-icons ad-icon">flight</span>
+      <Plane class="ad-icon" :size="19" aria-hidden="true" />
       <span class="ad-label">Book your airport transfer</span>
       <span class="ad-cta">Book now</span>
     </a>
     <button class="ad-dismiss" @click.stop="dismissed = true" aria-label="Dismiss">
-      <span class="material-icons">close</span>
+      <X :size="16" aria-hidden="true" />
     </button>
   </div>
 </template>
 
 <script>
+import { Plane, X } from '@lucide/vue'
+
 export default {
   name: 'AdBanner',
+  components: { Plane, X },
   props: {
     size: { type: String, default: 'leaderboard' }
   },
@@ -52,8 +55,7 @@ export default {
 }
 
 .ad-icon {
-  font-size: 1.2rem;
-  color: var(--primary);
+  color: var(--color-text);
   flex-shrink: 0;
 }
 
@@ -95,10 +97,6 @@ export default {
   transition: background 0.2s ease, color 0.2s ease;
   padding: 0;
   flex-shrink: 0;
-}
-
-.ad-dismiss .material-icons {
-  font-size: 1rem;
 }
 
 .ad-dismiss:hover {
