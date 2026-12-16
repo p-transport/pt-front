@@ -72,7 +72,8 @@ export interface DatasetAd {
 export interface DatasetOptions {
   pdfLinks: { title: string; url: string }[]
   pdfHeading: string
-  infoLink: string
+  /** The navigation's info link, with the label WordPress stores for it. */
+  infoLink: { title: string; url: string }
 }
 
 export interface Dataset {
