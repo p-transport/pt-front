@@ -7,12 +7,19 @@
   - `view`: the part of the drawing to show, in drawing coordinates. Without
     it the whole drawing is shown. Give it the aspect ratio of the element the
     renderer fills, as the pan and zoom module does.
-  - `highlight`: segment ids and place slugs to highlight. While it holds
-    anything, each segment and place carries `data-highlight="on"` or
-    `data-highlight="off"` for the page to style.
+  - `highlight`: segment ids, place slugs and route slugs to highlight. While
+    it holds anything, each segment, place, badge and symbol carries
+    `data-highlight="on"` or `data-highlight="off"` for the page to style
+    (badges and symbols by their route). Highlighted segments are drawn again
+    on top with a white casing, and highlighted places get a ring.
+  - `placeLinks`: for each place slug that can be selected, its accessible
+    name and address. Those places become links, reachable by keyboard in
+    reading order (top to bottom, then left to right), with a ring that shows
+    on keyboard focus and, for the page to style, on hover.
 
   Emits `activate` with `{ kind, index }` when an element is clicked, where
-  `index` is the element's position in its list in the document.
+  `index` is the element's position in its list in the document. A place
+  link's own navigation is prevented: the page decides what activating means.
 -->
 <template>
   <svg
@@ -41,7 +48,13 @@
         :stroke-dasharray="s.style.dash?.join(' ')"
       />
     </g>
-    <g v-for="(s, i) in document.symbols" :key="`symbol-${i}`" data-kind="symbol" :data-index="i">
+    <g v-if="cased.length" class="map-casing" fill="none" aria-hidden="true">
+      <template v-for="s in cased" :key="s.id">
+        <path :d="s.geometry" stroke="#ffffff" :stroke-width="s.style.width + CASING * 2" stroke-linecap="round" stroke-linejoin="round" />
+        <path :d="s.geometry" :stroke="s.style.colour" :stroke-width="s.style.width" :stroke-dasharray="s.style.dash?.join(' ')" />
+      </template>
+    </g>
+    <g v-for="(s, i) in document.symbols" :key="`symbol-${i}`" data-kind="symbol" :data-index="i" :data-highlight="s.route ? highlightOf(routeSet, s.route) : highlightOf(routeSet, '')">
       <path
         v-for="(q, j) in s.paths"
         :key="j"
@@ -52,7 +65,7 @@
         :fill-rule="q.evenOdd ? 'evenodd' : undefined"
       />
     </g>
-    <g v-for="(b, i) in document.routeBadges" :key="`badge-${i}`" data-kind="badge" :data-index="i">
+    <g v-for="(b, i) in document.routeBadges" :key="`badge-${i}`" data-kind="badge" :data-index="i" :data-highlight="highlightOf(routeSet, b.route)">
       <rect :x="b.position.x - b.width / 2" :y="b.position.y - b.height / 2" :width="b.width" :height="b.height" :fill="b.colour" />
       <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" fill="#ffffff" :style="fontStyle(badgeStyle)" font-size="10.76">{{ b.text }}</text>
     </g>
@@ -60,13 +73,18 @@
       <rect v-if="n.box" :x="n.box.x" :y="n.box.y" :width="n.box.width" :height="n.box.height" :fill="n.box.colour" />
       <text v-for="(l, j) in linesOf(n)" :key="j" v-bind="textAttrs(n, l)">{{ l.text }}</text>
     </g>
-    <g
-      v-for="(p, i) in document.places"
+    <component
+      :is="link ? 'a' : 'g'"
+      v-for="{ place: p, index: i, link } in placesInOrder"
       :key="`place-${i}`"
       data-kind="place"
       :data-index="i"
+      :data-slug="p.slug || undefined"
       :data-highlight="highlightOf(placeSet, p.slug)"
+      :href="link?.href"
+      :aria-label="link?.name"
     >
+      <rect v-if="link || placeSet.has(p.slug)" class="map-ring" v-bind="ringOf(p)" aria-hidden="true" />
       <path
         v-for="(m, j) in marksOf(p)"
         :key="j"
@@ -78,7 +96,7 @@
       <template v-if="p.label.text">
         <text v-for="(l, j) in linesOf(p.label)" :key="`l${j}`" v-bind="textAttrs(p.label, l)">{{ l.text }}</text>
       </template>
-    </g>
+    </component>
   </svg>
 </template>
 
@@ -94,12 +112,13 @@ export interface MapActivation {
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import type { MapBox, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapTextLine, TextStyle } from '~~/shared/types/map-document'
+import type { MapBox, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapTextLine, Point, TextStyle } from '~~/shared/types/map-document'
 
 const props = defineProps<{
   document: MapDocument
   view?: MapBox
-  highlight?: { segments?: string[], places?: string[] }
+  highlight?: { segments?: string[], places?: string[], routes?: string[] }
+  placeLinks?: Record<string, { name: string, href: string }>
 }>()
 
 const emit = defineEmits<{ activate: [activation: MapActivation] }>()
@@ -108,7 +127,63 @@ const shown = computed(() => props.view ?? props.document.box)
 
 const segmentSet = computed(() => new Set(props.highlight?.segments ?? []))
 const placeSet = computed(() => new Set(props.highlight?.places ?? []))
-const highlighting = computed(() => segmentSet.value.size > 0 || placeSet.value.size > 0)
+const routeSet = computed(() => new Set(props.highlight?.routes ?? []))
+const highlighting = computed(() => segmentSet.value.size > 0 || placeSet.value.size > 0 || routeSet.value.size > 0)
+
+/** Width of the white casing on each side of a highlighted segment, in drawing units. */
+const CASING = 1.5
+const cased = computed(() => props.document.segments.filter(s => segmentSet.value.has(s.id)))
+
+const anchorOf = (p: MapPlace): Point => p.symbol?.position ?? p.label.position
+/** Places in reading order, so the keyboard reaches them top to bottom, then left to right. */
+const placesInOrder = computed(() => {
+  const band = 24 // drawing units: places this close in height read as one row
+  return props.document.places
+    .map((place, index) => ({ place, index, link: place.slug ? props.placeLinks?.[place.slug] : undefined }))
+    .sort((a, b) => {
+      const pa = anchorOf(a.place)
+      const pb = anchorOf(b.place)
+      return Math.floor(pa.y / band) - Math.floor(pb.y / band) || pa.x - pb.x
+    })
+})
+
+/** Bounding box of the numbers in SVG path data written with absolute coordinates. */
+function pathBox(d: string): MapBox | null {
+  const n = (d.match(/-?\d*\.?\d+(?:e-?\d+)?/gi) ?? []).map(Number)
+  if (n.length < 2) return null
+  const xs = n.filter((_, i) => i % 2 === 0)
+  const ys = n.filter((_, i) => i % 2 === 1)
+  const x = Math.min(...xs)
+  const y = Math.min(...ys)
+  return { x, y, width: Math.max(...xs) - x, height: Math.max(...ys) - y }
+}
+
+/** The ring around a place: around its marks, or around its label when it has none. */
+function ringOf(p: MapPlace) {
+  const pad = 4
+  const boxes = marksOf(p).map(m => pathBox(m.geometry)).filter((b): b is MapBox => b !== null)
+  let box: MapBox
+  if (boxes.length) {
+    const x = Math.min(...boxes.map(b => b.x))
+    const y = Math.min(...boxes.map(b => b.y))
+    box = { x, y, width: Math.max(...boxes.map(b => b.x + b.width)) - x, height: Math.max(...boxes.map(b => b.y + b.height)) - y }
+    const side = Math.max(box.width, box.height)
+    box = { x: box.x + box.width / 2 - side / 2, y: box.y + box.height / 2 - side / 2, width: side, height: side }
+  }
+  else {
+    // Label only: an estimate of the label's extent from its text and size.
+    const lines = linesOf(p.label)
+    const size = p.label.style.size
+    const width = Math.max(...lines.map(l => l.text.length)) * size * (p.label.style.condensed ? 0.42 : 0.52)
+    const start = p.label.alignment === 'start' ? 0 : p.label.alignment === 'middle' ? width / 2 : width
+    const top = Math.min(...lines.map(l => l.position.y)) - size * 0.8
+    const bottom = Math.max(...lines.map(l => l.position.y)) + size * 0.25
+    box = { x: p.label.position.x - start, y: top, width, height: bottom - top }
+  }
+  const width = box.width + pad * 2
+  const height = box.height + pad * 2
+  return { x: box.x - pad, y: box.y - pad, width, height, rx: Math.min(width, height) / 2 }
+}
 const highlightOf = (set: Set<string>, key: string) =>
   highlighting.value ? (set.has(key) ? 'on' : 'off') : undefined
 
@@ -145,6 +220,9 @@ function textAttrs(t: MapLabel | MapNote, line: MapTextLine) {
 function onClick(event: MouseEvent) {
   const el = (event.target as Element).closest('[data-kind]')
   if (!el) return
+  // Let a modified click on a place link open it as a link (new tab, window).
+  if (el.tagName === 'a' && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)) return
+  event.preventDefault()
   emit('activate', { kind: el.getAttribute('data-kind') as MapElementKind, index: Number(el.getAttribute('data-index')) })
 }
 </script>
@@ -152,5 +230,34 @@ function onClick(event: MouseEvent) {
 <style scoped>
 .map-renderer {
   display: block;
+}
+
+.map-casing {
+  pointer-events: none;
+}
+
+/* The ring: near-black on a white halo, so it reads on the map's colours. */
+.map-ring {
+  fill: none;
+  stroke: var(--color-focus);
+  stroke-width: 2.5;
+  paint-order: stroke;
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+  filter: drop-shadow(0 0 1px #ffffff) drop-shadow(0 0 1px #ffffff);
+}
+
+[data-kind='place'][data-highlight='on'] > .map-ring {
+  opacity: 1;
+}
+
+a[data-kind='place'] {
+  cursor: pointer;
+  outline: none;
+}
+
+a[data-kind='place']:focus-visible > .map-ring {
+  opacity: 1;
+  stroke-dasharray: 4 2;
 }
 </style>
