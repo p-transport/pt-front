@@ -1,6 +1,6 @@
 # 09: Route selection
 
-Status: ready-for-agent
+Status: done
 
 ## Parent
 
@@ -25,3 +25,12 @@ A traveller taps a route line, or opens a route's address, and sees that route h
 
 - 07: Place selection and the panel
 - 08: Route place lists and data cleanup
+
+## Comments
+
+- Built in `d112f09`, merged into `rebuild` in `c7b9f46` (2026-12-16). The merge kept both the ad slot from ticket 13 and this ticket's "Go to the map" link in the panel.
+- On the merged branch: `npm test` 77 passed, `npm run typecheck` clean, `npm run generate` succeeds with no integrity faults beyond the 1 known one.
+- Seen in a browser at 1290px: `/route/reykjavik-akureyri-akureyri-reykjavik` highlights the line and its places and lists the places in order; `/?stretch=segment-068` lists the two routes on the stretch.
+- A shared stretch is selected with `/?stretch={segment id}`. The segment id comes from the map document, so a re-import that renumbers segments changes these addresses.
+- For the reviews: the "Operators" nav link shows as current on `/?stretch=…`; vue-router warns in dev that the `/place/:slug`, `/route/:slug` and `/operator/:slug` aliases of `/` do not share its params.
+- Not checked: touch, a screen reader, a real phone width, the map moving to a selected stretch.
