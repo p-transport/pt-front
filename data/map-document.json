@@ -19,7 +19,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "nordurfjordur-hornvik"
+      ]
     },
     {
       "id": "segment-002",
@@ -29,7 +31,9 @@
         "colour": "#31a5dc",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-skogar"
+      ]
     },
     {
       "id": "segment-003",
@@ -39,7 +43,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn",
+        "reykjavik-landeyjahofn"
+      ]
     },
     {
       "id": "segment-004",
@@ -49,7 +56,11 @@
         "colour": "#00b9f2",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hb1-reykjavik-thorsmork",
+        "iceland-on-your-own-hiking-pass",
+        "reykjavik-skogar"
+      ]
     },
     {
       "id": "segment-005",
@@ -59,7 +70,12 @@
         "colour": "#95cc45",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-landmannalaugar-txl",
+        "txl-landmannalaugar-reykjavik",
+        "reykjavik-thorsmork-txth",
+        "txth-reykjavik-thorsmork"
+      ]
     },
     {
       "id": "segment-006",
@@ -69,7 +85,9 @@
         "colour": "#ffa93c",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-stokkseyri-eyrarbakki"
+      ]
     },
     {
       "id": "segment-007",
@@ -79,7 +97,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hveragerdi-thorlakshofn"
+      ]
     },
     {
       "id": "segment-008",
@@ -89,7 +109,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hveragerdi-thorlakshofn"
+      ]
     },
     {
       "id": "segment-009",
@@ -99,7 +121,12 @@
         "colour": "#95cc45",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-landmannalaugar-txl",
+        "txl-landmannalaugar-reykjavik",
+        "reykjavik-thorsmork-txth",
+        "txth-reykjavik-thorsmork"
+      ]
     },
     {
       "id": "segment-010",
@@ -109,7 +136,11 @@
         "colour": "#00b9f2",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hb1-reykjavik-thorsmork",
+        "iceland-on-your-own-hiking-pass",
+        "reykjavik-skogar"
+      ]
     },
     {
       "id": "segment-011",
@@ -119,7 +150,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn",
+        "reykjavik-landeyjahofn"
+      ]
     },
     {
       "id": "segment-012",
@@ -133,7 +167,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "reykjavik-landeyjahofn"
+      ]
     },
     {
       "id": "segment-013",
@@ -143,7 +179,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-selfoss",
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-014",
@@ -153,7 +192,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-015",
@@ -173,7 +214,9 @@
         "colour": "#00b9f2",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "iceland-on-your-own-hiking-pass"
+      ]
     },
     {
       "id": "segment-017",
@@ -183,7 +226,10 @@
         "colour": "#95cc45",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-landmannalaugar-txl",
+        "txl-landmannalaugar-reykjavik"
+      ]
     },
     {
       "id": "segment-018",
@@ -193,7 +239,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn",
+        "reykjavik-landeyjahofn"
+      ]
     },
     {
       "id": "segment-019",
@@ -203,7 +252,9 @@
         "colour": "#ff3019",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "djupivogur-hofn"
+      ]
     },
     {
       "id": "segment-020",
@@ -217,7 +268,9 @@
           4
         ]
       },
-      "routes": []
+      "routes": [
+        "92-faskrudsfjordur-breiddalsvik"
+      ]
     },
     {
       "id": "segment-021",
@@ -227,7 +280,9 @@
         "colour": "#ff2f17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-egilsstadir"
+      ]
     },
     {
       "id": "segment-022",
@@ -237,7 +292,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-egilsstadir"
+      ]
     },
     {
       "id": "segment-023",
@@ -247,7 +304,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-egilsstadir"
+      ]
     },
     {
       "id": "segment-024",
@@ -257,7 +316,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-egilsstadir",
+        "akureyri-husavik"
+      ]
     },
     {
       "id": "segment-025",
@@ -271,7 +333,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "arskogssandur-hrisey"
+      ]
     },
     {
       "id": "segment-026",
@@ -285,7 +349,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "dalvik-grimsey"
+      ]
     },
     {
       "id": "segment-027",
@@ -299,7 +365,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "husavik-flatey-skjalfandi"
+      ]
     },
     {
       "id": "segment-028",
@@ -309,7 +377,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-siglufjordur"
+      ]
     },
     {
       "id": "segment-029",
@@ -319,7 +389,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-030",
@@ -329,7 +401,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-031",
@@ -343,7 +417,9 @@
           4
         ]
       },
-      "routes": []
+      "routes": [
+        "blonduos-skagastrond"
+      ]
     },
     {
       "id": "segment-032",
@@ -353,7 +429,9 @@
         "colour": "#ff2e17",
         "width": 2.55
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-033",
@@ -363,7 +441,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-034",
@@ -373,7 +453,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-035",
@@ -383,7 +465,11 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik",
+        "borgarnes-holmavik",
+        "65-borgarnes-budardalur"
+      ]
     },
     {
       "id": "segment-036",
@@ -393,7 +479,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-stykkisholmur-stykkisholmur-borgarnes"
+      ]
     },
     {
       "id": "segment-037",
@@ -403,7 +491,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
+        "stykkisholmur-hellissandur"
+      ]
     },
     {
       "id": "segment-038",
@@ -413,7 +504,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-stykkisholmur-stykkisholmur-borgarnes"
+      ]
     },
     {
       "id": "segment-039",
@@ -423,7 +516,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-stykkisholmur-stykkisholmur-borgarnes"
+      ]
     },
     {
       "id": "segment-040",
@@ -433,7 +528,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-holmavik"
+      ]
     },
     {
       "id": "segment-041",
@@ -443,7 +540,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-holmavik",
+        "65-borgarnes-budardalur"
+      ]
     },
     {
       "id": "segment-042",
@@ -453,7 +553,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-holmavik"
+      ]
     },
     {
       "id": "segment-043",
@@ -463,7 +565,9 @@
         "colour": "#ff6a20",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-bildudalur-airport"
+      ]
     },
     {
       "id": "segment-044",
@@ -473,7 +577,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn"
+      ]
     },
     {
       "id": "segment-045",
@@ -483,7 +589,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn"
+      ]
     },
     {
       "id": "segment-046",
@@ -497,7 +605,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "stykkisholmur-flatey-brjanslaekur"
+      ]
     },
     {
       "id": "segment-047",
@@ -511,7 +621,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "dalvik-hrisey"
+      ]
     },
     {
       "id": "segment-048",
@@ -525,7 +637,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "seydisfjordur-torshavn-hirtshals"
+      ]
     },
     {
       "id": "segment-049",
@@ -539,7 +653,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "vestmannaeyjar-landeyjahofn"
+      ]
     },
     {
       "id": "segment-050",
@@ -549,7 +665,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-051",
@@ -559,7 +677,9 @@
         "colour": "#f3862c",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hellissandur-rif-olafsvik"
+      ]
     },
     {
       "id": "segment-052",
@@ -569,7 +689,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-hofn"
+      ]
     },
     {
       "id": "segment-053",
@@ -579,7 +701,9 @@
         "colour": "#ffa93c",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-stokkseyri-eyrarbakki"
+      ]
     },
     {
       "id": "segment-054",
@@ -589,7 +713,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-selfoss",
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-055",
@@ -599,7 +726,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-selfoss",
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-056",
@@ -613,7 +743,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "reykjavik-videy"
+      ]
     },
     {
       "id": "segment-057",
@@ -623,7 +755,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli",
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-058",
@@ -637,7 +772,10 @@
           2.33
         ]
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli",
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-059",
@@ -647,7 +785,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli",
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-060",
@@ -657,7 +798,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-061",
@@ -671,7 +814,9 @@
           2.03
         ]
       },
-      "routes": []
+      "routes": [
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-062",
@@ -681,7 +826,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarnes-reykholt-borgarnes"
+      ]
     },
     {
       "id": "segment-063",
@@ -695,7 +842,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "isafjordur-vigur"
+      ]
     },
     {
       "id": "segment-064",
@@ -705,7 +854,9 @@
         "colour": "#2c2e35",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "myvatn-herdubreidarlindir-askja"
+      ]
     },
     {
       "id": "segment-065",
@@ -715,7 +866,9 @@
         "colour": "#2c2e35",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "myvatn-herdubreidarlindir-askja"
+      ]
     },
     {
       "id": "segment-066",
@@ -725,7 +878,9 @@
         "colour": "#ff6a20",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "isafjordur-sudureyri-thingeyri"
+      ]
     },
     {
       "id": "segment-067",
@@ -739,7 +894,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "nordurfjordur-hornvik"
+      ]
     },
     {
       "id": "segment-068",
@@ -753,7 +910,10 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "isafjordur-hornstrandir",
+        "isafjordur-hornstrandir-2"
+      ]
     },
     {
       "id": "segment-069",
@@ -763,7 +923,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-siglufjordur"
+      ]
     },
     {
       "id": "segment-070",
@@ -773,7 +935,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "akureyri-husavik"
+      ]
     },
     {
       "id": "segment-071",
@@ -787,7 +951,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "reykjavik-landeyjahofn"
+      ]
     },
     {
       "id": "segment-072",
@@ -801,7 +967,9 @@
           2.5
         ]
       },
-      "routes": []
+      "routes": [
+        "djupivogur-hofn"
+      ]
     },
     {
       "id": "segment-073",
@@ -815,7 +983,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "vestmannaeyjar-landeyjahofn"
+      ]
     },
     {
       "id": "segment-074",
@@ -825,7 +995,9 @@
         "colour": "#ff6a20",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "bolungarvik-isafjordur"
+      ]
     },
     {
       "id": "segment-075",
@@ -835,7 +1007,9 @@
         "colour": "#ff4329",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "djupivogur-hofn"
+      ]
     },
     {
       "id": "segment-076",
@@ -845,7 +1019,10 @@
         "colour": "#ff6a20",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-bildudalur",
+        "patreksfjordur-bildudalur-airport"
+      ]
     },
     {
       "id": "segment-077",
@@ -855,7 +1032,9 @@
         "colour": "#ffa93c",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-stokkseyri-eyrarbakki"
+      ]
     },
     {
       "id": "segment-078",
@@ -865,7 +1044,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "64-borgarnes-kleppjarnsreykir"
+      ]
     },
     {
       "id": "segment-079",
@@ -879,7 +1060,9 @@
           2.09
         ]
       },
-      "routes": []
+      "routes": [
+        "64-borgarnes-kleppjarnsreykir"
+      ]
     },
     {
       "id": "segment-080",
@@ -889,7 +1072,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "64-borgarnes-kleppjarnsreykir"
+      ]
     },
     {
       "id": "segment-081",
@@ -899,7 +1084,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-selfoss",
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-082",
@@ -909,7 +1097,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli"
+      ]
     },
     {
       "id": "segment-083",
@@ -923,7 +1113,9 @@
           2.25
         ]
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli"
+      ]
     },
     {
       "id": "segment-084",
@@ -933,7 +1125,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "63-borgarnes-varmarlandsskoli"
+      ]
     },
     {
       "id": "segment-085",
@@ -943,7 +1137,10 @@
         "colour": "#ff2f17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "seydisfjordur-egilsstadir",
+        "91-egilsstadir-neskaupstadur"
+      ]
     },
     {
       "id": "segment-086",
@@ -953,7 +1150,10 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "selfoss-fludir-selfoss",
+        "selfoss-fludir-laugarvatn-selfoss"
+      ]
     },
     {
       "id": "segment-087",
@@ -963,7 +1163,10 @@
         "colour": "#7b7c80",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "sca-hvolsvollur-thorsmork-skogar",
+        "hvolsvollur-thorsmork-skogar"
+      ]
     },
     {
       "id": "segment-088",
@@ -973,7 +1176,10 @@
         "colour": "#1468b8",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-blue-lagoon",
+        "reykjavik-blue-lagoon-2"
+      ]
     },
     {
       "id": "segment-089",
@@ -983,7 +1189,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjanesbaer-sandgerdi"
+      ]
     },
     {
       "id": "segment-090",
@@ -993,7 +1201,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "grindavik-grindavik-crossroads"
+      ]
     },
     {
       "id": "segment-091",
@@ -1003,7 +1213,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-kef-airport"
+      ]
     },
     {
       "id": "segment-092",
@@ -1013,7 +1225,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "vogar-vogar-crossroads"
+      ]
     },
     {
       "id": "segment-093",
@@ -1023,7 +1237,10 @@
         "colour": "#1468b8",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "kef-airport-blue-lagoon",
+        "kef-airport-blue-lagoon-2"
+      ]
     },
     {
       "id": "segment-094",
@@ -1033,7 +1250,10 @@
         "colour": "#1468b8",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-blue-lagoon",
+        "reykjavik-blue-lagoon-2"
+      ]
     },
     {
       "id": "segment-095",
@@ -1043,7 +1263,10 @@
         "colour": "#36b64b",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-kef-airport-flybus",
+        "kef-airport-reykjavik"
+      ]
     },
     {
       "id": "segment-096",
@@ -1057,7 +1280,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "blafjoll"
+      ]
     },
     {
       "id": "segment-097",
@@ -1071,7 +1296,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "bolungarvik-hornstrandir"
+      ]
     },
     {
       "id": "segment-098",
@@ -1085,7 +1312,9 @@
           2.71
         ]
       },
-      "routes": []
+      "routes": [
+        "saudarkrokur-drangey"
+      ]
     },
     {
       "id": "segment-099",
@@ -1095,7 +1324,9 @@
         "colour": "#8d5a39",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "egilsstadir-fellabaer"
+      ]
     },
     {
       "id": "segment-100",
@@ -1105,7 +1336,9 @@
         "colour": "#ff6a20",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "isafjordur-sudureyri-thingeyri"
+      ]
     },
     {
       "id": "segment-101",
@@ -1115,7 +1348,10 @@
         "colour": "#95cc45",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-thorsmork-txth",
+        "txth-reykjavik-thorsmork"
+      ]
     },
     {
       "id": "segment-102",
@@ -1125,7 +1361,9 @@
         "colour": "#31a5dc",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "hb1-reykjavik-thorsmork"
+      ]
     },
     {
       "id": "segment-103",
@@ -1135,7 +1373,10 @@
         "colour": "#7b7c80",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "sca-hvolsvollur-thorsmork-skogar",
+        "hvolsvollur-thorsmork-skogar"
+      ]
     },
     {
       "id": "segment-104",
@@ -1145,7 +1386,10 @@
         "colour": "#7b7c80",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "sca-hvolsvollur-thorsmork-skogar",
+        "hvolsvollur-thorsmork-skogar"
+      ]
     },
     {
       "id": "segment-105",
@@ -1159,7 +1403,9 @@
           2
         ]
       },
-      "routes": []
+      "routes": [
+        "bolungarvik-hornstrandir"
+      ]
     },
     {
       "id": "segment-106",
@@ -1169,7 +1415,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-107",
@@ -1179,7 +1427,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "91-egilsstadir-neskaupstadur"
+      ]
     },
     {
       "id": "segment-108",
@@ -1189,7 +1439,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "65-borgarnes-budardalur"
+      ]
     },
     {
       "id": "segment-109",
@@ -1203,7 +1455,9 @@
           2.66
         ]
       },
-      "routes": []
+      "routes": [
+        "mn-mjoifjordur-neskaupstadur"
+      ]
     },
     {
       "id": "segment-110",
@@ -1213,7 +1467,9 @@
         "colour": "#fe3118",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "96-neskaupstadur-faskrudsfjordur"
+      ]
     },
     {
       "id": "segment-111",
@@ -1223,7 +1479,10 @@
         "colour": "#fe3118",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "91-egilsstadir-neskaupstadur",
+        "96-neskaupstadur-faskrudsfjordur"
+      ]
     },
     {
       "id": "segment-112",
@@ -1233,7 +1492,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-113",
@@ -1247,7 +1508,9 @@
           1.97
         ]
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-114",
@@ -1257,7 +1520,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-115",
@@ -1267,7 +1532,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-116",
@@ -1281,7 +1548,9 @@
           1.94
         ]
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-117",
@@ -1291,7 +1560,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "patreksfjordur-brjanslaekur-isafjordur"
+      ]
     },
     {
       "id": "segment-118",
@@ -1311,7 +1582,9 @@
         "colour": "#8d5a39",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarfjordur-egilsstadir"
+      ]
     },
     {
       "id": "segment-120",
@@ -1325,7 +1598,9 @@
           3.99
         ]
       },
-      "routes": []
+      "routes": [
+        "borgarfjordur-egilsstadir"
+      ]
     },
     {
       "id": "segment-121",
@@ -1335,7 +1610,9 @@
         "colour": "#8d5a39",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "borgarfjordur-egilsstadir"
+      ]
     },
     {
       "id": "segment-122",
@@ -1345,7 +1622,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjanesbaer-sandgerdi"
+      ]
     },
     {
       "id": "segment-123",
@@ -1355,7 +1634,9 @@
         "colour": "#ff2e17",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "reykjavik-akureyri-akureyri-reykjavik"
+      ]
     },
     {
       "id": "segment-124",
@@ -1365,7 +1646,9 @@
         "colour": "#8d5a39",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "egilsstadir-fellabaer"
+      ]
     },
     {
       "id": "segment-125",
@@ -1375,7 +1658,9 @@
         "colour": "#8d5a39",
         "width": 2.54
       },
-      "routes": []
+      "routes": [
+        "egilsstadir-fellabaer"
+      ]
     }
   ],
   "places": [
@@ -2235,18 +2520,7 @@
         },
         "geometry": "M346.71 367.99C344.92 367.99 343.46 366.54 343.46 364.75C343.46 362.95 344.92 361.5 346.71 361.5C348.5 361.5 349.95 362.95 349.95 364.75C349.95 366.54 348.5 367.99 346.71 367.99Z",
         "strokeWidth": 0.85
-      },
-      "marks": [
-        {
-          "kind": "stop",
-          "position": {
-            "x": 355.11,
-            "y": 373.15
-          },
-          "geometry": "M355.11 376.39C353.32 376.39 351.86 374.94 351.86 373.15C351.86 371.35 353.32 369.9 355.11 369.9C356.9 369.9 358.35 371.35 358.35 373.15C358.35 374.94 356.9 376.39 355.11 376.39Z",
-          "strokeWidth": 0.85
-        }
-      ]
+      }
     },
     {
       "slug": "talknafjordur",
@@ -2517,7 +2791,7 @@
       ]
     },
     {
-      "slug": "",
+      "slug": "flatey",
       "label": {
         "text": "Flatey",
         "position": {
@@ -2805,18 +3079,7 @@
         },
         "geometry": "M1281.09 759.59C1282.12 760.63 1282.12 762.32 1281.09 763.35L1277.09 767.35C1276.06 768.38 1274.36 768.38 1273.33 767.35L1268.99 763.01C1267.95 761.98 1267.95 760.29 1268.99 759.25L1272.99 755.25C1274.02 754.22 1275.71 754.22 1276.75 755.25L1281.09 759.59Z",
         "strokeWidth": 0.88
-      },
-      "marks": [
-        {
-          "kind": "stop",
-          "position": {
-            "x": 1263.18,
-            "y": 749.65
-          },
-          "geometry": "M1266.42 749.65C1266.42 751.44 1264.96 752.89 1263.17 752.89C1261.38 752.89 1259.93 751.44 1259.93 749.65C1259.93 747.85 1261.38 746.4 1263.17 746.4C1264.96 746.4 1266.42 747.85 1266.42 749.65Z",
-          "strokeWidth": 0.85
-        }
-      ]
+      }
     },
     {
       "slug": "borgarnes",
@@ -3299,7 +3562,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "reykholt-2",
       "label": {
         "text": "Reykholt",
         "position": {
@@ -3987,7 +4250,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "reykholt",
       "label": {
         "text": "Reykholt",
         "position": {
@@ -5131,7 +5394,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "grimsey",
       "label": {
         "text": "Grímsey",
         "position": {
@@ -5160,7 +5423,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "flatey-n",
       "label": {
         "text": "Flatey",
         "position": {
@@ -5208,7 +5471,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "grimsey-v",
       "label": {
         "text": "Grímsey",
         "position": {
@@ -5688,27 +5951,7 @@
         },
         "geometry": "M411.9 777.22C411.9 779.01 410.45 780.47 408.65 780.47C406.86 780.47 405.41 779.01 405.41 777.22C405.41 775.43 406.86 773.97 408.65 773.97C410.45 773.97 411.9 775.43 411.9 777.22Z",
         "strokeWidth": 0.85
-      },
-      "marks": [
-        {
-          "kind": "interchange",
-          "position": {
-            "x": 408.66,
-            "y": 789.35
-          },
-          "geometry": "M412.2 790.2C412.2 791.68 410.99 792.89 409.51 792.89L407.8 792.89C406.32 792.89 405.11 791.68 405.11 790.2L405.11 788.49C405.11 787.01 406.32 785.8 407.8 785.8L409.51 785.8C410.99 785.8 412.2 787.01 412.2 788.49L412.2 790.2Z",
-          "strokeWidth": 1
-        },
-        {
-          "kind": "interchange",
-          "position": {
-            "x": 388.86,
-            "y": 789.35
-          },
-          "geometry": "M392.4 790.2C392.4 791.68 391.19 792.89 389.71 792.89L388 792.89C386.52 792.89 385.31 791.68 385.31 790.2L385.31 788.49C385.31 787.01 386.52 785.8 388 785.8L389.71 785.8C391.19 785.8 392.4 787.01 392.4 788.49L392.4 790.2Z",
-          "strokeWidth": 1
-        }
-      ]
+      }
     },
     {
       "slug": "sandgerdi",
@@ -5867,18 +6110,7 @@
         },
         "geometry": "M435.68 296.92C434.7 297.9 433.1 297.9 432.12 296.92L426.81 291.61C425.83 290.63 425.83 289.02 426.81 288.04L432.79 282.05C433.77 281.07 435.38 281.07 436.36 282.05L441.67 287.37C442.65 288.35 442.65 289.95 441.67 290.93L435.68 296.92Z",
         "strokeWidth": 1.2
-      },
-      "marks": [
-        {
-          "kind": "stop",
-          "position": {
-            "x": 450.01,
-            "y": 295.96
-          },
-          "geometry": "M450.01 299.2C448.22 299.2 446.76 297.75 446.76 295.95C446.76 294.16 448.22 292.71 450.01 292.71C451.8 292.71 453.26 294.16 453.26 295.95C453.26 297.75 451.8 299.2 450.01 299.2Z",
-          "strokeWidth": 0.85
-        }
-      ]
+      }
     },
     {
       "slug": "egilsstadir",
@@ -6163,7 +6395,7 @@
       }
     },
     {
-      "slug": "",
+      "slug": "litli-arsskogssandur-crossroads",
       "label": {
         "text": "Litli Árskógssandur\ncrossroads",
         "position": {
@@ -6485,11 +6717,154 @@
         "geometry": "M618.61 454.83C616.82 454.83 615.36 453.38 615.36 451.58C615.36 449.79 616.82 448.34 618.61 448.34C620.41 448.34 621.86 449.79 621.86 451.58C621.86 453.38 620.41 454.83 618.61 454.83Z",
         "strokeWidth": 0.85
       }
+    },
+    {
+      "slug": "vogar-crossroads",
+      "symbol": {
+        "kind": "interchange",
+        "position": {
+          "x": 408.66,
+          "y": 789.35
+        },
+        "geometry": "M412.2 790.2C412.2 791.68 410.99 792.89 409.51 792.89L407.8 792.89C406.32 792.89 405.11 791.68 405.11 790.2L405.11 788.49C405.11 787.01 406.32 785.8 407.8 785.8L409.51 785.8C410.99 785.8 412.2 787.01 412.2 788.49L412.2 790.2Z",
+        "strokeWidth": 1
+      },
+      "label": {
+        "text": "",
+        "position": {
+          "x": 408.66,
+          "y": 789.35
+        },
+        "alignment": "start",
+        "style": {
+          "font": "Franklin Gothic",
+          "size": 10.52,
+          "weight": "400",
+          "italic": false,
+          "colour": "#0c0c0c",
+          "scaleX": 0.8,
+          "letterSpacing": 0.08
+        }
+      }
+    },
+    {
+      "slug": "grindavik-crossroads",
+      "symbol": {
+        "kind": "interchange",
+        "position": {
+          "x": 388.86,
+          "y": 789.35
+        },
+        "geometry": "M392.4 790.2C392.4 791.68 391.19 792.89 389.71 792.89L388 792.89C386.52 792.89 385.31 791.68 385.31 790.2L385.31 788.49C385.31 787.01 386.52 785.8 388 785.8L389.71 785.8C391.19 785.8 392.4 787.01 392.4 788.49L392.4 790.2Z",
+        "strokeWidth": 1
+      },
+      "label": {
+        "text": "",
+        "position": {
+          "x": 388.86,
+          "y": 789.35
+        },
+        "alignment": "start",
+        "style": {
+          "font": "Franklin Gothic",
+          "size": 10.52,
+          "weight": "400",
+          "italic": false,
+          "colour": "#0c0c0c",
+          "scaleX": 0.8,
+          "letterSpacing": 0.08
+        }
+      }
+    },
+    {
+      "slug": "bildudalur-airport",
+      "symbol": {
+        "kind": "stop",
+        "position": {
+          "x": 355.11,
+          "y": 373.15
+        },
+        "geometry": "M355.11 376.39C353.32 376.39 351.86 374.94 351.86 373.15C351.86 371.35 353.32 369.9 355.11 369.9C356.9 369.9 358.35 371.35 358.35 373.15C358.35 374.94 356.9 376.39 355.11 376.39Z",
+        "strokeWidth": 0.85
+      },
+      "label": {
+        "text": "",
+        "position": {
+          "x": 355.11,
+          "y": 373.15
+        },
+        "alignment": "start",
+        "style": {
+          "font": "Franklin Gothic",
+          "size": 10.52,
+          "weight": "400",
+          "italic": false,
+          "colour": "#0c0c0c",
+          "scaleX": 0.8,
+          "letterSpacing": 0.08
+        }
+      }
+    },
+    {
+      "slug": "isafjordur-airport",
+      "symbol": {
+        "kind": "stop",
+        "position": {
+          "x": 450.01,
+          "y": 295.96
+        },
+        "geometry": "M450.01 299.2C448.22 299.2 446.76 297.75 446.76 295.95C446.76 294.16 448.22 292.71 450.01 292.71C451.8 292.71 453.26 294.16 453.26 295.95C453.26 297.75 451.8 299.2 450.01 299.2Z",
+        "strokeWidth": 0.85
+      },
+      "label": {
+        "text": "",
+        "position": {
+          "x": 450.01,
+          "y": 295.96
+        },
+        "alignment": "start",
+        "style": {
+          "font": "Myriad Pro",
+          "size": 10.52,
+          "weight": "700",
+          "italic": false,
+          "colour": "#0c0c0c",
+          "condensed": true
+        }
+      }
+    },
+    {
+      "slug": "hofn-airport",
+      "symbol": {
+        "kind": "stop",
+        "position": {
+          "x": 1263.18,
+          "y": 749.65
+        },
+        "geometry": "M1266.42 749.65C1266.42 751.44 1264.96 752.89 1263.17 752.89C1261.38 752.89 1259.93 751.44 1259.93 749.65C1259.93 747.85 1261.38 746.4 1263.17 746.4C1264.96 746.4 1266.42 747.85 1266.42 749.65Z",
+        "strokeWidth": 0.85
+      },
+      "label": {
+        "text": "",
+        "position": {
+          "x": 1263.18,
+          "y": 749.65
+        },
+        "alignment": "start",
+        "style": {
+          "font": "Myriad Pro",
+          "size": 15.78,
+          "weight": "700",
+          "italic": false,
+          "colour": "#0c0c0c",
+          "condensed": true
+        }
+      }
     }
   ],
   "routeBadges": [
     {
-      "route": "",
+      "route": "hveragerdi-thorlakshofn",
       "text": "71",
       "position": {
         "x": 581.7,
@@ -6500,7 +6875,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "selfoss-stokkseyri-eyrarbakki",
       "text": "ÁS",
       "position": {
         "x": 674.93,
@@ -6511,7 +6886,7 @@
       "colour": "#ffa93c"
     },
     {
-      "route": "",
+      "route": "hveragerdi-thorlakshofn",
       "text": "71",
       "position": {
         "x": 601.51,
@@ -6522,7 +6897,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-landeyjahofn",
       "text": "53",
       "position": {
         "x": 732.41,
@@ -6533,7 +6908,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-landeyjahofn",
       "text": "53",
       "position": {
         "x": 760.22,
@@ -6544,7 +6919,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "selfoss-fludir-laugarvatn-selfoss",
       "text": "73",
       "position": {
         "x": 683.59,
@@ -6555,7 +6930,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "myvatn-herdubreidarlindir-askja",
       "text": "ASK",
       "position": {
         "x": 1096.97,
@@ -6566,7 +6941,7 @@
       "colour": "#2c2e35"
     },
     {
-      "route": "",
+      "route": "selfoss-fludir-selfoss",
       "text": "72",
       "position": {
         "x": 727.35,
@@ -6577,7 +6952,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "selfoss-fludir-laugarvatn-selfoss",
       "text": "73",
       "position": {
         "x": 746.22,
@@ -6588,7 +6963,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "seydisfjordur-egilsstadir",
       "text": "93",
       "position": {
         "x": 1330.77,
@@ -6599,7 +6974,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "seydisfjordur-egilsstadir",
       "text": "93",
       "position": {
         "x": 1246.03,
@@ -6610,7 +6985,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "91-egilsstadir-neskaupstadur",
       "text": "91",
       "position": {
         "x": 1344.44,
@@ -6621,7 +6996,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "92-faskrudsfjordur-breiddalsvik",
       "text": "92",
       "position": {
         "x": 1371.95,
@@ -6632,7 +7007,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "92-faskrudsfjordur-breiddalsvik",
       "text": "92",
       "position": {
         "x": 1371.95,
@@ -6643,7 +7018,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "djupivogur-hofn",
       "text": "94",
       "position": {
         "x": 1251.55,
@@ -6654,7 +7029,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "djupivogur-hofn",
       "text": "94",
       "position": {
         "x": 1296.53,
@@ -6665,7 +7040,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "djupivogur-hofn",
       "text": "94",
       "position": {
         "x": 1331.54,
@@ -6676,7 +7051,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "akureyri-husavik",
       "text": "79",
       "position": {
         "x": 1024.46,
@@ -6687,7 +7062,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "akureyri-husavik",
       "text": "79",
       "position": {
         "x": 919.93,
@@ -6698,7 +7073,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "blonduos-skagastrond",
       "text": "84",
       "position": {
         "x": 734.47,
@@ -6709,7 +7084,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "blonduos-skagastrond",
       "text": "84",
       "position": {
         "x": 703.32,
@@ -6720,7 +7095,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-akureyri-akureyri-reykjavik",
       "text": "57",
       "position": {
         "x": 574.81,
@@ -6731,7 +7106,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "borgarnes-holmavik",
       "text": "59",
       "position": {
         "x": 554.22,
@@ -6742,7 +7117,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
       "text": "58",
       "position": {
         "x": 427.4,
@@ -6753,7 +7128,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "stykkisholmur-hellissandur",
       "text": "82",
       "position": {
         "x": 393.67,
@@ -6764,7 +7139,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "stykkisholmur-hellissandur",
       "text": "82",
       "position": {
         "x": 280.08,
@@ -6775,7 +7150,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
       "text": "58",
       "position": {
         "x": 403.28,
@@ -6786,7 +7161,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-hofn",
       "text": "52",
       "position": {
         "x": 1278.44,
@@ -6797,7 +7172,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "hb1-reykjavik-thorsmork",
       "text": "HB1",
       "position": {
         "x": 915.28,
@@ -6808,7 +7183,7 @@
       "colour": "#30a5dc"
     },
     {
-      "route": "",
+      "route": "borgarnes-reykholt-borgarnes",
       "text": "81",
       "position": {
         "x": 580.41,
@@ -6819,7 +7194,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "akureyri-egilsstadir",
       "text": "56",
       "position": {
         "x": 920.23,
@@ -6830,7 +7205,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-akureyri-akureyri-reykjavik",
       "text": "57",
       "position": {
         "x": 878.21,
@@ -6841,7 +7216,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "borgarnes-holmavik",
       "text": "59",
       "position": {
         "x": 519.83,
@@ -6852,7 +7227,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "akureyri-egilsstadir",
       "text": "56",
       "position": {
         "x": 1267.49,
@@ -6863,7 +7238,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "91-egilsstadir-neskaupstadur",
       "text": "91",
       "position": {
         "x": 1246.03,
@@ -6874,7 +7249,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "akureyri-siglufjordur",
       "text": "78",
       "position": {
         "x": 839.28,
@@ -6885,7 +7260,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "akureyri-siglufjordur",
       "text": "78",
       "position": {
         "x": 878.21,
@@ -6896,7 +7271,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "txth-reykjavik-thorsmork",
       "text": "TXÞ",
       "position": {
         "x": 915.28,
@@ -6907,7 +7282,7 @@
       "colour": "#95cb45"
     },
     {
-      "route": "",
+      "route": "txl-landmannalaugar-reykjavik",
       "text": "TXL",
       "position": {
         "x": 938.01,
@@ -6918,7 +7293,7 @@
       "colour": "#95cb45"
     },
     {
-      "route": "",
+      "route": "reykjavik-hofn",
       "text": "52",
       "position": {
         "x": 972.47,
@@ -6929,7 +7304,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-hofn",
       "text": "52",
       "position": {
         "x": 951.06,
@@ -6940,7 +7315,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "iceland-on-your-own-hiking-pass",
       "text": "HB2",
       "position": {
         "x": 938.01,
@@ -6951,7 +7326,7 @@
       "colour": "#31a6dc"
     },
     {
-      "route": "",
+      "route": "reykjavik-skogar",
       "text": "HB3",
       "position": {
         "x": 915.28,
@@ -6973,7 +7348,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "hb1-reykjavik-thorsmork",
       "text": "HB1",
       "position": {
         "x": 497.26,
@@ -6984,7 +7359,7 @@
       "colour": "#31a5dc"
     },
     {
-      "route": "",
+      "route": "reykjavik-thorsmork-txth",
       "text": "TXÞ",
       "position": {
         "x": 517.3,
@@ -6995,7 +7370,7 @@
       "colour": "#95cb45"
     },
     {
-      "route": "",
+      "route": "reykjavik-landmannalaugar-txl",
       "text": "TXL",
       "position": {
         "x": 497.26,
@@ -7006,7 +7381,7 @@
       "colour": "#95cb45"
     },
     {
-      "route": "",
+      "route": "iceland-on-your-own-hiking-pass",
       "text": "HB2",
       "position": {
         "x": 517.3,
@@ -7017,7 +7392,7 @@
       "colour": "#31a5dc"
     },
     {
-      "route": "",
+      "route": "reykjavik-skogar",
       "text": "HB3",
       "position": {
         "x": 537.77,
@@ -7028,7 +7403,7 @@
       "colour": "#31a5dc"
     },
     {
-      "route": "",
+      "route": "63-borgarnes-varmarlandsskoli",
       "text": "63",
       "position": {
         "x": 552.42,
@@ -7039,7 +7414,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "64-borgarnes-kleppjarnsreykir",
       "text": "64",
       "position": {
         "x": 537.73,
@@ -7050,7 +7425,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "myvatn-herdubreidarlindir-askja",
       "text": "ASK",
       "position": {
         "x": 1119.49,
@@ -7061,7 +7436,7 @@
       "colour": "#2c2e35"
     },
     {
-      "route": "",
+      "route": "selfoss-stokkseyri-eyrarbakki",
       "text": "ÁS",
       "position": {
         "x": 621.13,
@@ -7072,7 +7447,7 @@
       "colour": "#ffa93c"
     },
     {
-      "route": "",
+      "route": "selfoss-stokkseyri-eyrarbakki",
       "text": "ÁS",
       "position": {
         "x": 677.48,
@@ -7094,7 +7469,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-kef-airport",
       "text": "55",
       "position": {
         "x": 497.26,
@@ -7105,7 +7480,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-hofn",
       "text": "52",
       "position": {
         "x": 517.3,
@@ -7116,7 +7491,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-kef-airport-flybus",
       "text": "KEF",
       "position": {
         "x": 497.26,
@@ -7127,7 +7502,7 @@
       "colour": "#3bb64c"
     },
     {
-      "route": "",
+      "route": "reykjavik-blue-lagoon",
       "text": "BL",
       "position": {
         "x": 497.26,
@@ -7138,7 +7513,7 @@
       "colour": "#006abb"
     },
     {
-      "route": "",
+      "route": "blafjoll",
       "text": "SKI",
       "position": {
         "x": 517.3,
@@ -7149,7 +7524,7 @@
       "colour": "#ffa93c"
     },
     {
-      "route": "",
+      "route": "vogar-vogar-crossroads",
       "text": "87",
       "position": {
         "x": 394.54,
@@ -7160,7 +7535,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "grindavik-grindavik-crossroads",
       "text": "88",
       "position": {
         "x": 403.95,
@@ -7171,7 +7546,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjanesbaer-sandgerdi",
       "text": "89",
       "position": {
         "x": 289.12,
@@ -7182,7 +7557,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "kef-airport-blue-lagoon-2",
       "text": "BL",
       "position": {
         "x": 403.95,
@@ -7193,7 +7568,7 @@
       "colour": "#006abb"
     },
     {
-      "route": "",
+      "route": "reykjavik-kef-airport",
       "text": "55",
       "position": {
         "x": 311.9,
@@ -7204,7 +7579,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "kef-airport-reykjavik",
       "text": "KEF",
       "position": {
         "x": 311.9,
@@ -7215,7 +7590,7 @@
       "colour": "#3bb64c"
     },
     {
-      "route": "",
+      "route": "kef-airport-blue-lagoon",
       "text": "BL",
       "position": {
         "x": 311.9,
@@ -7226,7 +7601,7 @@
       "colour": "#006abb"
     },
     {
-      "route": "",
+      "route": "patreksfjordur-brjanslaekur-isafjordur",
       "text": "62",
       "position": {
         "x": 424.54,
@@ -7237,7 +7612,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "patreksfjordur-brjanslaekur-isafjordur",
       "text": "62",
       "position": {
         "x": 353.55,
@@ -7248,7 +7623,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "sca-hvolsvollur-thorsmork-skogar",
       "text": "SCA",
       "position": {
         "x": 915.28,
@@ -7259,7 +7634,7 @@
       "colour": "#687575"
     },
     {
-      "route": "",
+      "route": "sca-hvolsvollur-thorsmork-skogar",
       "text": "SCA",
       "position": {
         "x": 915.2,
@@ -7270,7 +7645,7 @@
       "colour": "#687575"
     },
     {
-      "route": "",
+      "route": "sca-hvolsvollur-thorsmork-skogar",
       "text": "SCA",
       "position": {
         "x": 780.46,
@@ -7281,7 +7656,7 @@
       "colour": "#687575"
     },
     {
-      "route": "",
+      "route": "96-neskaupstadur-faskrudsfjordur",
       "text": "96",
       "position": {
         "x": 1364.96,
@@ -7292,7 +7667,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "96-neskaupstadur-faskrudsfjordur",
       "text": "96",
       "position": {
         "x": 1358.1,
@@ -7303,7 +7678,7 @@
       "colour": "#ff3019"
     },
     {
-      "route": "",
+      "route": "65-borgarnes-budardalur",
       "text": "65",
       "position": {
         "x": 490.1,
@@ -7314,7 +7689,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "borgarnes-holmavik",
       "text": "59",
       "position": {
         "x": 442.59,
@@ -7325,7 +7700,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "65-borgarnes-budardalur",
       "text": "65",
       "position": {
         "x": 422.93,
@@ -7336,7 +7711,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-akureyri-akureyri-reykjavik",
       "text": "57",
       "position": {
         "x": 462.41,
@@ -7347,7 +7722,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-landeyjahofn",
       "text": "53",
       "position": {
         "x": 674.93,
@@ -7369,7 +7744,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-akureyri-akureyri-reykjavik",
       "text": "57",
       "position": {
         "x": 517.3,
@@ -7380,7 +7755,7 @@
       "colour": "#ff2e17"
     },
     {
-      "route": "",
+      "route": "reykjavik-akureyri-akureyri-reykjavik",
       "text": "57",
       "position": {
         "x": 496.02,
@@ -7420,7 +7795,7 @@
         "x": 613.68,
         "y": 901.71
       },
-      "route": "",
+      "route": "vestmannaeyjar-landeyjahofn",
       "paths": [
         {
           "d": "M618.09 900.6C618.06 900.62 618.04 900.63 618.03 900.64C617.54 901.13 617.04 901.63 616.54 902.13C616.48 902.19 616.5 902.22 616.55 902.28C617.64 903.36 618.72 904.45 619.81 905.53C619.92 905.64 620 905.63 620.03 905.48C620.07 905.31 620.11 905.13 620.11 904.96C620.12 904.23 620.12 903.5 620.12 902.77C620.12 902.67 620.09 902.59 620.02 902.52C619.41 901.91 618.8 901.3 618.19 900.69C618.16 900.66 618.13 900.63 618.09 900.6M617.64 900.14C617.6 900.1 617.56 900.07 617.53 900.03C616.8 899.3 616.07 898.57 615.34 897.84C615.26 897.76 615.18 897.73 615.06 897.73C614.26 897.73 613.45 897.72 612.64 897.71C612.59 897.71 612.54 897.71 612.5 897.71C612.35 897.73 612.27 897.84 612.32 897.98C612.34 898.04 612.38 898.1 612.42 898.14C613.59 899.31 614.76 900.48 615.93 901.65L616.03 901.75ZM618.8 908.84C619.77 907.79 619.4 906.69 618.79 906.1C618.07 905.39 616.99 905.26 616.09 906.12C613.79 903.82 611.48 901.51 609.17 899.2C609.58 898.75 609.82 898.24 609.74 897.61C609.68 897.16 609.47 896.77 609.14 896.45C608.49 895.82 607.41 895.56 606.43 896.47C606.3 896.34 606.17 896.21 606.03 896.08C605.94 895.99 605.85 895.9 605.76 895.81C605.59 895.64 605.59 895.42 605.75 895.25C606.17 894.83 606.58 894.41 606.99 893.99C607.12 893.87 607.35 893.86 607.49 893.96C608.61 894.76 609.73 895.56 610.86 896.37C611.2 896.61 611.54 896.86 611.89 897.1C611.93 897.13 611.99 897.14 612.04 897.14C613.21 897.14 614.38 897.14 615.55 897.14C615.7 897.14 615.82 897.19 615.92 897.3C616.88 898.26 617.85 899.22 618.81 900.19C619.57 900.95 620.33 901.71 621.1 902.47C621.19 902.56 621.24 902.65 621.25 902.78C621.42 904.27 621.59 905.76 621.76 907.25C621.78 907.4 621.73 907.51 621.64 907.61C621.05 908.21 620.45 908.81 619.86 909.41C619.75 909.52 619.52 909.55 619.41 909.45C619.2 909.25 619 909.04 618.8 908.84",
@@ -7442,7 +7817,7 @@
         "x": 704.02,
         "y": 976.48
       },
-      "route": "",
+      "route": "vestmannaeyjar-landeyjahofn",
       "paths": [
         {
           "d": "M706.54 973.43C706.53 973.47 706.53 973.48 706.53 973.5C706.53 974.2 706.53 974.9 706.52 975.61C706.52 975.69 706.56 975.71 706.64 975.71C708.17 975.7 709.71 975.71 711.25 975.7C711.4 975.7 711.44 975.64 711.36 975.51C711.27 975.36 711.17 975.21 711.05 975.09C710.54 974.56 710.03 974.05 709.51 973.53C709.44 973.46 709.36 973.43 709.26 973.43C708.4 973.43 707.54 973.43 706.68 973.43ZM705.9 973.43L705.74 973.43C704.71 973.43 703.68 973.43 702.65 973.43C702.53 973.43 702.45 973.46 702.37 973.54C701.8 974.11 701.22 974.68 700.65 975.24C700.61 975.28 700.57 975.31 700.54 975.35C700.45 975.46 700.47 975.6 700.61 975.66C700.66 975.69 700.73 975.7 700.79 975.7C702.45 975.71 704.1 975.7 705.76 975.7L705.9 975.7ZM712.87 978.76C712.81 977.33 711.77 976.81 710.93 976.82C709.92 976.84 709.06 977.51 709.03 978.75L699.24 978.75C699.22 978.14 699.03 977.61 698.52 977.22C698.16 976.94 697.74 976.82 697.28 976.83C696.37 976.84 695.42 977.42 695.38 978.76C695.19 978.76 695 978.76 694.82 978.76C694.69 978.76 694.56 978.76 694.44 978.76C694.19 978.76 694.04 978.61 694.03 978.37C694.03 977.78 694.03 977.2 694.02 976.61C694.02 976.43 694.17 976.26 694.34 976.23C695.71 976 697.07 975.78 698.43 975.55C698.85 975.48 699.26 975.42 699.68 975.34C699.73 975.33 699.78 975.3 699.82 975.26C700.65 974.44 701.47 973.61 702.29 972.78C702.4 972.68 702.52 972.63 702.67 972.63C704.03 972.63 705.39 972.63 706.75 972.63C707.83 972.63 708.91 972.63 709.99 972.63C710.12 972.63 710.22 972.66 710.32 972.74C711.49 973.67 712.66 974.61 713.84 975.54C713.96 975.63 714.01 975.74 714.01 975.88C714.01 976.72 714.02 977.57 714.02 978.41C714.02 978.56 713.88 978.75 713.73 978.75C713.44 978.77 713.15 978.76 712.87 978.76",
@@ -7464,7 +7839,7 @@
         "x": 418.33,
         "y": 487.28
       },
-      "route": "",
+      "route": "stykkisholmur-flatey-brjanslaekur",
       "paths": [
         {
           "d": "M421.38 489.8C421.34 489.79 421.33 489.79 421.31 489.79C420.61 489.79 419.9 489.79 419.2 489.79C419.11 489.79 419.1 489.83 419.1 489.9C419.1 491.43 419.1 492.97 419.1 494.51C419.1 494.66 419.17 494.7 419.3 494.62C419.45 494.53 419.6 494.43 419.72 494.31C420.25 493.81 420.76 493.29 421.28 492.77C421.35 492.7 421.38 492.62 421.38 492.52C421.38 491.66 421.38 490.8 421.38 489.94ZM421.38 489.16L421.38 489C421.38 487.97 421.38 486.94 421.38 485.91C421.38 485.79 421.35 485.71 421.27 485.63C420.7 485.06 420.13 484.48 419.56 483.91C419.53 483.87 419.5 483.84 419.46 483.81C419.35 483.71 419.21 483.73 419.14 483.87C419.12 483.92 419.1 483.99 419.1 484.06C419.1 485.71 419.1 487.37 419.1 489.02L419.1 489.16ZM416.05 496.13C417.47 496.08 418 495.04 417.98 494.19C417.97 493.18 417.3 492.32 416.06 492.29L416.06 482.5C416.67 482.48 417.2 482.29 417.58 481.79C417.86 481.42 417.99 481 417.98 480.54C417.97 479.63 417.39 478.68 416.05 478.64C416.05 478.45 416.05 478.27 416.05 478.08C416.05 477.95 416.05 477.82 416.05 477.7C416.05 477.45 416.19 477.3 416.44 477.3C417.02 477.29 417.61 477.29 418.2 477.28C418.37 477.28 418.55 477.44 418.58 477.61C418.8 478.97 419.03 480.33 419.26 481.69C419.32 482.11 419.39 482.52 419.47 482.94C419.48 482.99 419.51 483.05 419.54 483.08C420.37 483.91 421.2 484.73 422.02 485.56C422.13 485.66 422.18 485.79 422.18 485.93C422.18 487.29 422.18 488.66 422.18 490.02C422.18 491.1 422.17 492.18 422.18 493.26C422.18 493.38 422.15 493.48 422.07 493.58C421.13 494.75 420.2 495.93 419.27 497.1C419.18 497.22 419.06 497.27 418.93 497.27C418.09 497.27 417.24 497.28 416.4 497.28C416.24 497.28 416.06 497.14 416.05 496.99C416.04 496.7 416.05 496.41 416.05 496.13",
@@ -7486,7 +7861,7 @@
         "x": 913.17,
         "y": 270.9
       },
-      "route": "",
+      "route": "dalvik-grimsey",
       "paths": [
         {
           "d": "M912.06 266.49C912.08 266.52 912.09 266.54 912.1 266.55C912.6 267.05 913.1 267.54 913.59 268.04C913.65 268.1 913.69 268.09 913.74 268.03C914.83 266.95 915.91 265.86 917 264.77C917.11 264.66 917.09 264.59 916.94 264.55C916.77 264.52 916.6 264.48 916.42 264.47C915.7 264.46 914.97 264.47 914.24 264.46C914.13 264.46 914.06 264.49 913.98 264.57C913.38 265.18 912.77 265.79 912.16 266.39C912.13 266.42 912.1 266.45 912.06 266.49M911.61 266.94C911.57 266.99 911.53 267.02 911.5 267.06C910.77 267.78 910.04 268.51 909.31 269.24C909.23 269.32 909.2 269.41 909.2 269.52C909.19 270.33 909.19 271.14 909.18 271.94C909.18 271.99 909.18 272.04 909.18 272.09C909.19 272.24 909.31 272.31 909.45 272.27C909.51 272.25 909.56 272.21 909.61 272.16C910.78 270.99 911.95 269.82 913.12 268.65C913.15 268.62 913.19 268.59 913.22 268.55C912.68 268.01 912.15 267.48 911.61 266.94M920.3 265.79C919.26 264.82 918.16 265.18 917.57 265.79C916.86 266.51 916.73 267.6 917.59 268.49C915.28 270.8 912.98 273.1 910.67 275.42C910.22 275 909.71 274.76 909.08 274.84C908.62 274.9 908.24 275.12 907.92 275.44C907.29 276.09 907.02 277.18 907.94 278.15C907.81 278.29 907.68 278.42 907.54 278.55C907.45 278.64 907.37 278.73 907.28 278.82C907.1 278.99 906.89 279 906.72 278.83C906.3 278.42 905.88 278 905.46 277.59C905.34 277.47 905.32 277.24 905.42 277.1C906.23 275.97 907.03 274.85 907.83 273.73C908.08 273.38 908.32 273.04 908.56 272.7C908.59 272.65 908.61 272.59 908.61 272.54C908.61 271.37 908.61 270.2 908.61 269.04C908.6 268.88 908.66 268.77 908.76 268.66C909.73 267.7 910.69 266.74 911.65 265.78C912.42 265.01 913.18 264.25 913.94 263.48C914.03 263.4 914.12 263.35 914.25 263.33C915.74 263.17 917.23 262.99 918.72 262.82C918.87 262.8 918.98 262.85 919.08 262.95C919.68 263.54 920.28 264.13 920.87 264.72C920.98 264.83 921.01 265.06 920.91 265.17C920.72 265.38 920.51 265.58 920.3 265.79",
@@ -7508,7 +7883,7 @@
         "x": 1415.66,
         "y": 479.98
       },
-      "route": "",
+      "route": "seydisfjordur-torshavn-hirtshals",
       "paths": [
         {
           "d": "M1418.17 476.93C1418.17 476.97 1418.16 476.98 1418.16 477C1418.16 477.7 1418.16 478.4 1418.16 479.11C1418.16 479.19 1418.2 479.21 1418.27 479.21C1419.81 479.2 1421.35 479.21 1422.88 479.2C1423.04 479.2 1423.08 479.14 1423 479.01C1422.9 478.86 1422.81 478.71 1422.69 478.59C1422.18 478.06 1421.66 477.55 1421.15 477.03C1421.08 476.96 1421 476.93 1420.89 476.93C1420.03 476.93 1419.17 476.93 1418.31 476.93ZM1417.54 476.93L1417.38 476.93C1416.35 476.93 1415.32 476.93 1414.28 476.93C1414.17 476.93 1414.09 476.96 1414.01 477.04C1413.43 477.61 1412.86 478.18 1412.28 478.74C1412.25 478.78 1412.21 478.81 1412.18 478.85C1412.08 478.96 1412.11 479.1 1412.24 479.16C1412.3 479.19 1412.37 479.2 1412.43 479.2C1414.08 479.21 1415.74 479.2 1417.39 479.2L1417.54 479.2ZM1424.5 482.26C1424.45 480.83 1423.41 480.31 1422.56 480.32C1421.55 480.34 1420.69 481.01 1420.67 482.25L1410.88 482.25C1410.85 481.64 1410.66 481.11 1410.16 480.72C1409.79 480.44 1409.37 480.32 1408.92 480.33C1408.01 480.34 1407.06 480.92 1407.01 482.26C1406.83 482.26 1406.64 482.26 1406.45 482.26C1406.33 482.26 1406.2 482.26 1406.07 482.26C1405.83 482.26 1405.67 482.11 1405.67 481.87C1405.66 481.28 1405.66 480.7 1405.66 480.11C1405.66 479.93 1405.81 479.76 1405.98 479.73C1407.34 479.5 1408.71 479.28 1410.07 479.05C1410.48 478.98 1410.9 478.92 1411.31 478.84C1411.36 478.83 1411.42 478.8 1411.46 478.76C1412.28 477.94 1413.11 477.11 1413.93 476.28C1414.04 476.18 1414.16 476.13 1414.31 476.13C1415.67 476.13 1417.03 476.13 1418.39 476.13C1419.47 476.13 1420.55 476.13 1421.63 476.13C1421.76 476.13 1421.85 476.16 1421.95 476.24C1423.13 477.17 1424.3 478.11 1425.48 479.04C1425.59 479.13 1425.64 479.24 1425.64 479.38C1425.65 480.22 1425.65 481.07 1425.66 481.91C1425.66 482.06 1425.51 482.25 1425.37 482.25C1425.08 482.27 1424.79 482.26 1424.5 482.26",
@@ -7530,7 +7905,7 @@
         "x": 568.59,
         "y": 348.88
       },
-      "route": "",
+      "route": "reykjavik-gjogur",
       "paths": [
         {
           "d": "M560.78 357.5L560.78 340.25C560.78 339.83 561.11 339.5 561.53 339.5L575.66 339.5C576.07 339.5 576.41 339.83 576.41 340.25L576.41 357.5C576.41 357.92 576.07 358.25 575.66 358.25L561.53 358.25C561.11 358.25 560.78 357.92 560.78 357.5",
@@ -7559,7 +7934,7 @@
         "x": 369.25,
         "y": 370.5
       },
-      "route": "",
+      "route": "reykjavik-bildudalur",
       "paths": [
         {
           "d": "M361.43 379.12L361.43 361.87C361.43 361.45 361.77 361.12 362.18 361.12L376.31 361.12C376.72 361.12 377.06 361.45 377.06 361.87L377.06 379.12C377.06 379.54 376.72 379.87 376.31 379.87L362.18 379.87C361.77 379.87 361.43 379.54 361.43 379.12",
@@ -7588,7 +7963,6 @@
         "x": 457.62,
         "y": 756.18
       },
-      "route": "",
       "paths": [
         {
           "d": "M449.81 764.81L449.81 747.55C449.81 747.14 450.14 746.8 450.56 746.8L464.69 746.8C465.1 746.8 465.44 747.14 465.44 747.55L465.44 764.81C465.44 765.22 465.1 765.56 464.69 765.56L450.56 765.56C450.14 765.56 449.81 765.22 449.81 764.81",
@@ -7617,7 +7991,7 @@
         "x": 928.81,
         "y": 334.95
       },
-      "route": "",
+      "route": "arskogssandur-hrisey",
       "paths": [
         {
           "d": "M928.81 337.96L925.28 337.96L923.05 333.97L925.69 335.43L926.43 335.43L926.76 335.16L926.76 333.26L928.35 333.26L928.35 331.94L928.81 331.94L928.81 333.89L927.4 333.89L927.41 335L927.65 335.43L928.81 335.43",
@@ -7635,7 +8009,7 @@
         "x": 993.57,
         "y": 311.64
       },
-      "route": "",
+      "route": "husavik-flatey-skjalfandi",
       "paths": [
         {
           "d": "M991.37 313.84L993.87 316.33L998.26 315.09L995.36 314.24L994.84 313.72L994.8 313.3L996.14 311.96L995.02 310.83L995.95 309.9L995.63 309.57L994.25 310.96L995.24 311.95L994.46 312.73L993.98 312.86L993.16 312.04",
@@ -7653,7 +8027,7 @@
         "x": 1033.05,
         "y": 340.51
       },
-      "route": "",
+      "route": "reykjavik-husavik",
       "paths": [
         {
           "d": "M1025.24 349.14L1025.24 331.88C1025.24 331.47 1025.57 331.13 1025.99 331.13L1040.12 331.13C1040.53 331.13 1040.87 331.47 1040.87 331.88L1040.87 349.14C1040.87 349.55 1040.53 349.89 1040.12 349.89L1025.99 349.89C1025.57 349.89 1025.24 349.55 1025.24 349.14",
@@ -7682,7 +8056,7 @@
         "x": 1216,
         "y": 343.57
       },
-      "route": "",
+      "route": "akureyri-thorshofn",
       "paths": [
         {
           "d": "M1208.19 352.19L1208.19 334.94C1208.19 334.52 1208.52 334.19 1208.94 334.19L1223.07 334.19C1223.48 334.19 1223.81 334.52 1223.81 334.94L1223.81 352.19C1223.81 352.61 1223.48 352.94 1223.07 352.94L1208.94 352.94C1208.52 352.94 1208.19 352.61 1208.19 352.19",
@@ -7711,7 +8085,7 @@
         "x": 1276.01,
         "y": 379.68
       },
-      "route": "",
+      "route": "akureyri-vopnafjordur",
       "paths": [
         {
           "d": "M1268.19 388.31L1268.19 371.05C1268.19 370.64 1268.52 370.3 1268.93 370.3L1283.07 370.3C1283.48 370.3 1283.82 370.64 1283.82 371.05L1283.82 388.31C1283.82 388.72 1283.48 389.06 1283.07 389.06L1268.93 389.06C1268.52 389.06 1268.19 388.72 1268.19 388.31",
@@ -7740,7 +8114,7 @@
         "x": 1265.35,
         "y": 461.76
       },
-      "route": "",
+      "route": "reykjavik-egilsstadir",
       "paths": [
         {
           "d": "M1257.53 470.39L1257.53 453.13C1257.53 452.72 1257.86 452.38 1258.27 452.38L1272.41 452.38C1272.82 452.38 1273.16 452.72 1273.16 453.13L1273.16 470.39C1273.16 470.8 1272.82 471.13 1272.41 471.13L1258.27 471.13C1257.86 471.13 1257.53 470.8 1257.53 470.39",
@@ -7769,7 +8143,7 @@
         "x": 1250.31,
         "y": 755.47
       },
-      "route": "",
+      "route": "reykjavik-hofn-2",
       "paths": [
         {
           "d": "M1242.49 764.09L1242.49 746.84C1242.49 746.42 1242.83 746.09 1243.24 746.09L1257.37 746.09C1257.79 746.09 1258.11 746.42 1258.11 746.84L1258.11 764.09C1258.11 764.51 1257.79 764.84 1257.37 764.84L1243.24 764.84C1242.83 764.84 1242.49 764.51 1242.49 764.09",
@@ -7798,7 +8172,7 @@
         "x": 957.13,
         "y": 259.41
       },
-      "route": "",
+      "route": "akureyri-grimsey",
       "paths": [
         {
           "d": "M949.31 268.04L949.31 250.79C949.31 250.37 949.65 250.04 950.07 250.04L964.2 250.04C964.61 250.04 964.94 250.37 964.94 250.79L964.94 268.04C964.94 268.46 964.61 268.79 964.2 268.79L950.07 268.79C949.65 268.79 949.31 268.46 949.31 268.04",
@@ -7827,7 +8201,7 @@
         "x": 442.67,
         "y": 717.45
       },
-      "route": "",
+      "route": "reykjavik-videy",
       "paths": [
         {
           "d": "M442.67 720.46L446.2 720.46L448.43 716.47L445.78 717.92L445.04 717.92L444.72 717.65L444.72 715.75L443.13 715.75L443.13 714.43L442.67 714.43L442.67 716.39L444.07 716.39L444.07 717.49L443.83 717.92L442.67 717.92",
@@ -7845,7 +8219,7 @@
         "x": 425.79,
         "y": 222.12
       },
-      "route": "",
+      "route": "bolungarvik-hornstrandir",
       "paths": [
         {
           "d": "M427.99 224.32L430.48 221.82L429.24 217.42L428.39 220.32L427.87 220.85L427.45 220.89L426.11 219.54L424.98 220.67L424.05 219.73L423.72 220.06L425.11 221.44L426.1 220.45L426.88 221.23L427.01 221.71L426.19 222.53",
@@ -7863,7 +8237,7 @@
         "x": 567.02,
         "y": 258.97
       },
-      "route": "",
+      "route": "nordurfjordur-hornvik",
       "paths": [
         {
           "d": "M564.82 261.17L567.32 263.66L571.72 262.42L568.82 261.58L568.29 261.05L568.25 260.63L569.6 259.29L568.47 258.16L569.41 257.23L569.08 256.9L567.7 258.29L568.69 259.28L567.91 260.06L567.43 260.19L566.61 259.37",
@@ -7881,7 +8255,7 @@
         "x": 536.56,
         "y": 578.66
       },
-      "route": "",
+      "route": "borgarnes-reykholt-borgarnes",
       "paths": [
         {
           "d": "M544.45 578.66L534.87 578.66",
@@ -7900,7 +8274,7 @@
         "x": 566.78,
         "y": 611.97
       },
-      "route": "",
+      "route": "borgarnes-reykholt-borgarnes",
       "paths": [
         {
           "d": "M566.77 619.86L566.77 610.28",
@@ -7919,7 +8293,7 @@
         "x": 747.17,
         "y": 746.44
       },
-      "route": "",
+      "route": "selfoss-fludir-laugarvatn-selfoss",
       "paths": [
         {
           "d": "M741.58 752.02L748.36 745.25",
@@ -7938,7 +8312,7 @@
         "x": 728.38,
         "y": 751
       },
-      "route": "",
+      "route": "selfoss-fludir-selfoss",
       "paths": [
         {
           "d": "M733.96 745.42L727.19 752.19",
@@ -7957,7 +8331,7 @@
         "x": 670.38,
         "y": 987.91
       },
-      "route": "",
+      "route": "reykjavik-vestmannaeyjar",
       "paths": [
         {
           "d": "M662.57 996.53L662.57 979.28C662.57 978.86 662.9 978.53 663.32 978.53L677.45 978.53C677.86 978.53 678.2 978.86 678.2 979.28L678.2 996.53C678.2 996.95 677.86 997.28 677.45 997.28L663.32 997.28C662.9 997.28 662.57 996.95 662.57 996.53",
@@ -7986,7 +8360,7 @@
         "x": 525.12,
         "y": 560.87
       },
-      "route": "",
+      "route": "63-borgarnes-varmarlandsskoli",
       "paths": [
         {
           "d": "M530.7 555.29L523.92 562.07",
@@ -8005,7 +8379,7 @@
         "x": 517.92,
         "y": 602.79
       },
-      "route": "",
+      "route": "64-borgarnes-kleppjarnsreykir",
       "paths": [
         {
           "d": "M525.82 602.78L516.23 602.78",
@@ -8024,7 +8398,6 @@
         "x": 314.77,
         "y": 842.51
       },
-      "route": "",
       "paths": [
         {
           "d": "M326.71 842.48L325.97 843.03L324.42 843.46L322.2 843.9L319.85 843.9L318.98 844.08L318.43 844.95L313.79 853.61L312.36 853.61L314.03 847.55L314.22 844.45L314.03 844.08L313.48 843.9L312.8 843.78L305.75 843.28L304.02 845.63L302.84 845.63L303.89 842.91L303.33 842.48L303.89 842.04L302.84 839.26L304.02 839.26L305.75 841.73L312.8 841.11L314.03 840.87L314.1 840.74L314.22 840.56L314.03 837.41L312.36 831.41L313.79 831.41L318.43 840L318.98 840.87L319.85 841.11L322.2 841.11L324.42 841.55L325.97 841.98",
@@ -8038,7 +8411,7 @@
         "x": 462.49,
         "y": 301.11
       },
-      "route": "",
+      "route": "reykjavik-isafjordur",
       "paths": [
         {
           "d": "M454.68 309.73L454.68 292.48C454.68 292.06 455.01 291.73 455.43 291.73L469.56 291.73C469.97 291.73 470.31 292.06 470.31 292.48L470.31 309.73C470.31 310.15 469.97 310.48 469.56 310.48L455.43 310.48C455.01 310.48 454.68 310.15 454.68 309.73",
@@ -8067,7 +8440,7 @@
         "x": 442.1,
         "y": 263.43
       },
-      "route": "",
+      "route": "isafjordur-hornstrandir",
       "paths": [
         {
           "d": "M442.09 266.44L445.63 266.44L447.85 262.45L445.21 263.9L444.47 263.91L444.14 263.64L444.14 261.74L442.55 261.74L442.55 260.42L442.09 260.41L442.1 262.37L443.5 262.37L443.5 263.47L443.25 263.91L442.09 263.91",
@@ -8085,7 +8458,7 @@
         "x": 457.11,
         "y": 283.28
       },
-      "route": "",
+      "route": "isafjordur-vigur",
       "paths": [
         {
           "d": "M457.1 286.3L460.64 286.3L462.86 282.31L460.22 283.76L459.48 283.76L459.15 283.5L459.15 281.6L457.56 281.6L457.56 280.27L457.1 280.27L457.11 282.23L458.51 282.23L458.51 283.33L458.26 283.76L457.1 283.76",
@@ -8103,7 +8476,7 @@
         "x": 788.94,
         "y": 343.65
       },
-      "route": "",
+      "route": "saudarkrokur-drangey",
       "paths": [
         {
           "d": "M788.94 346.66L792.47 346.66L794.7 342.67L792.05 344.12L791.32 344.13L790.99 343.86L790.99 341.96L789.4 341.96L789.4 340.64L788.94 340.63L788.94 342.59L790.34 342.59L790.34 343.69L790.1 344.13L788.94 344.13",
@@ -8121,7 +8494,7 @@
         "x": 1403.88,
         "y": 507.13
       },
-      "route": "",
+      "route": "mn-mjoifjordur-neskaupstadur",
       "paths": [
         {
           "d": "M1403.88 510.14L1400.35 510.14L1398.12 506.15L1400.76 507.6L1401.5 507.6L1401.83 507.33L1401.83 505.43L1403.42 505.43L1403.42 504.11L1403.88 504.11L1403.88 506.07L1402.48 506.07L1402.48 507.17L1402.72 507.6L1403.88 507.6",
@@ -8139,7 +8512,7 @@
         "x": 899.08,
         "y": 446.86
       },
-      "route": "",
+      "route": "reykjavik-akureyri",
       "paths": [
         {
           "d": "M891.27 455.49L891.27 438.23C891.27 437.82 891.6 437.49 892.02 437.49L906.15 437.49C906.56 437.49 906.9 437.82 906.9 438.23L906.9 455.49C906.9 455.9 906.56 456.24 906.15 456.24L892.02 456.24C891.6 456.24 891.27 455.9 891.27 455.49",
