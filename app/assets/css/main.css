@@ -25,68 +25,6 @@ body {
   outline-offset: 2px;
 }
 
-#map-wrap {
-  height: 100vh;
-  overflow: hidden;
-}
-
-.leaflet-container.leaflet-container {
-  background-color: var(--color-canvas);
-}
-
-/* Modal styles */
-.modal .hgroup {
-  padding-top: 4px;
-}
-
-.modal .hgroup h1 {
-  font-weight: bold;
-}
-
-.modal .ptitle {
-  font-size: 16px;
-  text-transform: uppercase;
-}
-
-.modal .routeno {
-  display: block;
-  float: left;
-  padding: 4px;
-  background-color: black;
-  color: #fff;
-  font-size: 18px;
-  text-align: center;
-  font-weight: 700;
-  width: 40px;
-  min-width: 40px;
-  height: 36px;
-  border-radius: 4px;
-}
-
-.modal .routeno svg {
-  margin-top: 2px;
-}
-
-.modal .routeinfo .routename {
-  font-size: 1.05rem;
-  margin-bottom: 0.25rem;
-}
-
-.modal .routeinfo .provider {
-  font-size: 0.8rem;
-  color: #656565;
-}
-
-.modal .routeinfo .provider a {
-  color: #656565;
-}
-
-.route {
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid #dee2e6;
-}
-
 /* Subpages: About, How to use, cookies */
 .subpage {
   padding: var(--space-6) var(--space-4) var(--space-8);
