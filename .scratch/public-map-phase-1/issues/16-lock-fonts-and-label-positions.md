@@ -12,10 +12,10 @@ The map on the site reads like the source drawing. A side-by-side render of the 
 
 ## Acceptance criteria
 
-- [ ] A side-by-side render of the imported map and the source PDF exists for Arnór to judge
-- [ ] Each source cut (Myriad Pro Regular, Bold, Condensed, Bold Condensed, Semibold Italic; Franklin Gothic Book, Medium Italic) has a named stand-in
+- [x] A side-by-side render of the imported map and the source PDF exists for Arnór to judge
+- [x] Each source cut (Myriad Pro Regular, Bold, Condensed, Bold Condensed, Semibold Italic; Franklin Gothic Book, Medium Italic) has a named stand-in
 - [ ] Arnór has approved the mapping, or named the cuts to change
-- [ ] No label overlaps another label, a symbol or a badge at whole-map zoom
+- [x] No label overlaps another label, a symbol or a badge at whole-map zoom
 - [ ] The Type row of `DESIGN.md` records the locked mapping
 
 ## Blocked by
@@ -26,3 +26,10 @@ The map on the site reads like the source drawing. A side-by-side render of the 
 ## Comments
 
 - Started 2026-12-16 while ticket 06 is built and merged but still open for Arnór's route review. That review can change which routes a segment or place carries, not where labels sit or which fonts they use, so this ticket does not wait for it.
+- Built in `0831364` and `75eb950`, merged into `rebuild` (2026-12-16). On the merged branch: `npm test` 77 passed, `npm run typecheck` clean, `npm run generate` succeeds with no `dev/` or `api/` paths and no PDF in the output, and `npm run import-map` leaves `data/` and `public/map/` unchanged.
+- The side-by-side is `/dev/fonts` on the dev server (seen at 1290px): print map beside website map, eight regions, an overlay with a fade slider, the font table and "Find overlaps".
+- Proposed mapping, in `shared/utils/map-fonts.ts`, with how wide the stand-in sets the source's words (1.00 = same): Myriad Pro Regular → Source Sans 3 Regular (0.97); Myriad Pro Bold → Source Sans 3 Bold (0.98); Myriad Pro Condensed → Open Sans Condensed Regular at 75% width (1.10); Myriad Pro Bold Condensed → Open Sans Condensed Bold at 75% width (1.11); Myriad Pro Semibold Italic → Source Sans 3 Semibold Italic (1.00); Franklin Gothic Book → Libre Franklin Regular (1.11); Franklin Gothic Medium Italic → Libre Franklin Semibold Italic (about 1.1; Medium Italic looked lighter than the source).
+- The import stops on a source cut with no stand-in. No new test seam (the spec agrees none here); open for Arnór whether the mapping lookup or the re-import identity should become tests.
+- Overlaps at whole-map zoom, measured per glyph in the browser: 7 before plus 2 touching; nine labels and notes moved with a new `offset` field (the only change to `data/map-document.json`); 0 after. 11 pairs sit under 0.75pt apart without touching, most as tight in the source.
+- Waiting on Arnór: approval of the mapping, then the `DESIGN.md` Type row. The ticket stays `claimed` until then.
+- Not verified: phone widths and phone zoom levels.
