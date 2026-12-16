@@ -1,6 +1,6 @@
 # 14: Generated pages and live data refresh
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 

@@ -1,6 +1,6 @@
 # 15: Analytics events
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
