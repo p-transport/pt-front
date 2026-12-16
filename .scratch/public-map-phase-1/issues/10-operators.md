@@ -1,6 +1,6 @@
 # 10: Operators
 
-Status: claimed
+Status: done
 
 ## Parent
 
@@ -20,7 +20,7 @@ A traveller opens Operators and sees every operator grouped by service type, eac
 - [x] An operator with no routes shows its details and "No routes listed."
 - [x] The operator page links back to the operator list
 - [x] The operator's name in a place or route panel links to its page
-- [ ] Arnór has decided, for each zero-route entry in the operator list, whether it becomes a route, stays an operator or is deleted, and the data reflects it
+- [x] Arnór has decided, for each zero-route entry in the operator list, whether it becomes a route, stays an operator or is deleted, and the data reflects it
 - [x] Selection logic is tested for: an operator and an operator with no routes
 
 ## Blocked by
@@ -43,3 +43,4 @@ A traveller opens Operators and sees every operator grouped by service type, eac
 - `/operators` is a panel on the map page. An operator page moves the map to the middle of the operator's places.
 - Local database dump from before: `~/Local Sites/pt/backups/pt-local-before-ticket10-20261216-220444.sql`.
 - Not checked, for the hand checks on ticket 17: the wp-admin category screen in a browser; phone widths after the merge with the filter; an operator logo (none exists yet).
+- Done: ticket 08's migration has run (merged at `eda261d`), so the data reflects the zero-route decisions. Two operators have no routes now: Akranesstrætó, as decided, and Malarhorn, whose only route (Drangsnes–Grímsey) was deleted; Arnór to say whether Malarhorn stays.

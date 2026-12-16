@@ -1,6 +1,6 @@
 # 08: Route place lists and data cleanup
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
@@ -12,14 +12,14 @@ The maintainer opens a route in WordPress and sees the places it serves, in orde
 
 ## Acceptance criteria
 
-- [ ] A route has an ordered place list field in WordPress
-- [ ] A one-time migration fills each route's list from the places that listed it, ordered by the route's segments
+- [x] A route has an ordered place list field in WordPress
+- [x] A one-time migration fills each route's list from the places that listed it, ordered by the route's segments
 - [ ] Arnór has reviewed the drafted order
-- [ ] A place's routes are derived from the routes' lists, and the old field on the place is no longer edited
-- [ ] The five references to deleted routes are removed, and the three routes on no place are attached or deleted, each on Arnór's word
-- [ ] Routes missing mode flags or priority have them
-- [ ] The dataset returns each route's ordered place slugs, and the saved fixture is refreshed
-- [ ] The integrity check still reports no faults
+- [x] A place's routes are derived from the routes' lists, and the old field on the place is no longer edited
+- [x] The five references to deleted routes are removed, and the three routes on no place are attached or deleted, each on Arnór's word
+- [x] Routes missing mode flags or priority have them
+- [x] The dataset returns each route's ordered place slugs, and the saved fixture is refreshed
+- [x] The integrity check still reports no faults
 
 ## Blocked by
 
@@ -40,3 +40,12 @@ The maintainer opens a route in WordPress and sees the places it serves, in orde
   - Duplicate routes are merged into one: SCA and HÞS (keep SCA); TXL in both directions (one two-way route); the two TXÞ entries (keep Reykjavík–Þórsmörk–Reykjavík); Flybus in both directions (one two-way route). Arnór: "We just wanted to make sure people can book one direction." Check each pair's booking link before merging; if the two directions have different booking links, stop and ask Arnór how a merged route should offer them.
   - The four Blue Lagoon routes stay: two operators run each stretch, and a BL line lists both.
   - Operators with no routes: delete Grímsey - Dalvík, Hrísey - Dalvík, Ísafjörður - Hólmavík, Patreksfjörður - Ísafjörður, Patreksfjörður - Bíldudalur and Patreksfjörður - Bíldudalur airport. Brjánslækur - Patreksfjörður - Látrabjarg becomes a bus route under Westfjords Adventures (no line on the map). Akranesstrætó stays, with no routes.
+- Built in `a397bad` and `9d7552a`, merged into `rebuild` at `eda261d`. On the merged branch: `npm test` 57 passing, `npm run typecheck` clean, `npm run generate` passes with one known fault. The local endpoint equals the fixture (version `51d8aed1872f`): 158 places, 77 routes, 34 operators.
+- Still open, so the ticket is not done: Arnór's review of the drafted place orders (it happens on `/dev/review`).
+- The migration is `wordpress/publictransport/includes/cleanup.php` (option `pt_migration_cleanup`). Proved on production-shaped data: the pre-ticket-03 dump, loaded into a scratch database, came out at the same dataset version, and a second run changed nothing. Deletions are in the trash, not erased.
+- Mishap during that proof: the old dump contains `USE local`, so the first scratch import overwrote the working local database. It was restored at once from `~/Local Sites/pt/backups/pt-local-before-ticket08-20261216-223237.sql`, taken minutes earlier, and the migration re-run gave the same dataset version. Checked after the merge: service types, pre-booking values and counts are as expected.
+- `pt/v1` before and after: options unchanged; providers and markers lose only the trashed entries; 42 `marker-routes` differ only by the removed, merged and renumbered routes, `oneway` going false on the merged survivors, and `priority` filled on 11 routes. Routes 50, 51 and Látrabjarg do not appear in `pt/v1`.
+- One-way pairs: booking links were the same in both directions for TXL, Flybus and TXÞ, so all three were merged. Kept: `reykjavik-landmannalaugar-txl`, `kef-airport-reykjavik`, `txth-reykjavik-thorsmork`. The migration skips a merge on production if the links differ there.
+- The one known fault: the Látrabjarg route has no line on the map, as decided.
+- Place orders set by hand because the segments could not settle them, for Arnór to check: 91, 56, 57, 58, 59, HB2, Norðurfjörður–Hornvík, SCA and the flights.
+- Questions for Arnór: does 57 stop at Sauðárkrókur, and should Akranes leave 57's list now that 50 serves it; where Þórsmörk goes in HB2's list; whether HB1 "Reykjavík–Þórsmörk" should list Þórsmörk; the titles and place lists of the new routes 50 and 51; whether Malarhorn stays now that it has no routes; Dettifoss has no region and five routes have no number.
