@@ -38,6 +38,12 @@
                   <td>Until you clear it or change your choice</td>
                 </tr>
                 <tr>
+                  <td><code>pt_closed_ads</code></td>
+                  <td><span class="badge badge-essential">Essential</span></td>
+                  <td>Remembers the ads you closed, in session storage, so they stay closed during your visit.</td>
+                  <td>Until you close the browser tab</td>
+                </tr>
+                <tr>
                   <td><code>_ga</code></td>
                   <td><span class="badge badge-analytics">Analytics</span></td>
                   <td>Google Analytics 4 — distinguishes unique users. Only set if you accept analytics cookies.</td>
@@ -60,7 +66,8 @@
           </div>
           <p class="body-text body-text--note">
             Analytics cookies are only placed after you explicitly accept them. If you reject
-            non-essential cookies, only the <code>cookie_consent</code> preference is stored.
+            non-essential cookies, only the <code>cookie_consent</code> preference and the ads you
+            closed are stored.
           </p>
         </section>
 

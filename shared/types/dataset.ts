@@ -63,6 +63,8 @@ export interface DatasetRegion {
 }
 
 export interface DatasetAd {
+  /** The ad's own slug: what a closed ad is remembered by, and what analytics reports. */
+  slug: string
   title: string
   text: string
   link: string

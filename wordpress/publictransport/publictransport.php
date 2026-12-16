@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: PublicTransport
- * Description: Post types, fields and the pt/v2 dataset endpoint for PublicTransport.is.
+ * Description: Post types, fields, ads and the pt/v2 dataset endpoint for PublicTransport.is.
  * Version: 1.0.0
  * Requires PHP: 8.1
  *
@@ -17,3 +17,4 @@ require_once __DIR__ . '/includes/fields.php';
 require_once __DIR__ . '/includes/service-types.php';
 require_once __DIR__ . '/includes/dataset.php';
 require_once __DIR__ . '/includes/cleanup.php';
+require_once __DIR__ . '/includes/ads.php';

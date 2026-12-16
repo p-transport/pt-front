@@ -36,9 +36,12 @@
       </div>
     </div>
 
-    <div class="floating-ad-container">
-      <AdBanner />
-    </div>
+    <AdSlot
+      class="floating-ad-container"
+      placement="map"
+      :place="selection.kind === 'place' ? selection.slug : null"
+      :panel="Boolean(selected.panel)"
+    />
 
     <p class="map-credit">
       &copy; 2026 Cartography: Hugarflug ehf / Ingi Gunnar Jóhannsson. Published by
@@ -53,7 +56,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { Minus, Plus } from '@lucide/vue'
 import MapRenderer, { type MapActivation } from '~/components/MapRenderer.vue'
-import AdBanner from '~/components/AdBanner.vue'
+import AdSlot from '~/components/AdSlot.vue'
 import ModeFilter from '~/components/ModeFilter.vue'
 import SelectionPanel from '~/components/SelectionPanel.vue'
 import { usePanZoom } from '~/composables/usePanZoom'
@@ -371,8 +374,14 @@ onMounted(async () => {
   bottom: calc(var(--space-8) + var(--space-5) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
-  max-width: 100%;
-  padding: 0 var(--space-3);
+  width: min(24rem, calc(100% - 2 * var(--space-3)));
+}
+
+/* Below 840px, above the sheet's half height rather than under it. */
+@media (max-width: 839.98px) {
+  .map-home--panel .floating-ad-container {
+    bottom: calc(50% + var(--space-3));
+  }
 }
 
 .map-credit {
