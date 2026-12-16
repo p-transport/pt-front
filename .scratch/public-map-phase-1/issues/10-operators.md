@@ -26,3 +26,8 @@ A traveller opens Operators and sees every operator grouped by service type, eac
 ## Blocked by
 
 - 07: Place selection and the panel
+
+## Comments
+
+- Arnór, 16 Dec 2026, on the uncategorized operators: a new service type "Scheduled Tourist Buses" (as on the printed map, where it reads "Summer only, with pre-booking") holds Highland bus, TREX, Southcoast Adventure and Mývatn Tours. Teitur goes to "Scheduled Public Buses". TourDesk is removed from the operators. Applied to the local WordPress (TourDesk is in the trash, not deleted) and the fixture is refreshed (version `7ae47e75e8d4`). Production WordPress still needs the same three changes at or before cutover.
+- "Uncategorized" is WordPress's default category; the endpoint leaves it out when no operator is filed under it.

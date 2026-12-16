@@ -208,7 +208,14 @@ function pt_dataset_build(): array {
 		'hide_empty' => false,
 		'orderby'    => 'term_id',
 	] );
+	// WordPress always keeps its default category. It is a service type only
+	// while an operator is still filed under it.
+	$default_term = (int) get_option( 'default_category' );
+	$used_types   = array_column( $data['operators'], 'serviceType' );
 	foreach ( is_array( $terms ) ? $terms : [] as $position => $term ) {
+		if ( $term->term_id === $default_term && ! in_array( $term->slug, $used_types, true ) ) {
+			continue;
+		}
 		$data['serviceTypes'][] = [
 			'slug'       => $term->slug,
 			'name'       => $term->name,
