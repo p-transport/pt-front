@@ -35,7 +35,7 @@
             <Transition name="nav-pop">
               <ul v-show="pdfOpen" id="nav-pdf-list" class="nav-pdf-list">
                 <li v-for="link in pdfLinks" :key="link.file">
-                  <a :href="link.file" target="_blank" rel="noopener" class="nav-pdf-link" @click="pdfOpen = false">
+                  <a :href="link.file" target="_blank" rel="noopener" class="nav-pdf-link" @click="pdfOpen = false; openPdf(link)">
                     {{ link.link_title }}
                     <ExternalLink class="nav-link-icon" :size="14" aria-hidden="true" />
                     <span class="sr-only">(opens in a new tab)</span>
@@ -80,7 +80,7 @@
           <h2 id="nav-menu-pdf-heading" class="nav-menu-heading">{{ pdfTitle }}</h2>
           <ul class="nav-menu-list" aria-labelledby="nav-menu-pdf-heading">
             <li v-for="link in pdfLinks" :key="link.file">
-              <a :href="link.file" target="_blank" rel="noopener" class="nav-menu-link">
+              <a :href="link.file" target="_blank" rel="noopener" class="nav-menu-link" @click="openPdf(link)">
                 {{ link.link_title }}
                 <ExternalLink class="nav-link-icon" :size="16" aria-hidden="true" />
                 <span class="sr-only">(opens in a new tab)</span>
@@ -121,6 +121,13 @@ function closeAll() {
   if (pdfOpen.value) pdfButton.value?.focus()
   menuOpen.value = false
   pdfOpen.value = false
+}
+
+// A PDF has no slug of its own: its file name stands in for one.
+const { $track } = useNuxtApp()
+function openPdf(link: PdfLink) {
+  const slug = (link.file.split('/').pop() ?? '').replace(/\.pdf$/i, '')
+  $track('pdf_open', { slug, title: link.link_title })
 }
 
 function onPdfFocusOut(event: FocusEvent) {

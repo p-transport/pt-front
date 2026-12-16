@@ -93,7 +93,7 @@
           </template>
         </p>
         <div v-if="panel.bookingUrl || panel.operatorWebsite" class="route-actions">
-          <a v-if="panel.bookingUrl" :href="panel.bookingUrl" target="_blank" rel="noopener" class="route-book">
+          <a v-if="panel.bookingUrl" :href="panel.bookingUrl" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
             Book now<span class="sr-only"> (opens in a new tab)</span>
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
@@ -136,7 +136,7 @@
                 </template>
               </p>
             </div>
-            <a v-if="r.bookingUrl" :href="r.bookingUrl" target="_blank" rel="noopener" class="route-book">
+            <a v-if="r.bookingUrl" :href="r.bookingUrl" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: r.slug })">
               Book now<span class="sr-only"> on {{ r.number ? `route ${r.number}` : `${r.start} – ${r.end}` }} (opens in a new tab)</span>
               <ExternalLink :size="14" aria-hidden="true" />
             </a>

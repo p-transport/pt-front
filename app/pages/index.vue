@@ -76,6 +76,7 @@ const doc = mapDocument as MapDocument
 const dataset = useDataset()
 const route = useRoute()
 const router = useRouter()
+const { $track } = useNuxtApp()
 
 const selection = computed<Selection>(() => {
   const slug = route.params.slug
@@ -92,6 +93,7 @@ const selected = computed(() => selectionView(dataset.value, doc, selection.valu
 
 function toggleMode(choice: FilterChoice) {
   const next = { ...filter.value, [choice]: !filter.value[choice] }
+  $track('filter', { slug: choice, on: next[choice] })
   router.replace({ path: route.path, query: { ...route.query, modes: modeFilterValue(next) } })
 }
 
@@ -185,6 +187,19 @@ function onKeyDown(e: KeyboardEvent) {
   clearSelection()
 }
 onMounted(() => window.addEventListener('keydown', onKeyDown))
+
+// One event each time a place, route or operator opens, however it was
+// opened: on the map, from the panel, from search or from an address. A
+// filter change keeps the selection, so it sends no second event.
+const opened = computed(() => {
+  const panel = selected.value.panel
+  return panel?.kind === 'place' || panel?.kind === 'route' || panel?.kind === 'operator'
+    ? { kind: panel.kind, slug: panel.slug }
+    : null
+})
+onMounted(() => watch(() => opened.value && `${opened.value.kind}/${opened.value.slug}`, () => {
+  if (opened.value) $track(`${opened.value.kind}_select`, { slug: opened.value.slug })
+}, { immediate: true }))
 onBeforeUnmount(() => window.removeEventListener('keydown', onKeyDown))
 const wholeMap = { x: doc.box.x + doc.box.width / 2, y: doc.box.y + doc.box.height / 2 }
 
