@@ -1,4 +1,7 @@
 <template>
+  <!-- The banner comes first in the page, so a keyboard user meets it before
+       the map; the settings button comes last, after the page's content.
+       Server rendering supports `body` and `#teleports` targets. -->
   <Teleport to="body">
     <Transition name="cookie-slide">
       <div v-if="visible" class="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
@@ -16,7 +19,8 @@
         </div>
       </div>
     </Transition>
-
+  </Teleport>
+  <Teleport to="#teleports">
     <Transition name="cookie-slide">
       <NuxtLink v-if="!visible && settled" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
         <Cookie :size="18" aria-hidden="true" />
