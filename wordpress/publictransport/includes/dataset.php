@@ -84,10 +84,18 @@ function pt_dataset_posts( string $post_type ): array {
 }
 
 /**
- * A text value, or null when it is empty.
+ * A text value, or an empty string when there is none.
  */
-function pt_dataset_text( $value ): ?string {
-	return is_string( $value ) && '' !== $value ? $value : null;
+function pt_dataset_text( $value ): string {
+	return is_string( $value ) ? $value : '';
+}
+
+/**
+ * A text value, or null when it is empty, for the fields the dataset marks
+ * as optional.
+ */
+function pt_dataset_optional( $value ): ?string {
+	return '' === pt_dataset_text( $value ) ? null : $value;
 }
 
 /**
@@ -130,28 +138,28 @@ function pt_dataset_build(): array {
 		$data['places'][] = [
 			'slug'     => $place->post_name,
 			'title'    => $place->post_title,
-			'region'   => $region_slugs[ $region_id ] ?? null,
-			'toursUrl' => pt_dataset_text( get_field( 'sales_url', $place->ID ) ),
+			'region'   => $region_slugs[ $region_id ] ?? '',
+			'toursUrl' => pt_dataset_optional( get_field( 'sales_url', $place->ID ) ),
 		];
 	}
 
-	$operator_colors = [];
+	$operator_colours = [];
 	foreach ( $operators as $operator ) {
 		$terms = get_the_terms( $operator->ID, 'category' );
 		$logo  = get_field( 'logo', $operator->ID );
-		$color = pt_dataset_text( get_field( 'color', $operator->ID ) );
+		$colour = pt_dataset_text( get_field( 'color', $operator->ID ) );
 
-		$operator_colors[ $operator->ID ] = $color;
+		$operator_colours[ $operator->ID ] = $colour;
 		$data['operators'][]              = [
 			'slug'        => $operator->post_name,
 			'title'       => $operator->post_title,
 			'description' => pt_dataset_text( get_field( 'description', $operator->ID ) ),
 			'phone'       => pt_dataset_text( get_field( 'phone', $operator->ID ) ),
 			'website'     => pt_dataset_text( get_field( 'url', $operator->ID ) ),
-			'logo'        => is_array( $logo ) ? pt_dataset_text( $logo['url'] ?? null ) : null,
-			'color'       => $color,
+			'logo'        => is_array( $logo ) ? pt_dataset_optional( $logo['url'] ?? null ) : null,
+			'colour'      => $colour,
 			'partner'     => 'partner' === get_field( 'provider_status', $operator->ID ),
-			'serviceType' => is_array( $terms ) && $terms ? $terms[0]->slug : null,
+			'serviceType' => is_array( $terms ) && $terms ? $terms[0]->slug : '',
 		];
 	}
 
@@ -170,20 +178,20 @@ function pt_dataset_build(): array {
 		}
 
 		$data['routes'][] = [
-			'slug'       => $route->post_name,
-			'number'     => pt_dataset_text( get_field( 'number', $route->ID ) ),
-			'title'      => $route->post_title,
-			'altName'    => pt_dataset_text( get_field( 'route_name', $route->ID ) ),
-			'start'      => pt_dataset_text( $destinations['start_point'] ?? null ),
-			'end'        => pt_dataset_text( $destinations['end_point'] ?? null ),
-			'places'     => $route_places[ $route->ID ] ?? [],
-			'operator'   => $operator_slugs[ $operator_id ] ?? null,
-			'color'      => pt_dataset_text( get_field( 'color', $route->ID ) ) ?? ( $operator_colors[ $operator_id ] ?? null ),
-			'mode'       => $mode,
-			'oneWay'     => in_array( 'oneway', ( get_field( 'one_way_route', $route->ID ) ?: [] ), true ),
-			'priority'   => is_numeric( $priority ) ? (int) $priority : 4,
-			'website'    => pt_dataset_text( get_field( 'route_url', $route->ID ) ),
-			'bookingUrl' => pt_dataset_text( get_field( 'sales_url', $route->ID ) ),
+			'slug'            => $route->post_name,
+			'number'          => pt_dataset_text( get_field( 'number', $route->ID ) ),
+			'title'           => $route->post_title,
+			'alternativeName' => pt_dataset_text( get_field( 'route_name', $route->ID ) ),
+			'start'           => pt_dataset_text( $destinations['start_point'] ?? null ),
+			'end'             => pt_dataset_text( $destinations['end_point'] ?? null ),
+			'placeSlugs'      => $route_places[ $route->ID ] ?? [],
+			'operatorSlug'    => $operator_slugs[ $operator_id ] ?? '',
+			'colour'          => pt_dataset_text( get_field( 'color', $route->ID ) ) ?: ( $operator_colours[ $operator_id ] ?? '' ),
+			'mode'            => $mode,
+			'oneWay'          => in_array( 'oneway', get_field( 'one_way_route', $route->ID ) ?: [], true ),
+			'priority'        => is_numeric( $priority ) ? (int) $priority : 4,
+			'website'         => pt_dataset_text( get_field( 'route_url', $route->ID ) ),
+			'bookingUrl'      => pt_dataset_text( get_field( 'sales_url', $route->ID ) ),
 		];
 	}
 
@@ -196,16 +204,16 @@ function pt_dataset_build(): array {
 		$data['serviceTypes'][] = [
 			'slug'       => $term->slug,
 			'name'       => $term->name,
-			'season'     => null,
-			'preBooking' => false,
+			'season'     => '',
+			'prebooking' => false,
 			'position'   => $position,
 		];
 	}
 
 	foreach ( $regions as $region ) {
 		$data['regions'][] = [
-			'slug'  => $region->post_name,
-			'title' => $region->post_title,
+			'slug' => $region->post_name,
+			'name' => $region->post_title,
 		];
 	}
 
@@ -214,7 +222,7 @@ function pt_dataset_build(): array {
 
 function pt_dataset_options(): array {
 	$pdf_links = [];
-	foreach ( ( get_field( 'download_pdf_links', 'options' ) ?: [] ) as $row ) {
+	foreach ( get_field( 'download_pdf_links', 'options' ) ?: [] as $row ) {
 		$pdf_links[] = [
 			'title' => pt_dataset_text( $row['link_title'] ?? null ),
 			'url'   => pt_dataset_text( $row['file'] ?? null ),
@@ -222,14 +230,10 @@ function pt_dataset_options(): array {
 	}
 
 	$info = get_field( 'info_link', 'options' ) ?: [];
-	$info = [
-		'title' => pt_dataset_text( $info['link_title'] ?? null ),
-		'url'   => pt_dataset_text( $info['link_url'] ?? null ),
-	];
 
 	return [
-		'pdfLinks'      => $pdf_links,
-		'pdfLinksTitle' => pt_dataset_text( get_field( 'pdf_links_title', 'options' ) ),
-		'infoLink'      => null === $info['url'] ? null : $info,
+		'pdfLinks'   => $pdf_links,
+		'pdfHeading' => pt_dataset_text( get_field( 'pdf_links_title', 'options' ) ),
+		'infoLink'   => pt_dataset_text( $info['link_url'] ?? null ),
 	];
 }

@@ -1,5 +1,5 @@
 {
-  "version": "c28f815bc4e6",
+  "version": "505f87c1a59d",
   "places": [
     {
       "slug": "265",
@@ -166,7 +166,7 @@
     {
       "slug": "dettifoss",
       "title": "Dettifoss",
-      "region": null,
+      "region": "",
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Dettifoss"
     },
     {
@@ -973,131 +973,131 @@
       "slug": "63-borgarnes-varmarlandsskoli",
       "number": "63",
       "title": "63 Borgarnes - Varmarlandsskóli",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Varmarlandsskóli",
-      "places": [
+      "placeSlugs": [
         "baula",
         "borgarnes",
         "varmalandsskoli"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "64-borgarnes-kleppjarnsreykir",
       "number": "64",
       "title": "64 Borgarnes - Kleppjárnsreykir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Kleppjárnsreykir",
-      "places": [
+      "placeSlugs": [
         "borgarnes",
         "hvanneyri",
         "kleppjarnsreykir"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "65-borgarnes-budardalur",
       "number": "65",
       "title": "65 Borgarnes - Búðardalur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Búðardalur",
-      "places": [
+      "placeSlugs": [
         "borgarnes",
         "budardalur"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "91-egilsstadir-neskaupstadur",
       "number": "91",
       "title": "91 Egilsstaðir - Neskaupstaður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Egilsstaðir",
       "end": "Neskaupstaður",
-      "places": [
+      "placeSlugs": [
         "egilsstadir",
         "eskifjordur",
         "neskaupstadur",
         "reydarfjordur"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "92-faskrudsfjordur-breiddalsvik",
       "number": "92",
       "title": "92 Fáskrúðsfjörður - Breiðdalsvík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Fáskrúðsfjörður",
       "end": "Breiðdalsvík",
-      "places": [
+      "placeSlugs": [
         "breiddalsvik",
         "faskrudsfjordur",
         "stodvarfjordur"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "96-neskaupstadur-faskrudsfjordur",
       "number": "96",
       "title": "96 Neskaupstaður - Fáskrúðsfjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Neskaupstaður",
       "end": "Fáskrúðsfjörður",
-      "places": [
+      "placeSlugs": [
         "eskifjordur",
         "faskrudsfjordur",
         "neskaupstadur",
         "reydarfjordur"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-egilsstadir",
       "number": "56",
       "title": "56 Akureyri - Egilsstaðir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Egilsstaðir",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "egilsstadir",
         "einarsstadaskali",
@@ -1112,41 +1112,41 @@
         "skutustadir",
         "vopnafjordur-crossroads"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-grimsey",
       "number": "AAG",
       "title": "NAG Akureyri - Grímsey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Grímsey",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "grimsey"
       ],
-      "operator": "nordlandair",
-      "color": "#5bbc3a",
+      "operatorSlug": "nordlandair",
+      "colour": "#5bbc3a",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-husavik",
       "number": "79",
       "title": "79 Akureyri - Húsavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Húsavík",
-      "places": [
+      "placeSlugs": [
         "adaldalsvegur",
         "akureyri",
         "einarsstadaskali",
@@ -1156,22 +1156,22 @@
         "laugar",
         "nordausturvegur"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-siglufjordur",
       "number": "78",
       "title": "78 Akureyri - Siglufjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Siglufjörður",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "dalvik",
         "hjalteyri-crossroads",
@@ -1179,193 +1179,193 @@
         "olafsfjordur",
         "siglufjordur"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-thorshofn",
       "number": "AAÞ",
       "title": "NAÞ Akureyri - Þórshöfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Þórshöfn",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "thorshofn"
       ],
-      "operator": "nordlandair",
-      "color": "#67cc3f",
+      "operatorSlug": "nordlandair",
+      "colour": "#67cc3f",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "akureyri-vopnafjordur",
       "number": "AAV",
       "title": "NAV Akureyri - Vopnafjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Akureyri",
       "end": "Vopnafjörður",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "vopnafjordur"
       ],
-      "operator": "nordlandair",
-      "color": "#48ba39",
+      "operatorSlug": "nordlandair",
+      "colour": "#48ba39",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "arskogssandur-hrisey",
       "number": "HÁH",
       "title": "HÁH Árskógssandur - Hrísey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Árskógssandur",
       "end": "Hrísey",
-      "places": [
+      "placeSlugs": [
         "arskogssandur",
         "hrisey"
       ],
-      "operator": "hriseysaevar",
-      "color": "#222220",
+      "operatorSlug": "hriseysaevar",
+      "colour": "#222220",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "bl-kef-airport-blue-lagoon-ad",
       "number": "BL",
       "title": "BL KEF airport – Blue Lagoon (AD)",
-      "altName": null,
+      "alternativeName": "",
       "start": "KEF airport",
       "end": "Blue Lagoon",
-      "places": [],
-      "operator": null,
-      "color": "#1e73be",
+      "placeSlugs": [],
+      "operatorSlug": "",
+      "colour": "#1e73be",
       "mode": "bus",
       "oneWay": true,
       "priority": 4,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/22287/1/Transfer_from_Keflavik_Airport_to_Blue_Lagoon_"
     },
     {
       "slug": "blafjoll",
       "number": "TRB",
       "title": "TRB Reykjavík - Bláfjöll",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Bláfjöll",
-      "places": [
+      "placeSlugs": [
         "blafjoll",
         "reykjavik"
       ],
-      "operator": "teitur",
-      "color": "#dd9933",
+      "operatorSlug": "teitur",
+      "colour": "#dd9933",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "blonduos-skagastrond",
       "number": "84",
       "title": "84 Blönduós - Skagaströnd",
-      "altName": null,
+      "alternativeName": "",
       "start": "Blönduós",
       "end": "Skagaströnd",
-      "places": [
+      "placeSlugs": [
         "blonduos-2",
         "skagastrond"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "bolungarvik-hornstrandir",
       "number": "BHF",
       "title": "Bolungarvík - Hornstrandir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Bolungarvík",
       "end": "Hornstrandir",
-      "places": [
+      "placeSlugs": [
         "bolungarvik",
         "hornstrandir-area",
         "hornvik"
       ],
-      "operator": "hornstrandaferdir",
-      "color": "#000000",
+      "operatorSlug": "hornstrandaferdir",
+      "colour": "#000000",
       "mode": "ferry",
       "oneWay": false,
       "priority": 3,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir"
     },
     {
       "slug": "bolungarvik-isafjordur",
-      "number": null,
+      "number": "",
       "title": "Bolungarvík - Ísafjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Bolungarvík",
       "end": "Ísafjörður (Airport)",
-      "places": [
+      "placeSlugs": [
         "bolungarvik",
         "hnifsdalur",
         "isafjordur",
         "isafjordur-airport"
       ],
-      "operator": "bolungarvik-isafjordur",
-      "color": "#dd9933",
+      "operatorSlug": "bolungarvik-isafjordur",
+      "colour": "#dd9933",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "borgarfjordur-egilsstadir",
       "number": "95",
       "title": "95 Borgarfjörður - Egilsstaðir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarfjörður",
       "end": "Egilsstaðir",
-      "places": [
+      "placeSlugs": [
         "265",
         "egilsstadir"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "borgarnes-holmavik",
       "number": "59",
       "title": "59 Borgarnes - Hólmavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Hólmavík",
-      "places": [
+      "placeSlugs": [
         "baula",
         "bifrost",
         "borgarnes",
@@ -1374,294 +1374,294 @@
         "kroksfjardarnes",
         "skriduland"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "borgarnes-reykholt-borgarnes",
       "number": "81",
       "title": "81 Borgarnes - Reykholt - Borgarnes",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Borgarnes",
-      "places": [
+      "placeSlugs": [
         "baula",
         "borgarnes",
         "hvanneyri",
         "kleppjarnsreykir",
         "reykholt-2"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": true,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
       "number": "58",
       "title": "58 Borgarnes - Stykkishólmur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Borgarnes",
       "end": "Stykkishólmur",
-      "places": [
+      "placeSlugs": [
         "borgarnes",
         "stykkisholmur",
         "vatnaleid",
         "vegamot"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "dalvik-grimsey",
       "number": "SDG",
       "title": "SDG Dalvík - Grímsey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Dalvík",
       "end": "Grímsey",
-      "places": [
+      "placeSlugs": [
         "dalvik",
         "grimsey"
       ],
-      "operator": "saefari",
-      "color": "#222220",
+      "operatorSlug": "saefari",
+      "colour": "#222220",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "dalvik-hrisey",
       "number": "SDH",
       "title": "SDH Dalvík - Hrísey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Dalvík",
       "end": "Hrísey",
-      "places": [
+      "placeSlugs": [
         "dalvik",
         "hrisey"
       ],
-      "operator": "saefari",
-      "color": "#222220",
+      "operatorSlug": "saefari",
+      "colour": "#222220",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "djupivogur-hofn",
       "number": "94",
       "title": "94 Breiðdalsvík - Höfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Breiðdalsvík",
       "end": "Höfn",
-      "places": [
+      "placeSlugs": [
         "breiddalsvik",
         "djupivogur-2",
         "hofn",
         "hofn-airport"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "drangsnes-grimsey",
       "number": "MAL",
       "title": "MAL Drangsnes - Grímsey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Drangsnes",
       "end": "Grímsey",
-      "places": [
+      "placeSlugs": [
         "drangsnes",
         "grimsey-v"
       ],
-      "operator": "malarhorn",
-      "color": "#222220",
+      "operatorSlug": "malarhorn",
+      "colour": "#222220",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "egilsstadir-fellabaer",
       "number": "EF",
       "title": "Egilsstaðir - Fellabær",
-      "altName": null,
+      "alternativeName": "",
       "start": "Egilsstaðir",
       "end": "Fellabær",
-      "places": [
+      "placeSlugs": [
         "egilsstadir",
         "fellabaer"
       ],
-      "operator": "mulathing",
-      "color": "#dd9933",
+      "operatorSlug": "mulathing",
+      "colour": "#dd9933",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "grindavik-grindavik-crossroads",
       "number": "88",
       "title": "88 Grindavík - Grindavík Crossroads",
-      "altName": null,
+      "alternativeName": "",
       "start": "Grindavík",
       "end": "Grindavík Crossroads",
-      "places": [
+      "placeSlugs": [
         "grindavik",
         "grindavik-crossroads"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "hb1-reykjavik-thorsmork",
       "number": "HB1",
       "title": "HB1 Reykjavík - Þórsmörk",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Þórsmörk",
-      "places": [
+      "placeSlugs": [
         "hella",
         "hvolsvollur",
         "reykjavik",
         "selfoss"
       ],
-      "operator": "highland-bus",
-      "color": "#23aee0",
+      "operatorSlug": "highland-bus",
+      "colour": "#23aee0",
       "mode": "bus",
       "oneWay": false,
       "priority": 3,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Hvolsv%C3%B6llur%20+%20%C3%9E%C3%B3rsm%C3%B6rk%20+%20Highland%20bus"
     },
     {
       "slug": "hellissandur-rif-olafsvik",
-      "number": null,
+      "number": "",
       "title": "Hellissandur - Rif - Ólafsvík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Hellissandur",
       "end": "Ólafsvík",
-      "places": [
+      "placeSlugs": [
         "hellissandur",
         "olafsvik",
         "rif"
       ],
-      "operator": "snaefellsbaer-straeto",
-      "color": "#dd9933",
+      "operatorSlug": "snaefellsbaer-straeto",
+      "colour": "#dd9933",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "husavik-flatey-skjalfandi",
       "number": "GG",
       "title": "GG Húsavík - Flatey (Skjálfandi)",
-      "altName": null,
+      "alternativeName": "",
       "start": "Húsavík",
       "end": "Flatey (Skjálfandi)",
-      "places": [
+      "placeSlugs": [
         "flatey-n",
         "husavik"
       ],
-      "operator": "gentle-giants",
-      "color": "#000000",
+      "operatorSlug": "gentle-giants",
+      "colour": "#000000",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=15&vendors=Gentle%20Giants"
     },
     {
       "slug": "hvammstangi-hvammstangavegur",
       "number": "83",
       "title": "83 Hvammstangi - Hvammstangavegur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Hvammstangi",
       "end": "Hvammstangavegur",
-      "places": [],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "placeSlugs": [],
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "hveragerdi-thorlakshofn",
       "number": "71",
       "title": "71 Hveragerði - Þorlákshöfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Hveragerði",
       "end": "Þorlákshöfn",
-      "places": [
+      "placeSlugs": [
         "hveragerdi",
         "thorlakshofn"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "hvolsvollur-thorsmork-skogar",
       "number": "HÞS",
       "title": "Hvolsvöllur - Þórsmörk - Skógar",
-      "altName": null,
+      "alternativeName": "",
       "start": "Hvolsvöllur",
       "end": "Þórsmörk - Skógar",
-      "places": [
+      "placeSlugs": [
         "hvolsvollur"
       ],
-      "operator": "southcoast-adventure",
-      "color": "#515151",
+      "operatorSlug": "southcoast-adventure",
+      "colour": "#515151",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "iceland-on-your-own-hiking-pass",
       "number": "HB2",
       "title": "HB2 Reykjavík - Landmannalaugar - Reykjavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík ",
       "end": "Landmannalaugar",
-      "places": [
+      "placeSlugs": [
         "hella",
         "landmannalaugar",
         "reykjavik",
@@ -1669,280 +1669,280 @@
         "selfoss",
         "thorsmork"
       ],
-      "operator": "highland-bus",
-      "color": "#1c77bc",
+      "operatorSlug": "highland-bus",
+      "colour": "#1c77bc",
       "mode": "bus",
       "oneWay": false,
       "priority": 3,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542"
     },
     {
       "slug": "isafjordur-holmavik",
       "number": "61",
       "title": "61 Ísafjörður - Hólmavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Ísafjörður",
       "end": "Hólmavík",
-      "places": [
+      "placeSlugs": [
         "heydalur-crossroads",
         "holmavik",
         "isafjordur",
         "reykjanes",
         "sudavik"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "isafjordur-hornstrandir",
       "number": "BOR",
       "title": "BOR Ísafjörður - Hornstrandir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Ísafjörður",
       "end": "Hornstrandir",
-      "places": [
+      "placeSlugs": [
         "hornstrandir-area",
         "isafjordur"
       ],
-      "operator": "borea",
-      "color": "#723888",
+      "operatorSlug": "borea",
+      "colour": "#723888",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "isafjordur-hornstrandir-2",
       "number": "VEST",
       "title": "VEST Ísafjörður - Hornstrandir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Ísafjörður",
       "end": "Hornstrandir",
-      "places": [
+      "placeSlugs": [
         "hornstrandir-area",
         "isafjordur"
       ],
-      "operator": "vesturferdir-west-tours",
-      "color": "#DC911B",
+      "operatorSlug": "vesturferdir-west-tours",
+      "colour": "#DC911B",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "isafjordur-sudureyri-thingeyri",
-      "number": null,
+      "number": "",
       "title": "Ísafjörður - Suðureyri - Þingeyri",
-      "altName": "Ísafjörður - Suðureyri - Flateyri - Þingeyri",
+      "alternativeName": "Ísafjörður - Suðureyri - Flateyri - Þingeyri",
       "start": "Þingeyri",
       "end": "Ísafjörður",
-      "places": [
+      "placeSlugs": [
         "flateyri",
         "isafjordur",
         "sudureyri",
         "thingeyri"
       ],
-      "operator": "straetisvagnar-isafjardar",
-      "color": "#DC911B",
+      "operatorSlug": "straetisvagnar-isafjardar",
+      "colour": "#DC911B",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "isafjordur-vigur",
       "number": "VEST",
       "title": "VEST Ísafjörður - Vigur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Ísafjörður",
       "end": "Vigur",
-      "places": [
+      "placeSlugs": [
         "isafjordur",
         "vigur"
       ],
-      "operator": "vesturferdir-west-tours",
-      "color": "#DC911B",
+      "operatorSlug": "vesturferdir-west-tours",
+      "colour": "#DC911B",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "kef-airport-blue-lagoon",
       "number": "BL",
       "title": "BL KEF airport - Blue Lagoon (DBL)",
-      "altName": null,
+      "alternativeName": "",
       "start": "KEF airport",
       "end": "Blue Lagoon",
-      "places": [
+      "placeSlugs": [
         "blue-lagoon",
         "keflavik-international-airport"
       ],
-      "operator": "destination-blue-lagoon",
-      "color": "#1B61AA",
+      "operatorSlug": "destination-blue-lagoon",
+      "colour": "#1B61AA",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "kef-airport-blue-lagoon-2",
       "number": "BL",
       "title": "BL KEF airport - Blue Lagoon (RE)",
-      "altName": null,
+      "alternativeName": "",
       "start": "KEF airport",
       "end": "Blue Lagoon",
-      "places": [
+      "placeSlugs": [
         "blue-lagoon",
         "keflavik-international-airport"
       ],
-      "operator": "reykjavik-excursions",
-      "color": "#1B61AA",
+      "operatorSlug": "reykjavik-excursions",
+      "colour": "#1B61AA",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/3190/1/Airport_-_Blue_Lagoon_transfer"
     },
     {
       "slug": "kef-airport-reykjavik",
       "number": "FB",
       "title": "KEF airport - Reykjavík (Flybus)",
-      "altName": null,
+      "alternativeName": "",
       "start": "KEF airport",
       "end": "Reykjavík ",
-      "places": [
+      "placeSlugs": [
         "keflavik-international-airport",
         "reykjavik"
       ],
-      "operator": "flybus",
-      "color": "#1e73be",
+      "operatorSlug": "flybus",
+      "colour": "#1e73be",
       "mode": "bus",
       "oneWay": true,
       "priority": 2,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
     },
     {
       "slug": "mn-mjoifjordur-neskaupstadur",
       "number": "MN",
       "title": "MN Mjóifjörður - Neskaupstaður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Mjóifjörður",
       "end": "Neskaupstaður",
-      "places": [
+      "placeSlugs": [
         "mjoifjordur",
         "neskaupstadur"
       ],
-      "operator": "bjorgvin",
-      "color": "#000000",
+      "operatorSlug": "bjorgvin",
+      "colour": "#000000",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "myvatn-herdubreidarlindir-askja",
       "number": "ASK",
       "title": "ASK Mývatn - Herðubreiðarlindir - Askja",
-      "altName": null,
+      "alternativeName": "",
       "start": "Mývatn",
       "end": "Askja",
-      "places": [
+      "placeSlugs": [
         "askja-2",
         "herdubreidarlindir",
         "myvatn"
       ],
-      "operator": "myvatn-tours",
-      "color": "#222220",
+      "operatorSlug": "myvatn-tours",
+      "colour": "#222220",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/25007/1/Askja_classic"
     },
     {
       "slug": "nordurfjordur-hornvik",
       "number": "STRA",
       "title": "STRA Norðurfjörður - Hornvík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Norðurfjörður",
       "end": "Hornvík",
-      "places": [
+      "placeSlugs": [
         "hornstrandir-area",
         "hornvik",
         "nordurfjordur",
         "reykjarfjordur"
       ],
-      "operator": "strandferdir",
-      "color": "#6F6F6E",
+      "operatorSlug": "strandferdir",
+      "colour": "#6F6F6E",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "patreksfjordur-bildudalur",
-      "number": null,
+      "number": "",
       "title": "Patreksfjörður - Bíldudalur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Patreksfjörður",
       "end": "Bíldudalur",
-      "places": [
+      "placeSlugs": [
         "bildudalur",
         "patreksfjordur",
         "talknafjordur"
       ],
-      "operator": "westfjords-local",
-      "color": "#A88BBC",
+      "operatorSlug": "westfjords-local",
+      "colour": "#A88BBC",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
       "website": "https://vesturbyggd.is",
-      "bookingUrl": null
+      "bookingUrl": ""
     },
     {
       "slug": "patreksfjordur-bildudalur-airport",
-      "number": null,
+      "number": "",
       "title": "Patreksfjörður - Bíldudalur Airport",
-      "altName": null,
+      "alternativeName": "",
       "start": "Patreksfjörður",
       "end": "Bíldudalur Airport",
-      "places": [
+      "placeSlugs": [
         "bildudalur",
         "bildudalur-airport",
         "patreksfjordur",
         "talknafjordur"
       ],
-      "operator": "westfjords-local",
-      "color": "#A88BBC",
+      "operatorSlug": "westfjords-local",
+      "colour": "#A88BBC",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
       "website": "http://wp.publictransport.local/wp-content/uploads/2019/07/pt2019_en.pdf?_ga=2.59160493.1054685971.1578907796-1155725705.1543406667",
-      "bookingUrl": null
+      "bookingUrl": ""
     },
     {
       "slug": "patreksfjordur-brjanslaekur-isafjordur",
       "number": "62",
       "title": "62 Patreksfjörður - Brjánslækur - Ísafjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Patreksfjörður",
       "end": "Ísafjörður",
-      "places": [
+      "placeSlugs": [
         "brjanslaekur",
         "dynjandi",
         "flokalundur",
@@ -1950,61 +1950,61 @@
         "patreksfjordur",
         "thingeyri"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjanesbaer-sandgerdi",
       "number": "89",
       "title": "89 Reykjanesbær - Sandgerði",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjanesbær",
       "end": "Sandgerði",
-      "places": [
+      "placeSlugs": [
         "gardur",
         "reykjanesbaer",
         "sandgerdi"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-akureyri",
       "number": "ARA",
       "title": "IRA Reykjavík - Akureyri",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Akureyri",
-      "places": [
+      "placeSlugs": [
         "akureyri",
         "reykjavik"
       ],
-      "operator": "icelandair",
-      "color": "#1e73be",
+      "operatorSlug": "icelandair",
+      "colour": "#1e73be",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-akureyri-akureyri-reykjavik",
       "number": "57",
       "title": "57 Reykjavík - Akureyri",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Akureyri",
-      "places": [
+      "placeSlugs": [
         "akranes",
         "akureyri",
         "baula",
@@ -2020,117 +2020,117 @@
         "varmahlid",
         "vidigerdi"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-bildudalur",
       "number": "NRB",
       "title": "NRB Reykjavík - Bíldudalur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Bíldudalur",
-      "places": [
+      "placeSlugs": [
         "bildudalur-airport",
         "reykjavik"
       ],
-      "operator": "nordlandair",
-      "color": "#59c13c",
+      "operatorSlug": "nordlandair",
+      "colour": "#59c13c",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-blue-lagoon",
       "number": "BL",
       "title": "BL Reykjavík - Blue Lagoon (DBL)",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Blue Lagoon",
-      "places": [
+      "placeSlugs": [
         "blue-lagoon",
         "reykjavik"
       ],
-      "operator": "destination-blue-lagoon",
-      "color": "#1B61AA",
+      "operatorSlug": "destination-blue-lagoon",
+      "colour": "#1B61AA",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-blue-lagoon-2",
       "number": "BL",
       "title": "BL Reykjavík - Blue Lagoon (RE)",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Blue Lagoon",
-      "places": [
+      "placeSlugs": [
         "blue-lagoon",
         "reykjavik"
       ],
-      "operator": "reykjavik-excursions",
-      "color": "#1B61AA",
+      "operatorSlug": "reykjavik-excursions",
+      "colour": "#1B61AA",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/1353/1/Reykjavik_-_Blue_Lagoon_transfer"
     },
     {
       "slug": "reykjavik-egilsstadir",
       "number": "ARE",
       "title": "IRE Reykjavík - Egilsstaðir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Egilsstaðir",
-      "places": [
+      "placeSlugs": [
         "egilsstadir",
         "reykjavik"
       ],
-      "operator": "icelandair",
-      "color": "#1B61AA",
+      "operatorSlug": "icelandair",
+      "colour": "#1B61AA",
       "mode": "flight",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-gjogur",
       "number": "NRGJ",
       "title": "NRG Reykjavík - Gjögur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Gjögur",
-      "places": [
+      "placeSlugs": [
         "gjogur",
         "reykjavik"
       ],
-      "operator": "nordlandair",
-      "color": "#41bc3a",
+      "operatorSlug": "nordlandair",
+      "colour": "#41bc3a",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-hofn",
       "number": "51",
       "title": "51 Reykjavík - Höfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Höfn",
-      "places": [
+      "placeSlugs": [
         "300",
         "hella",
         "hofn",
@@ -2144,121 +2144,121 @@
         "skogar",
         "vik"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-hofn-2",
       "number": "ERH",
       "title": "ERH Reykjavík - Höfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Höfn",
-      "places": [
+      "placeSlugs": [
         "hofn",
         "hofn-airport",
         "reykjavik"
       ],
-      "operator": "eagle-air",
-      "color": "#db324b",
+      "operatorSlug": "eagle-air",
+      "colour": "#db324b",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-husavik",
       "number": "ERHU",
       "title": "ERHU Reykjavík - Húsavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Húsavík",
-      "places": [
+      "placeSlugs": [
         "husavik",
         "reykjavik"
       ],
-      "operator": "eagle-air",
-      "color": "#C20D19",
+      "operatorSlug": "eagle-air",
+      "colour": "#C20D19",
       "mode": "flight",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-isafjordur",
       "number": "ARÍ",
       "title": "IRÍ Reykjavík - Ísafjörður",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Ísafjörður",
-      "places": [
+      "placeSlugs": [
         "isafjordur",
         "isafjordur-airport",
         "reykjavik"
       ],
-      "operator": "icelandair",
-      "color": "#1B61AA",
+      "operatorSlug": "icelandair",
+      "colour": "#1B61AA",
       "mode": "flight",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-kef-airport",
       "number": "55",
       "title": "55 Reykjavík - KEF Airport",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "KEF Airport",
-      "places": [
+      "placeSlugs": [
         "grindavik-crossroads",
         "keflavik-international-airport",
         "reykjanesbaer",
         "reykjavik"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-kef-airport-flybus",
       "number": "FB",
       "title": "FB Reykjavík - KEF airport (Flybus)",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "KEF airport",
-      "places": [
+      "placeSlugs": [
         "keflavik-international-airport",
         "reykjavik"
       ],
-      "operator": "flybus",
-      "color": "#1e73be",
+      "operatorSlug": "flybus",
+      "colour": "#1e73be",
       "mode": "bus",
       "oneWay": true,
       "priority": 2,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
     },
     {
       "slug": "reykjavik-landeyjahofn",
       "number": "52",
       "title": "52 Reykjavík - Landeyjahöfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Landeyjahöfn",
-      "places": [
+      "placeSlugs": [
         "hella",
         "hveragerdi",
         "hvolsvollur",
@@ -2266,155 +2266,155 @@
         "reykjavik",
         "selfoss"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-landmannalaugar-txl",
       "number": "TXL",
       "title": "TXL Reykjavík - Landmannalaugar",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Landmannalaugar",
-      "places": [
+      "placeSlugs": [
         "reykjavik"
       ],
-      "operator": "trex",
-      "color": "#81d742",
+      "operatorSlug": "trex",
+      "colour": "#81d742",
       "mode": "bus",
       "oneWay": true,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-skogar",
       "number": "HB3",
       "title": "HB3 Reykjavík - Skógar - Hiking Pass",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Skógar",
-      "places": [
+      "placeSlugs": [
         "hella",
         "hvolsvollur",
         "reykjavik",
         "selfoss",
         "skogar"
       ],
-      "operator": "highland-bus",
-      "color": "#23a1e0",
+      "operatorSlug": "highland-bus",
+      "colour": "#23a1e0",
       "mode": "bus",
       "oneWay": false,
       "priority": 3,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Highland%20sk%C3%B3gar"
     },
     {
       "slug": "reykjavik-thorsmork-txth",
       "number": "TXÞ",
       "title": "TXÞ Reykjavík - Þórsmörk",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Þórsmörk",
-      "places": [],
-      "operator": "trex",
-      "color": "#81d742",
+      "placeSlugs": [],
+      "operatorSlug": "trex",
+      "colour": "#81d742",
       "mode": "bus",
       "oneWay": true,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-vestmannaeyjar",
       "number": "ERV",
       "title": "ERV Reykjavík - Vestmannaeyjar",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Vestmannaeyjar",
-      "places": [
+      "placeSlugs": [
         "reykjavik",
         "vestmannaeyjar"
       ],
-      "operator": "eagle-air",
-      "color": "#ce2955",
+      "operatorSlug": "eagle-air",
+      "colour": "#ce2955",
       "mode": "flight",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "reykjavik-videy",
       "number": "ERV",
       "title": "ERV Reykjavík - Viðey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Viðey",
-      "places": [
+      "placeSlugs": [
         "reykjavik",
         "videy"
       ],
-      "operator": "elding",
-      "color": "#C20D19",
+      "operatorSlug": "elding",
+      "colour": "#C20D19",
       "mode": "ferry",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "saudarkrokur-drangey",
       "number": "SD",
       "title": "Sauðárkrókur - Drangey",
-      "altName": null,
+      "alternativeName": "",
       "start": "Sauðárkrókur",
       "end": "Drangey",
-      "places": [
+      "placeSlugs": [
         "drangey",
         "saudarkrokur"
       ],
-      "operator": "saudarkrokur-drangey",
-      "color": "#000000",
+      "operatorSlug": "saudarkrokur-drangey",
+      "colour": "#000000",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "sca-hvolsvollur-thorsmork-skogar",
       "number": "SCA",
       "title": "SCA Hvolsvöllur - Þórsmörk - Skógar",
-      "altName": null,
+      "alternativeName": "",
       "start": "Hvolsvöllur",
       "end": "Þórsmörk - Skógar",
-      "places": [
+      "placeSlugs": [
         "bru",
         "skogar",
         "thorsmork"
       ],
-      "operator": "southcoast-adventure",
-      "color": "#424242",
+      "operatorSlug": "southcoast-adventure",
+      "colour": "#424242",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "selfoss-fludir-laugarvatn-selfoss",
       "number": "73",
       "title": "73 Selfoss - Flúðir - Laugarvatn - Selfoss",
-      "altName": null,
+      "alternativeName": "",
       "start": "Selfoss",
       "end": "Selfoss",
-      "places": [
+      "placeSlugs": [
         "borg",
         "brautarholt",
         "fludir",
@@ -2426,22 +2426,22 @@
         "thoroddsstadir",
         "thrastalundur"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": true,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "selfoss-fludir-selfoss",
       "number": "72",
       "title": "72 Selfoss - Flúðir - Selfoss",
-      "altName": null,
+      "alternativeName": "",
       "start": "Selfoss",
       "end": "Selfoss",
-      "places": [
+      "placeSlugs": [
         "borg",
         "brautarholt",
         "fludir",
@@ -2451,101 +2451,101 @@
         "skeida-og-thjorsardalsvegur",
         "thrastalundur"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": true,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "selfoss-stokkseyri-eyrarbakki",
       "number": "ÁS",
       "title": "ÁS Selfoss - Stokkseyri - Eyrarbakki",
-      "altName": null,
+      "alternativeName": "",
       "start": "Selfoss",
       "end": "Eyrarbakki",
-      "places": [
+      "placeSlugs": [
         "eyrarbakki",
         "sandvik",
         "selfoss",
         "stokkseyri",
         "tjarnabyggd"
       ],
-      "operator": "arborgarstraeto",
-      "color": "#e2b434",
+      "operatorSlug": "arborgarstraeto",
+      "colour": "#e2b434",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "seydisfjordur-egilsstadir",
       "number": "93",
       "title": "93 Seyðisfjörður - Egilsstaðir",
-      "altName": null,
+      "alternativeName": "",
       "start": "Seyðisfjörður",
       "end": "Egilsstaðir",
-      "places": [
+      "placeSlugs": [
         "266",
         "egilsstadir"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "seydisfjordur-torshavn-hirtshals",
       "number": "SSH",
       "title": "SSH Seyðisfjörður - Tórshavn - Hirtshals",
-      "altName": null,
+      "alternativeName": "",
       "start": "Seyðisfjörður",
       "end": "Hirtshals",
-      "places": [
+      "placeSlugs": [
         "266"
       ],
-      "operator": "smyril-line",
-      "color": "#222220",
+      "operatorSlug": "smyril-line",
+      "colour": "#222220",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "stykkisholmur-flatey-brjanslaekur",
       "number": "SSB",
       "title": "SSB Stykkishólmur - Flatey - Brjánslækur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Stykkishólmur",
       "end": "Brjánslækur",
-      "places": [
+      "placeSlugs": [
         "brjanslaekur",
         "flatey",
         "stykkisholmur"
       ],
-      "operator": "seatours",
-      "color": "#000000",
+      "operatorSlug": "seatours",
+      "colour": "#000000",
       "mode": "ferry",
       "oneWay": false,
       "priority": 3,
-      "website": null,
+      "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=181&searchParameter=stykkish%C3%B3lmur"
     },
     {
       "slug": "stykkisholmur-hellissandur",
       "number": "82",
       "title": "82 Stykkishólmur - Hellissandur",
-      "altName": null,
+      "alternativeName": "",
       "start": "Stykkishólmur",
       "end": "Hellissandur",
-      "places": [
+      "placeSlugs": [
         "grundarfjordur",
         "hellissandur",
         "olafsvik",
@@ -2553,92 +2553,92 @@
         "stykkisholmur",
         "vatnaleid"
       ],
-      "operator": "straeto",
-      "color": "#dd3333",
+      "operatorSlug": "straeto",
+      "colour": "#dd3333",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "txl-landmannalaugar-reykjavik",
       "number": "TXL",
       "title": "TXL Landmannalaugar - Reykjavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Landmannalaugar",
       "end": "Reykjavík",
-      "places": [
+      "placeSlugs": [
         "hella",
         "landmannalaugar",
         "rjupnavellir"
       ],
-      "operator": "trex",
-      "color": "#81d742",
+      "operatorSlug": "trex",
+      "colour": "#81d742",
       "mode": "bus",
       "oneWay": true,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "txth-reykjavik-thorsmork",
       "number": "TXÞ",
       "title": "TXÞ Reykjavík - Þórsmörk - Reykjavík",
-      "altName": null,
+      "alternativeName": "",
       "start": "Reykjavík",
       "end": "Þórsmörk",
-      "places": [
+      "placeSlugs": [
         "hella",
         "hvolsvollur",
         "reykjavik",
         "thorsmork"
       ],
-      "operator": "trex",
-      "color": "#81d742",
+      "operatorSlug": "trex",
+      "colour": "#81d742",
       "mode": "bus",
       "oneWay": false,
       "priority": 5,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "vestmannaeyjar-landeyjahofn",
       "number": "HVE",
       "title": "HVE Vestmannaeyjar - Landeyjahöfn",
-      "altName": null,
+      "alternativeName": "",
       "start": "Vestmannaeyjar",
       "end": "Landeyjahöfn",
-      "places": [
+      "placeSlugs": [
         "landeyjahofn",
         "vestmannaeyjar"
       ],
-      "operator": "herjolfur",
-      "color": "#6F6F6E",
+      "operatorSlug": "herjolfur",
+      "colour": "#6F6F6E",
       "mode": "ferry",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     },
     {
       "slug": "vogar-vogar-crossroads",
       "number": "87",
       "title": "87 Vogar - Vogar Crossroads",
-      "altName": null,
+      "alternativeName": "",
       "start": "Vogar",
       "end": "Vogar Crossroads",
-      "places": [
+      "placeSlugs": [
         "vogar",
         "vogar-crossroads"
       ],
-      "operator": "straeto",
-      "color": "#C20D19",
+      "operatorSlug": "straeto",
+      "colour": "#C20D19",
       "mode": "bus",
       "oneWay": false,
       "priority": 4,
-      "website": null,
-      "bookingUrl": null
+      "website": "",
+      "bookingUrl": ""
     }
   ],
   "operators": [
@@ -2649,18 +2649,18 @@
       "phone": "433 1000",
       "website": "https://www.akranes.is/thjonusta/samgongur-og-framkvaemdir/akranesstraeto",
       "logo": null,
-      "color": "#DFBC12",
+      "colour": "#DFBC12",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "arborgarstraeto",
       "title": "Árborgarstrætó",
-      "description": null,
+      "description": "",
       "phone": "4801200",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
@@ -2669,9 +2669,9 @@
       "title": "Björgvin",
       "description": "Mjóifjörður - Neskaupstaður",
       "phone": "8494790",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "passengerferries"
     },
@@ -2679,54 +2679,54 @@
       "slug": "bolungarvik-isafjordur",
       "title": "Bolungarvík - Ísafjörður",
       "description": "Bolungarvík - Ísafjörður - airport",
-      "phone": null,
-      "website": null,
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "borea",
       "title": "Borea",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#723888",
+      "colour": "#723888",
       "partner": false,
       "serviceType": "passengerferries"
     },
     {
       "slug": "brjanslaekur-patreksfjordur-latrabjarg",
       "title": "Brjánslækur - Patreksfjörður - Látrabjarg",
-      "description": null,
+      "description": "",
       "phone": "4565006",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "destination-blue-lagoon",
       "title": "Destination Blue Lagoon",
-      "description": null,
+      "description": "",
       "phone": "4208800",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#1B61AA",
+      "colour": "#1B61AA",
       "partner": false,
       "serviceType": "bltransfers"
     },
     {
       "slug": "eagle-air",
       "title": "Eagle Air",
-      "description": null,
+      "description": "",
       "phone": "5624200",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "domesticflights"
     },
@@ -2734,21 +2734,21 @@
       "slug": "elding",
       "title": "Elding",
       "description": "Reykjavík - Viðey",
-      "phone": null,
-      "website": null,
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "scheduledferries"
     },
     {
       "slug": "flybus",
       "title": "Flybus",
-      "description": null,
+      "description": "",
       "phone": "5805400",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#5EA443",
+      "colour": "#5EA443",
       "partner": true,
       "serviceType": "kefairporttransfers"
     },
@@ -2757,20 +2757,20 @@
       "title": "Gentle Giants",
       "description": "Húsavík - Flatey",
       "phone": "4641500",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "rgba(255, 255, 255, 1)",
+      "colour": "rgba(255, 255, 255, 1)",
       "partner": true,
       "serviceType": "passengerferries"
     },
     {
       "slug": "grimsey-dalvik",
       "title": "Grímsey - Dalvík",
-      "description": null,
+      "description": "",
       "phone": "8532211",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "scheduledferries"
     },
@@ -2779,9 +2779,9 @@
       "title": "Herjólfur",
       "description": "Vestmannaeyjar - Landeyjahöfn/Þorlákshöfn",
       "phone": "4812800",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#6F6F6E",
+      "colour": "#6F6F6E",
       "partner": false,
       "serviceType": "scheduledferries"
     },
@@ -2792,7 +2792,7 @@
       "phone": "580 5400",
       "website": "https://www.re.is/highland-bus/",
       "logo": null,
-      "color": "#009DE0",
+      "colour": "#009DE0",
       "partner": true,
       "serviceType": "uncategorized"
     },
@@ -2803,7 +2803,7 @@
       "phone": "8622221",
       "website": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": true,
       "serviceType": "passengerferries"
     },
@@ -2812,9 +2812,9 @@
       "title": "Hrísey - Dalvík",
       "description": "Bílaferja í Hrísey",
       "phone": "8532211",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#6F6F6E",
+      "colour": "#6F6F6E",
       "partner": false,
       "serviceType": "scheduledferries"
     },
@@ -2823,31 +2823,31 @@
       "title": "Hrísey - Sævar",
       "description": "Árskógssandur - Hrísey",
       "phone": "6955544",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "scheduledferries"
     },
     {
       "slug": "icelandair",
       "title": "Icelandair",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#1B61AA",
+      "colour": "#1B61AA",
       "partner": false,
       "serviceType": "domesticflights"
     },
     {
       "slug": "isafjordur-holmavik",
       "title": "Ísafjörður - Hólmavík",
-      "description": null,
+      "description": "",
       "phone": "4508060",
       "website": "https://wp.publictransport.local/wp-content/uploads/latest_en.pdf",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "schedpublic"
     },
@@ -2856,9 +2856,9 @@
       "title": "Malarhorn",
       "description": "Drangsnes - Grímsey",
       "phone": "4614345",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "passengerferries"
     },
@@ -2869,7 +2869,7 @@
       "phone": "867 0528",
       "website": "https://www.mulathing.is/is/thjonusta/samgongur/straeto#",
       "logo": null,
-      "color": "#956447",
+      "colour": "#956447",
       "partner": false,
       "serviceType": "schedpublic"
     },
@@ -2880,62 +2880,62 @@
       "phone": "861 1920",
       "website": "https://myvatntours.is/tours/askja-1/",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": true,
       "serviceType": "uncategorized"
     },
     {
       "slug": "nordlandair",
       "title": "Nordlandair",
-      "description": null,
+      "description": "",
       "phone": "4146910",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#5EA443",
+      "colour": "#5EA443",
       "partner": false,
       "serviceType": "domesticflights"
     },
     {
       "slug": "patreksfjordur-bildudalur",
       "title": "Patreksfjörður - Bíldudalur",
-      "description": null,
+      "description": "",
       "phone": "8574826",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "patreksfjordur-bildudalur-airport",
       "title": "Patreksfjörður - Bíldudalur airport",
-      "description": null,
+      "description": "",
       "phone": "8930809",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "patreksfjordur-isafjordur",
       "title": "Patreksfjörður - Ísafjörður",
-      "description": null,
+      "description": "",
       "phone": "4565006",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "reykjavik-excursions",
       "title": "Reykjavík Excursions",
-      "description": null,
+      "description": "",
       "phone": "5805400",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#1B61AA",
+      "colour": "#1B61AA",
       "partner": true,
       "serviceType": "bltransfers"
     },
@@ -2944,42 +2944,42 @@
       "title": "Sæfari",
       "description": "Car ferry ",
       "phone": "8532211",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "scheduledferries"
     },
     {
       "slug": "saudarkrokur-drangey",
       "title": "Sauðárkrókur - Drangey",
-      "description": null,
+      "description": "",
       "phone": "8210090",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "passengerferries"
     },
     {
       "slug": "seatours",
       "title": "Seatours",
-      "description": null,
+      "description": "",
       "phone": "4332254",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#1B61AA",
+      "colour": "#1B61AA",
       "partner": true,
       "serviceType": "scheduledferries"
     },
     {
       "slug": "smyril-line",
       "title": "Smyril Line",
-      "description": null,
+      "description": "",
       "phone": "+298 34 5900",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#222220",
+      "colour": "#222220",
       "partner": false,
       "serviceType": "scheduledferries"
     },
@@ -2987,43 +2987,43 @@
       "slug": "snaefellsbaer-straeto",
       "title": "Snæfellsbær strætó",
       "description": "Hellissandur - Rif - Ólafsvík, free bus",
-      "phone": null,
-      "website": null,
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "southcoast-adventure",
       "title": "Southcoast Adventure",
-      "description": null,
+      "description": "",
       "phone": "8673535",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#6F6F6E",
+      "colour": "#6F6F6E",
       "partner": false,
       "serviceType": "uncategorized"
     },
     {
       "slug": "straetisvagnar-isafjardar",
       "title": "Strætisvagnar Ísafjarðar",
-      "description": null,
+      "description": "",
       "phone": "8936356",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "schedpublic"
     },
     {
       "slug": "straeto",
       "title": "Strætó",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#C20D19",
+      "colour": "#C20D19",
       "partner": false,
       "serviceType": "schedpublic"
     },
@@ -3032,64 +3032,64 @@
       "title": "Strandferðir",
       "description": "Norðurfjörður - Hornstrandir",
       "phone": "8494079",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#6F6F6E",
+      "colour": "#6F6F6E",
       "partner": false,
       "serviceType": "passengerferries"
     },
     {
       "slug": "teitur",
       "title": "Teitur",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "uncategorized"
     },
     {
       "slug": "tourdesk",
       "title": "TourDesk",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "rgba(255, 255, 255, 1)",
+      "colour": "rgba(255, 255, 255, 1)",
       "partner": true,
       "serviceType": "uncategorized"
     },
     {
       "slug": "trex",
       "title": "TREX",
-      "description": null,
+      "description": "",
       "phone": "5876000",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#ACC434",
+      "colour": "#ACC434",
       "partner": false,
       "serviceType": "uncategorized"
     },
     {
       "slug": "vesturferdir-west-tours",
       "title": "Vesturferðir / West Tours",
-      "description": null,
+      "description": "",
       "phone": "4565111",
-      "website": null,
+      "website": "",
       "logo": null,
-      "color": "#DC911B",
+      "colour": "#DC911B",
       "partner": false,
       "serviceType": "passengerferries"
     },
     {
       "slug": "westfjords-local",
       "title": "Main lines in the Westfords",
-      "description": null,
-      "phone": null,
-      "website": null,
+      "description": "",
+      "phone": "",
+      "website": "",
       "logo": null,
-      "color": "#A88BBC",
+      "colour": "#A88BBC",
       "partner": false,
       "serviceType": "schedpublic"
     },
@@ -3100,7 +3100,7 @@
       "phone": "+354 456 5006",
       "website": "https://westfjordsadventures.com/",
       "logo": null,
-      "color": "#A88BBC",
+      "colour": "#A88BBC",
       "partner": true,
       "serviceType": "guided-tours"
     }
@@ -3109,92 +3109,92 @@
     {
       "slug": "uncategorized",
       "name": "Uncategorized",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 0
     },
     {
       "slug": "schedpublic",
       "name": "Scheduled Public Buses",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 1
     },
     {
       "slug": "passengerferries",
       "name": "Passenger Ferries",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 2
     },
     {
       "slug": "scheduledferries",
       "name": "Scheduled Ferries",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 3
     },
     {
       "slug": "domesticflights",
       "name": "Domestic Flights",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 4
     },
     {
       "slug": "kefairporttransfers",
       "name": "Keflavik Airport Transfers",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 5
     },
     {
       "slug": "bltransfers",
       "name": "Blue Lagoon Transfers",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 6
     },
     {
       "slug": "guided-tours",
       "name": "Guided tours",
-      "season": null,
-      "preBooking": false,
+      "season": "",
+      "prebooking": false,
       "position": 7
     }
   ],
   "regions": [
     {
       "slug": "capital-area",
-      "title": "Capital Area"
+      "name": "Capital Area"
     },
     {
       "slug": "east-iceland",
-      "title": "East Iceland"
+      "name": "East Iceland"
     },
     {
       "slug": "highlands",
-      "title": "Highlands"
+      "name": "Highlands"
     },
     {
       "slug": "north-iceland",
-      "title": "North Iceland"
+      "name": "North Iceland"
     },
     {
       "slug": "reykjanes",
-      "title": "Reykjanes"
+      "name": "Reykjanes"
     },
     {
       "slug": "south-iceland",
-      "title": "South Iceland"
+      "name": "South Iceland"
     },
     {
       "slug": "west-iceland",
-      "title": "West Iceland"
+      "name": "West Iceland"
     },
     {
       "slug": "westfjords",
-      "title": "Westfjords"
+      "name": "Westfjords"
     }
   ],
   "ads": [],
@@ -3213,10 +3213,7 @@
         "url": "https://wp.publictransport.local/wp-content/uploads/2026/05/PT2026_DE_06may2026.pdf"
       }
     ],
-    "pdfLinksTitle": "Operator map 2026",
-    "infoLink": {
-      "title": "By bike",
-      "url": "https://cyclingiceland.is/wp-content/uploads/2022/06/CI2022_Usefulinfo_ENweb_24apr2022.pdf"
-    }
+    "pdfHeading": "Operator map 2026",
+    "infoLink": "https://cyclingiceland.is/wp-content/uploads/2022/06/CI2022_Usefulinfo_ENweb_24apr2022.pdf"
   }
 }
