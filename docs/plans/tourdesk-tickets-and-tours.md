@@ -1,6 +1,6 @@
 # TourDesk tickets and tours on the map
 
-Status: draft plan, not approved. Written 2026-12-16. To be built after the phase 1 cutover, as its own spec and tickets.
+Status: approved by Arnór on 2026-12-17, built now on the branch `tourdesk`. Spec and tickets: `.scratch/tourdesk-tours/`. Where the spec differs (tours on route panels, no "Ad" label, `ticket_click`, nearest by widening rings), the spec wins.
 
 ## What the traveller gets
 
