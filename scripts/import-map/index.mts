@@ -74,7 +74,11 @@ const noWebColour = new Set<string>()
 // A segment is an open stroked line of route width (thin strokes belong to symbols).
 const isSegment = (p: PdfPath) => !!p.stroke && !p.fill && !p.closed && (p.strokeWidth ?? 0) >= 1.3
 const segments: MapSegment[] = []
-for (const p of network.filter(isSegment)) {
+network.filter(isSegment).forEach((p, i) => {
+  // A line drawn in white is invisible on the land and carries no route
+  // (Arnór, 17 Dec 2026, on segment-015 at Geysir): it stays in the background.
+  // The other segments keep their numbers.
+  if (p.stroke === '#ffffff') return
   used.add(p)
   const style: LineStyle = { kind: 'solid', colour: webColour(p.stroke!, noWebColour), width: p.strokeWidth! }
   if (p.dash) {
@@ -82,8 +86,8 @@ for (const p of network.filter(isSegment)) {
     // A dash no longer than the line is wide reads as a dot.
     style.kind = p.dash[0]! <= p.strokeWidth! ? 'dotted' : 'dashed'
   }
-  segments.push({ id: `segment-${String(segments.length + 1).padStart(3, '0')}`, geometry: p.d, style, routes: [] })
-}
+  segments.push({ id: `segment-${String(i + 1).padStart(3, '0')}`, geometry: p.d, style, routes: [] })
+})
 
 // Place marks: a white fill directly followed by its dark outline, same shape.
 const marks: { symbol: MapPlaceSymbol, box: Box }[] = []
