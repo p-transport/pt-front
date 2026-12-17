@@ -1,6 +1,6 @@
 # Analytics
 
-The site sends events to Google Analytics 4 so the site owner can see which places, routes and operators people open, what they search and filter, and which booking links, ads and PDFs they follow.
+The site sends events to Google Analytics 4 so the site owner can see which places, routes and operators people open, what they search and filter, and which booking links, ticket and tour cards, ads and PDFs they follow.
 
 ## Consent
 
@@ -37,7 +37,8 @@ Each event fires once per action.
 | `operator_select` | An operator opens: followed from the panel or the operator list, picked in search, or opened from its address (`/operator/{slug}`) | `slug`: the operator's slug |
 | `search` | A search result is picked | `slug`: the picked place's, operator's or route's slug; `kind`: `place`, `operator` or `route`; `search_term`: what was typed |
 | `filter` | A mode filter toggle is pressed | `slug`: the choice, `bus`, `ferry` or `flight`; `on`: `true` when the press turned it on |
-| `booking_click` | A "Book now" link is followed, on a route's panel or in a list of routes | `slug`: the route's slug |
+| `booking_click` | A "Book now" link is followed, on a route's panel or in a list of routes, or a "See all on TourDesk" link under a route's tickets or a place's tours | `slug`: the route's or place's slug |
+| `ticket_click` | A ticket or tour card is followed, on a route's or a place's panel | `id`: the TourDesk ticket id (`activityId-providerId`); `slug`: the route's or place's slug; `kind`: `ticket` or `tour`; `context`: `route` or `place` |
 | `ad_click` | An ad is followed | `slug`: the ad's slug; `placement`: `map` or `panel` |
 | `pdf_open` | A PDF map is opened from the navigation's PDF menu or the phone menu | `slug`: the PDF's file name without `.pdf`; `title`: the link's title |
 

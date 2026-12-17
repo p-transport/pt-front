@@ -93,7 +93,7 @@
           </template>
         </p>
         <div v-if="safeUrl(panel.bookingUrl) || safeUrl(panel.operatorWebsite)" class="route-actions">
-          <a v-if="safeUrl(panel.bookingUrl)" :href="safeUrl(panel.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
+          <a v-if="safeUrl(panel.bookingUrl) && !ticketsSeeAll" :href="safeUrl(panel.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
             Book now<span class="sr-only"> (opens in a new tab)</span>
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
@@ -103,6 +103,17 @@
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
         </div>
+        <TourCards
+          v-if="panel.hasTickets && (tours.status !== 'done' || tours.cards.tickets.length)"
+          id="panel-tickets"
+          heading="Tickets"
+          :cards="tours.cards.tickets"
+          kind="ticket"
+          context="route"
+          :slug="panel.slug"
+          :loading="tours.status !== 'done'"
+          :see-all="ticketsSeeAll"
+        />
         <p v-if="panel.hiddenByFilter" class="panel-empty">
           The filter on the map hides this route.
           <NuxtLink :to="showAll" class="panel-show-all">Show all routes</NuxtLink>
@@ -114,6 +125,15 @@
           </li>
         </ol>
         <p v-else class="panel-empty">No places listed.</p>
+        <TourCards
+          v-if="tours.cards.tours.length"
+          id="panel-tours"
+          :heading="routeToursHeading"
+          :cards="tours.cards.tours"
+          kind="tour"
+          context="route"
+          :slug="panel.slug"
+        />
       </template>
 
       <template v-if="panel.kind === 'place' || panel.kind === 'operator' || panel.kind === 'stretch'">
@@ -175,7 +195,17 @@
           {{ ' ' }}<NuxtLink :to="showAll" class="panel-show-all">Show all routes</NuxtLink>
         </p>
 
-        <a v-if="panel.kind === 'place' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
+        <TourCards
+          v-if="panel.kind === 'place' && tours.cards.tours.length"
+          id="panel-tours"
+          :heading="`Tours around ${panel.title}`"
+          :cards="tours.cards.tours"
+          kind="tour"
+          context="place"
+          :slug="panel.slug"
+          :see-all="safeUrl(panel.toursUrl)"
+        />
+        <a v-else-if="panel.kind === 'place' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
           Find tours around {{ panel.title }}<span class="sr-only"> (opens in a new tab)</span>
           <ExternalLink :size="16" aria-hidden="true" />
         </a>
@@ -215,7 +245,10 @@ import type { RouteMode } from '~~/shared/types/dataset'
 import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
 import { safeUrl } from '~~/shared/utils/safe-url'
+import { onTourDesk } from '~~/shared/utils/tour-cards'
 import AdSlot from '~/components/AdSlot.vue'
+import TourCards from '~/components/TourCards.vue'
+import { useTours } from '~/composables/useTours'
 
 const props = defineProps<{ panel: Panel }>()
 const emit = defineEmits<{ close: [] }>()
@@ -266,6 +299,27 @@ function hiddenMore(panel: Extract<Panel, { kind: 'place' | 'operator' | 'stretc
 
 // The same selection with the filter off.
 const showAll = computed(() => ({ path: route.path, query: { ...route.query, modes: undefined } }))
+
+// Ticket and tour cards for the open route or place, added in the browser.
+const tours = useTours(computed(() =>
+  props.panel.kind === 'route' || props.panel.kind === 'place' ? { kind: props.panel.kind, slug: props.panel.slug } : null))
+
+/**
+ * With tickets showing, a booking link on TourDesk moves under them as "See
+ * all on TourDesk"; a booking link to another site stays "Book now".
+ */
+const ticketsSeeAll = computed(() => {
+  if (props.panel.kind !== 'route' || !tours.value.cards.tickets.length) return null
+  const url = safeUrl(props.panel.bookingUrl)
+  return url && onTourDesk(url) ? url : null
+})
+
+const routeToursHeading = computed(() => {
+  if (props.panel.kind !== 'route') return ''
+  const first = props.panel.places[0]?.title ?? props.panel.start
+  const last = props.panel.places.at(-1)?.title ?? props.panel.end
+  return first === last ? `Tours near ${first}` : `Tours near ${first} and ${last}`
+})
 
 const routeCount = (n: number) => n === 0 ? 'No routes' : n === 1 ? '1 route' : `${n} routes`
 

@@ -14,6 +14,7 @@ export type AnalyticsEvent =
   | 'search'
   | 'filter'
   | 'booking_click'
+  | 'ticket_click'
   | 'ad_click'
   | 'pdf_open'
 
