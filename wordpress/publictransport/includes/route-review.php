@@ -31,6 +31,11 @@ const PT_REVIEW_ROUTE_PLACES = [
 	// The buses to Egilsstaðir Airport come from Seyðisfjörður (93) and Fellabær.
 	'seydisfjordur-egilsstadir'             => [ [ '266', 'egilsstadir' ], [ '266', 'egilsstadir', 'egilsstadir-airport' ] ],
 	'egilsstadir-fellabaer'                 => [ [ 'egilsstadir', 'fellabaer' ], [ 'egilsstadir', 'egilsstadir-airport', 'fellabaer' ] ],
+	// 91 is drawn from the airport, badge there, through Egilsstaðir (Arnór, 17 Dec 2026).
+	'91-egilsstadir-neskaupstadur'          => [
+		[ 'egilsstadir', 'reydarfjordur', 'eskifjordur', 'neskaupstadur' ],
+		[ 'egilsstadir-airport', 'egilsstadir', 'reydarfjordur', 'eskifjordur', 'neskaupstadur' ],
+	],
 	// 57 runs past Akranes, which route 50 serves; 79 leaves 56's line before Laugar.
 	'reykjavik-akureyri-akureyri-reykjavik' => [
 		[ 'reykjavik', 'vallargrundkjalarnes', 'akranes', 'melahverfi', 'borgarnes', 'bifrost', 'baula', 'stadarskali', 'hvammstangavegur-crossroads', 'vidigerdi', 'blonduos-2', 'varmahlid', 'saudarkrokur', 'akureyri' ],

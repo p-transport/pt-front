@@ -1,5 +1,5 @@
 {
-  "version": "3639db39f933",
+  "version": "734df40039bc",
   "places": [
     {
       "slug": "265",
@@ -1072,6 +1072,7 @@
       "start": "Egilsstaðir",
       "end": "Neskaupstaður",
       "placeSlugs": [
+        "egilsstadir-airport",
         "egilsstadir",
         "reydarfjordur",
         "eskifjordur",

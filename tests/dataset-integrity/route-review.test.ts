@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import type { Dataset } from '../../shared/types/dataset'
 import type { MapDocument } from '../../shared/types/map-document'
+import { mapLines } from '../../shared/utils/selection'
 
 // Arnór's route review of 17 Dec 2026, held against the real map document and
 // the saved dataset.
@@ -31,6 +32,10 @@ describe('the route review', () => {
     expect(placesOf('egilsstadir-fellabaer')).toEqual(['egilsstadir', 'egilsstadir-airport', 'fellabaer'])
   })
 
+  it('starts route 91 at Egilsstaðir Airport, where its badge is drawn', () => {
+    expect(placesOf('91-egilsstadir-neskaupstadur')).toEqual(['egilsstadir-airport', 'egilsstadir', 'reydarfjordur', 'eskifjordur', 'neskaupstadur'])
+  })
+
   it('draws Akureyri Airport and Egilsstaðir Airport as places of their own, with the marks below Akureyri and above Fellabær', () => {
     expect(marksOf('akureyri-airport')).toEqual([{ x: 894.33, y: 432.82 }, { x: 899.09, y: 432.82 }])
     expect(marksOf('akureyri')).toEqual([{ x: 899.08, y: 413.44 }])
@@ -50,5 +55,10 @@ describe('the route review', () => {
 
   it('has no line drawn in white, which carries no route (segment-015)', () => {
     expect(map.segments.filter(s => s.style.colour === '#ffffff').map(s => s.id)).toEqual([])
+  })
+
+  it('keeps segment-118, Akureyri to its airport, drawn but not selectable, as it carries no route', () => {
+    expect(map.segments.find(s => s.id === 'segment-118')?.routes).toEqual([])
+    expect(mapLines(map).filter(l => l.segments.includes('segment-118'))).toEqual([])
   })
 })
