@@ -1,6 +1,6 @@
 # 07: Checks and docs
 
-Status: claimed
+Status: done
 
 ## Parent
 
@@ -16,7 +16,7 @@ The cards are checked by hand the way travellers will use them, and the docs des
 - [x] Route and place panels checked at 320, 390, 840 and 1290 px, by keyboard, at simulated 200% zoom, with TourDesk unreachable (key removed) and with photos not yet copied
 - [x] `CLAUDE.md`, `CONTEXT.md` (ticket, tour, pick) and `docs/agents/commands.md` updated; the plan marked built
 - [x] Phase 1 ticket 18 notes that production needs `PT_TOURDESK_API_KEY` in `wp-config.php`, the migration and the photo folder
-- [ ] Code review and interface review run; findings fixed or listed
+- [x] Code review and interface review run; findings fixed or listed
 
 ## Blocked by
 
@@ -57,3 +57,4 @@ All in 077e688 unless noted. `npm test` 114 passed, `npm run typecheck` clean, `
 9. **Fixed.** The photo queue is changed under a row lock (`INSERT IGNORE`, as WordPress's upgrader does; stale after 30 s; gives up after about a second), checked with a temporary PHP file, since deleted. `error_log` lines for a failed search (error or HTTP code only) and an unsaved photo (file name only); `pt_tours_photo_dir()` and `PT_TOURS_ID_PATTERN`.
 10. **Not a fault on our side; nothing changed.** `askja-2` is at the caldera (65.03044, -16.74689), which is right. `354839-1` sets its own location to 64.7843, -17.209108, "Vatnajökull National Park": a generic point on the glacier about 35 km south of Askja, though the tour runs at Jökulsárlón. TourDesk's geosearch matches that stored location, so the 10 and 30 km rings find nothing and the 60 km ring finds this tour. Fix: picks for Askja, or ask the seller to correct the location.
 11. **Fixed.** Ticket 03's comment says 28 places, the count in `tourdesk-picks.json`.
+- Reviews (standards, spec, interface) run 2026-12-17; findings fixed in 077e688 (see "Review fixes"). Verified on the branch: npm test 114 passed, typecheck 0, generate 0 (integrity: 1 known fault), no dev pages in output, key in no repo or output file, no TourBooking call. Open for Arnór: the six broken booking links, TourDesk title casing and seller names, Reykjavík domestic airport and Askja have no picks, Stykkishólmur "See all" lists 4 of 6 tickets.
