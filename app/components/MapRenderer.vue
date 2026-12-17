@@ -97,7 +97,7 @@
     </g>
     <g v-for="(b, i) in document.routeBadges" :key="`badge-${i}`" data-kind="badge" :data-index="i" :data-highlight="highlightOf(routeSet, b.route)" :data-filtered="filteredOf(dimmedRouteSet, b.route)">
       <rect :x="b.position.x - b.width / 2" :y="b.position.y - b.height / 2" :width="b.width" :height="b.height" :fill="b.colour" />
-      <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" fill="#ffffff" :style="fontStyle(badgeStyle)" font-size="10.76">{{ b.text }}</text>
+      <text :x="b.position.x" :y="b.position.y + 3.8" text-anchor="middle" :fill="badgeTextColour(b.colour)" :style="fontStyle(badgeStyle)" font-size="10.76">{{ b.text }}</text>
     </g>
     <g v-for="(n, i) in document.notes" :key="`note-${i}`" data-kind="note" :data-index="i">
       <rect v-if="n.box" :x="n.box.x + (n.offset?.x ?? 0)" :y="n.box.y + (n.offset?.y ?? 0)" :width="n.box.width" :height="n.box.height" :fill="n.box.colour" />
@@ -156,6 +156,7 @@ export interface MapActivation {
 import { computed, ref } from 'vue'
 import type { MapBox, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbol, MapTextLine, Point, TextStyle } from '~~/shared/types/map-document'
 import { MAP_FONT_STAND_INS, standInFor } from '~~/shared/utils/map-fonts'
+import { badgeTextColour } from '~~/shared/utils/badge-contrast'
 
 const props = defineProps<{
   document: MapDocument
@@ -280,6 +281,7 @@ const filteredOf = (set: Set<string>, key: string) => (set.has(key) ? 'off' : un
 const marksOf = (p: MapPlace): MapPlaceSymbol[] => [...(p.symbol ? [p.symbol] : []), ...(p.marks ?? [])]
 const linesOf = (t: MapLabel | MapNote): MapTextLine[] => t.lines ?? [{ text: t.text, position: t.position }]
 
+// Badge text is white or near-black, whichever passes on the badge colour.
 const badgeStyle: TextStyle = { font: 'Myriad Pro', size: 10.76, weight: '700', italic: false, colour: '#ffffff' }
 
 // Each source cut is drawn in its open stand-in (shared/utils/map-fonts.ts).

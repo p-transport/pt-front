@@ -6,9 +6,10 @@
 // Reads the network layer, the English text layer and the background layers;
 // skips the unused routes and the German and Icelandic text layers. Matches
 // each place label to a place in the dataset by its text and prints the
-// labels it could not match. It keeps the tagging (routes on segments, badges
-// and symbols, and place matches) and the hand-moved labels of the map
-// document it replaces. It stops on a font cut with no open stand-in. The output
+// labels it could not match. Lines and badges take the web map's colours
+// (web-colours.mts); it prints any drawing colour the table lacks. It keeps
+// the tagging (routes on segments, badges and symbols, and place matches) and
+// the hand-moved labels of the map document it replaces. It stops on a font cut with no open stand-in. The output
 // depends only on the inputs.
 
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
@@ -18,6 +19,7 @@ import type { LineStyle, MapDocument, MapLabel, MapNote, MapPlace, MapPlaceSymbo
 import type { Dataset } from '../../shared/types/dataset.ts'
 import { sourceCutOf, standInFor } from '../../shared/utils/map-fonts.ts'
 import { readPdfPage, type PdfPath, type PdfTextRun } from './read-pdf.mts'
+import { webColour } from './web-colours.mts'
 
 const root = resolve(import.meta.dirname, '../..')
 const { values: args } = parseArgs({
@@ -66,13 +68,15 @@ const inside = (x: number, y: number, b: Box) => x >= b[0] && x <= b[2] && y >= 
 
 const network = page.paths.filter(p => p.layer === networkId)
 const used = new Set<PdfPath>()
+// Line and badge colours not in the web colour table (web-colours.mts).
+const noWebColour = new Set<string>()
 
 // A segment is an open stroked line of route width (thin strokes belong to symbols).
 const isSegment = (p: PdfPath) => !!p.stroke && !p.fill && !p.closed && (p.strokeWidth ?? 0) >= 1.3
 const segments: MapSegment[] = []
 for (const p of network.filter(isSegment)) {
   used.add(p)
-  const style: LineStyle = { kind: 'solid', colour: p.stroke!, width: p.strokeWidth! }
+  const style: LineStyle = { kind: 'solid', colour: webColour(p.stroke!, noWebColour), width: p.strokeWidth! }
   if (p.dash) {
     style.dash = p.dash
     // A dash no longer than the line is wide reads as a dot.
@@ -113,7 +117,7 @@ for (const p of network.filter(isRect)) {
   const [x, y] = centre(p.bbox)
   inner.sort((a, b) => a.x - b.x)
   const text = inner.map((t, k) => (k && t.x - inner[k - 1]!.endX > 0.12 * t.size ? ' ' : '') + t.text).join('')
-  routeBadges.push({ route: '', text, position: { x, y }, width: r2(w), height: r2(h), colour: p.fill! })
+  routeBadges.push({ route: '', text, position: { x, y }, width: r2(w), height: r2(h), colour: webColour(p.fill!, noWebColour) })
 }
 
 // Symbols: the remaining artwork, grouped by touching shapes.
@@ -576,6 +580,8 @@ if (previous) {
   console.log(`${lost.length} tagged items not found in the new drawing:`)
   console.log(lost.join('\n') || '  none')
 }
+console.log(`\n${noWebColour.size} line and badge colours with no web colour in scripts/import-map/web-colours.mts (kept as drawn):`)
+console.log([...noWebColour].sort().map(c => `  ${c}`).join('\n') || '  none')
 console.log(`\n${unmatched.length} place labels not matched to the dataset:`)
 console.log(unmatched.join('\n') || '  none')
 console.log(`\n${unplaced.length} dataset places with no matched label on the map:`)

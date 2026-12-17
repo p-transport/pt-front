@@ -22,6 +22,15 @@ describe('badge text on an operator colour', () => {
     expect(badgeTextColour('#808080')).toBe(nearBlack)
   })
 
+  it('gives the map\'s badges the text that passes on each web map colour', () => {
+    // Worked out by hand from WCAG 2.2's formula.
+    expect(badgeTextColour('#c10d19')).toBe(white) // Strætó red: 6.29:1 white, 3.00:1 near-black
+    expect(badgeTextColour('#e4ab33')).toBe(nearBlack) // orange: 2.06:1 white, 9.15:1 near-black
+    expect(badgeTextColour('#abc335')).toBe(nearBlack) // green: 1.98:1 white, 9.52:1 near-black
+    expect(badgeTextColour('#5c98d2')).toBe(nearBlack) // Highland blue: 3.05:1 white, 6.18:1 near-black
+    expect(badgeTextColour('#222220')).toBe(white) // black: 15.94:1 white
+  })
+
   it('reads the colour forms the dataset uses: short hex, lower case and rgba', () => {
     expect(badgeTextColour('#fff')).toBe(nearBlack)
     expect(badgeTextColour('#c20d19')).toBe(white)
