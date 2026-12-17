@@ -8,7 +8,8 @@ Nothing is loaded and nothing is sent until the traveller accepts analytics cook
 
 - Before a choice, and after "Reject non-essential", the Google Analytics script is not loaded and no event is sent.
 - "Accept all" stores `cookie_consent=accepted` in local storage and loads the script, which sends the page view. A returning traveller who accepted earlier is measured from page load.
-- Resetting the preference on `/cookies` withdraws consent: no further events are sent.
+- Resetting the preference on `/cookies`, or rejecting after accepting, withdraws consent at once: the plugin sets `window['ga-disable-{ID}']`, updates consent to `analytics_storage: 'denied'`, deletes the `_ga`, `_ga_*` and `_gid` cookies and sends nothing more. After a reset the banner shows again without a reload.
+- The key and its values live in `app/composables/useConsent.ts`, shared by the plugin, the banner and the cookie page.
 
 ## Measurement ID
 

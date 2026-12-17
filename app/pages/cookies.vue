@@ -34,7 +34,7 @@
                 <tr>
                   <td><code>cookie_consent</code></td>
                   <td><span class="badge badge-essential">Essential</span></td>
-                  <td>Stores your cookie preference (accepted / rejected) so we don't ask again.</td>
+                  <td>Stores your cookie preference (accepted / rejected) so we don’t ask again.</td>
                   <td>Until you clear it or change your choice</td>
                 </tr>
                 <tr>
@@ -79,13 +79,13 @@
           </p>
           <address class="body-text cookies-address">
             <strong>Hjólafærni á Íslandi</strong><br>
-            <a href="https://www.hjolafaerni.is" target="_blank" class="text-link">www.hjolafaerni.is</a><br>
+            <a href="https://www.hjolafaerni.is" target="_blank" rel="noopener" class="text-link">www.hjolafaerni.is<span class="sr-only"> (opens in a new tab)</span></a><br>
             Email: <a href="mailto:info@hjolafaerni.is" class="text-link">info@hjolafaerni.is</a>
           </address>
           <p class="body-text">
             Google Analytics data is processed by Google Ireland Limited under
             the EU–US Data Privacy Framework. For more information see
-            <a href="https://policies.google.com/privacy" target="_blank" class="text-link">Google's privacy policy</a>.
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" class="text-link">Google’s privacy policy<span class="sr-only"> (opens in a new tab)</span></a>.
           </p>
         </section>
 
@@ -99,7 +99,7 @@
           <ul class="rights-list">
             <li><strong>Access</strong> — request a copy of the data we hold about you.</li>
             <li><strong>Rectification</strong> — request correction of inaccurate data.</li>
-            <li><strong>Erasure</strong> — request deletion of your data ("right to be forgotten").</li>
+            <li><strong>Erasure</strong> — request deletion of your data (“right to be forgotten”).</li>
             <li><strong>Restriction</strong> — request that we limit how we process your data.</li>
             <li><strong>Portability</strong> — receive your data in a structured, machine-readable format.</li>
             <li><strong>Objection</strong> — object to processing based on legitimate interest.</li>
@@ -109,7 +109,7 @@
             To exercise any of these rights, contact us at
             <a href="mailto:info@hjolafaerni.is" class="text-link">info@hjolafaerni.is</a>.
             You also have the right to lodge a complaint with the
-            <a href="https://www.personuvernd.is" target="_blank" class="text-link">Icelandic Data Protection Authority (Persónuvernd)</a>.
+            <a href="https://www.personuvernd.is" target="_blank" rel="noopener" class="text-link">Icelandic Data Protection Authority (Persónuvernd)<span class="sr-only"> (opens in a new tab)</span></a>.
           </p>
         </section>
 
@@ -117,15 +117,14 @@
         <section class="cookies-section">
           <h2 class="section-heading">Change your cookie preference</h2>
           <p class="body-text">
-            You can withdraw or change your consent at any time by clicking the button below.
-            Your choice will be reset and the consent banner will reappear on your next page load.
+            You can withdraw or change your consent at any time by selecting the button below.
+            Analytics stops at once, its cookies are deleted and the consent banner asks you again.
           </p>
           <button class="btn-reset" @click="resetConsent">
             Reset cookie preference
           </button>
-          <p v-if="resetDone" class="cookies-reset-done" role="status">
-            Preference cleared. Reload the page to see the consent banner again.
-          </p>
+          <!-- In the page from the start, so the change of text is announced. -->
+          <p class="cookies-reset-done" role="status">{{ resetDone ? 'Preference cleared. Choose again in the cookie banner.' : '' }}</p>
         </section>
 
         <!-- 6. Contact -->
@@ -141,8 +140,9 @@
   </div>
 </template>
 
-<script setup>
+<script setup lang="ts">
 import { ref } from 'vue'
+import { storeConsent, useConsentBanner } from '~/composables/useConsent'
 
 const resetDone = ref(false)
 
@@ -151,8 +151,11 @@ useSeoMeta({
   description: 'How PublicTransport.is uses cookies and browser storage, and how to change your choice.',
 })
 
+const bannerVisible = useConsentBanner()
+
 function resetConsent() {
-  localStorage.removeItem('cookie_consent')
+  storeConsent(null)
+  bannerVisible.value = true
   resetDone.value = true
 }
 </script>
@@ -211,8 +214,10 @@ function resetConsent() {
   overflow-wrap: anywhere;
 }
 
-.text-link:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .text-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 /* Cookie table: scrolls sideways inside its own box on narrow screens */
@@ -314,8 +319,10 @@ code {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.btn-reset:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .btn-reset:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .cookies-reset-done {

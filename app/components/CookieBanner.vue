@@ -29,42 +29,30 @@
   </Teleport>
 </template>
 
-<script>
+<script setup lang="ts">
 import { ref, onMounted } from 'vue'
 import { Cookie } from '@lucide/vue'
+import { CONSENT_ACCEPTED, CONSENT_REJECTED, storeConsent, storedConsent, useConsentBanner } from '~/composables/useConsent'
 
-const STORAGE_KEY = 'cookie_consent'
+// Shared, so the cookie page can bring the banner back when the choice is cleared.
+const visible = useConsentBanner()
+const settled = ref(false) // true once a choice has been stored
 
-export default {
-  name: 'CookieBanner',
-  components: { Cookie },
-  setup() {
-    const visible = ref(false)
-    const settled = ref(false) // true once a choice has been stored
+onMounted(() => {
+  if (storedConsent()) settled.value = true
+  else visible.value = true
+})
 
-    onMounted(() => {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        visible.value = true
-      } else {
-        settled.value = true
-      }
-    })
+function accept() {
+  storeConsent(CONSENT_ACCEPTED)
+  visible.value = false
+  settled.value = true
+}
 
-    function accept() {
-      localStorage.setItem(STORAGE_KEY, 'accepted')
-      visible.value = false
-      settled.value = true
-      window.dispatchEvent(new Event('cookie-consent-accepted'))
-    }
-
-    function reject() {
-      localStorage.setItem(STORAGE_KEY, 'rejected')
-      visible.value = false
-      settled.value = true
-    }
-
-    return { visible, settled, accept, reject }
-  }
+function reject() {
+  storeConsent(CONSENT_REJECTED)
+  visible.value = false
+  settled.value = true
 }
 </script>
 
@@ -111,8 +99,10 @@ export default {
   white-space: nowrap;
 }
 
-.cookie-link:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .cookie-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .cookie-actions {
@@ -141,8 +131,10 @@ export default {
   border: 1px solid var(--color-border-strong);
 }
 
-.btn-reject:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .btn-reject:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .btn-accept {
@@ -151,8 +143,10 @@ export default {
   border: 1px solid var(--color-action);
 }
 
-.btn-accept:hover {
-  background: var(--color-action-hover);
+@media (hover: hover) {
+  .btn-accept:hover {
+    background: var(--color-action-hover);
+  }
 }
 
 /* Persistent cookie settings button */
@@ -173,9 +167,11 @@ export default {
   transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 
-.cookie-settings-btn:hover {
-  color: var(--color-text);
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .cookie-settings-btn:hover {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
+  }
 }
 
 /* Slides up a few pixels and fades; under reduced motion it only fades */
