@@ -87,9 +87,12 @@ Ways to use it, smallest first:
 
 Recommended: 1, with 2 as an override (a place with hand-picked tours shows those instead of the nearest). Together they put tours where a traveller is already looking at a place, and need no new page. 3 and 4 wait until the cards have shown whether people tap them.
 
+Decided for option 1 (Arnór, 2026-12-17): if it is built, an agent finds the latitude and longitude of each place.
+
+How that would run: the agent looks each of the 158 places up by name and region in open map data (OpenStreetMap, checked against the National Land Survey's place names where two places share a name), and writes the result to a file with its source and a confidence mark. Bus stops that are crossroads or farms rather than towns get the stop's own position, not the nearest town's. Arnór checks the uncertain ones on a dev page that shows every point on a real map, and a migration then saves the coordinates to the places in WordPress.
+
 Open for this part:
 
-- Where the coordinates come from and who checks them.
 - How tours are ordered when many are near (Akureyri has 149): TourDesk's order, price, or hand-picked first.
 - Whether tours and a route's tickets may show in the same panel, and which comes first.
 - Whether a place's tours count as ads for the "Ad" label and the consent rules.
