@@ -209,6 +209,7 @@ function pt_dataset_build(): array {
 			'priority'        => is_numeric( $priority ) ? (int) $priority : 4,
 			'website'         => pt_dataset_url( get_field( 'route_url', $route->ID ) ) ?? '',
 			'bookingUrl'      => pt_dataset_url( get_field( 'sales_url', $route->ID ) ) ?? '',
+			'hasTickets'      => (bool) pt_tours_ids( get_field( 'ticket_ids', $route->ID, false ) ),
 		];
 	}
 

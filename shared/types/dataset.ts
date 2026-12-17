@@ -31,6 +31,8 @@ export interface DatasetRoute {
   priority: number
   website: string
   bookingUrl: string
+  /** Whether the route has TourDesk ticket ids, so the panel can reserve room for its tickets. */
+  hasTickets: boolean
 }
 
 export interface DatasetOperator {

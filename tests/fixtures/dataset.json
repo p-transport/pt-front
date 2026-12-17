@@ -1,5 +1,5 @@
 {
-  "version": "af6381601056",
+  "version": "a3a121a93a43",
   "places": [
     {
       "slug": "265",
@@ -983,7 +983,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "51-reykjavik-selfoss",
@@ -1003,7 +1004,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "63-borgarnes-varmarlandsskoli",
@@ -1023,7 +1025,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "64-borgarnes-kleppjarnsreykir",
@@ -1043,7 +1046,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "65-borgarnes-budardalur",
@@ -1062,7 +1066,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "91-egilsstadir-neskaupstadur",
@@ -1084,7 +1089,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "92-faskrudsfjordur-breiddalsvik",
@@ -1104,7 +1110,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "96-neskaupstadur-faskrudsfjordur",
@@ -1125,7 +1132,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-egilsstadir",
@@ -1155,7 +1163,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-grimsey",
@@ -1174,7 +1183,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-husavik",
@@ -1198,7 +1208,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-siglufjordur",
@@ -1221,7 +1232,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-thorshofn",
@@ -1240,7 +1252,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "akureyri-vopnafjordur",
@@ -1259,7 +1272,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "arskogssandur-hrisey",
@@ -1278,7 +1292,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "blafjoll",
@@ -1297,7 +1312,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "blonduos-skagastrond",
@@ -1316,7 +1332,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "bolungarvik-hornstrandir",
@@ -1336,7 +1353,8 @@
       "oneWay": false,
       "priority": 3,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir"
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=11201&vendors=Hornstrandaferdir",
+      "hasTickets": false
     },
     {
       "slug": "bolungarvik-isafjordur",
@@ -1357,7 +1375,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "borgarfjordur-egilsstadir",
@@ -1376,7 +1395,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "borgarnes-holmavik",
@@ -1400,7 +1420,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "borgarnes-reykholt-borgarnes",
@@ -1422,7 +1443,8 @@
       "oneWay": true,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "borgarnes-stykkisholmur-stykkisholmur-borgarnes",
@@ -1443,7 +1465,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "brjanslaekur-patreksfjordur-latrabjarg",
@@ -1463,7 +1486,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "dalvik-grimsey",
@@ -1482,7 +1506,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "dalvik-hrisey",
@@ -1501,7 +1526,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "djupivogur-hofn",
@@ -1522,7 +1548,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "egilsstadir-fellabaer",
@@ -1542,7 +1569,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "grindavik-grindavik-crossroads",
@@ -1561,7 +1589,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "hb1-reykjavik-thorsmork",
@@ -1582,7 +1611,8 @@
       "oneWay": false,
       "priority": 3,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Hvolsv%C3%B6llur%20+%20%C3%9E%C3%B3rsm%C3%B6rk%20+%20Highland%20bus"
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Hvolsv%C3%B6llur%20+%20%C3%9E%C3%B3rsm%C3%B6rk%20+%20Highland%20bus",
+      "hasTickets": false
     },
     {
       "slug": "hellissandur-rif-olafsvik",
@@ -1602,7 +1632,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "husavik-flatey-skjalfandi",
@@ -1621,7 +1652,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=15&vendors=Gentle%20Giants"
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=15&vendors=Gentle%20Giants",
+      "hasTickets": false
     },
     {
       "slug": "hveragerdi-thorlakshofn",
@@ -1640,7 +1672,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "iceland-on-your-own-hiking-pass",
@@ -1663,7 +1696,8 @@
       "oneWay": false,
       "priority": 3,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542"
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542",
+      "hasTickets": false
     },
     {
       "slug": "isafjordur-hornstrandir",
@@ -1682,7 +1716,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "isafjordur-hornstrandir-2",
@@ -1701,7 +1736,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "isafjordur-sudureyri-thingeyri",
@@ -1722,7 +1758,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "isafjordur-vigur",
@@ -1741,7 +1778,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "kef-airport-blue-lagoon",
@@ -1760,7 +1798,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "kef-airport-blue-lagoon-2",
@@ -1779,7 +1818,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/3190/1/Airport_-_Blue_Lagoon_transfer"
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/3190/1/Airport_-_Blue_Lagoon_transfer",
+      "hasTickets": false
     },
     {
       "slug": "kef-airport-reykjavik",
@@ -1798,7 +1838,8 @@
       "oneWay": false,
       "priority": 2,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22"
+      "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22",
+      "hasTickets": false
     },
     {
       "slug": "mn-mjoifjordur-neskaupstadur",
@@ -1817,7 +1858,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "myvatn-herdubreidarlindir-askja",
@@ -1837,7 +1879,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/25007/1/Askja_classic"
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/25007/1/Askja_classic",
+      "hasTickets": false
     },
     {
       "slug": "nordurfjordur-hornvik",
@@ -1858,7 +1901,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "patreksfjordur-bildudalur",
@@ -1878,7 +1922,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "https://vesturbyggd.is",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "patreksfjordur-bildudalur-airport",
@@ -1899,7 +1944,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "http://wp.publictransport.local/wp-content/uploads/2019/07/pt2019_en.pdf?_ga=2.59160493.1054685971.1578907796-1155725705.1543406667",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "patreksfjordur-brjanslaekur-isafjordur",
@@ -1922,7 +1968,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjanesbaer-sandgerdi",
@@ -1942,7 +1989,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-akureyri",
@@ -1961,7 +2009,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-akureyri-akureyri-reykjavik",
@@ -1991,7 +2040,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-bildudalur",
@@ -2010,7 +2060,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-blue-lagoon",
@@ -2029,7 +2080,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-blue-lagoon-2",
@@ -2048,7 +2100,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/1353/1/Reykjavik_-_Blue_Lagoon_transfer"
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/1353/1/Reykjavik_-_Blue_Lagoon_transfer",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-egilsstadir",
@@ -2067,7 +2120,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-gjogur",
@@ -2086,7 +2140,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-hofn",
@@ -2115,7 +2170,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-hofn-2",
@@ -2134,7 +2190,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-husavik",
@@ -2153,7 +2210,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-isafjordur",
@@ -2172,7 +2230,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-kef-airport",
@@ -2193,7 +2252,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-landeyjahofn",
@@ -2216,7 +2276,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-landmannalaugar-txl",
@@ -2237,7 +2298,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-skogar",
@@ -2259,7 +2321,8 @@
       "oneWay": false,
       "priority": 3,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Highland%20sk%C3%B3gar"
+      "bookingUrl": "https://publictransport.tourdesk.is/en/Tour?vendor=10542&searchParameter=Highland%20sk%C3%B3gar",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-vestmannaeyjar",
@@ -2278,7 +2341,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "reykjavik-videy",
@@ -2297,7 +2361,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "saudarkrokur-drangey",
@@ -2316,7 +2381,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "sca-hvolsvollur-thorsmork-skogar",
@@ -2337,7 +2403,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "selfoss-fludir-laugarvatn-selfoss",
@@ -2361,7 +2428,8 @@
       "oneWay": true,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "selfoss-fludir-selfoss",
@@ -2384,7 +2452,8 @@
       "oneWay": true,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "selfoss-stokkseyri-eyrarbakki",
@@ -2406,7 +2475,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "seydisfjordur-egilsstadir",
@@ -2426,7 +2496,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "seydisfjordur-torshavn-hirtshals",
@@ -2444,7 +2515,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "stykkisholmur-flatey-brjanslaekur",
@@ -2464,7 +2536,8 @@
       "oneWay": false,
       "priority": 3,
       "website": "",
-      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=181&searchParameter=stykkish%C3%B3lmur"
+      "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=181&searchParameter=stykkish%C3%B3lmur",
+      "hasTickets": false
     },
     {
       "slug": "stykkisholmur-hellissandur",
@@ -2487,7 +2560,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "txth-reykjavik-thorsmork",
@@ -2508,7 +2582,8 @@
       "oneWay": false,
       "priority": 5,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "vestmannaeyjar-landeyjahofn",
@@ -2527,7 +2602,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     },
     {
       "slug": "vogar-vogar-crossroads",
@@ -2546,7 +2622,8 @@
       "oneWay": false,
       "priority": 4,
       "website": "",
-      "bookingUrl": ""
+      "bookingUrl": "",
+      "hasTickets": false
     }
   ],
   "operators": [

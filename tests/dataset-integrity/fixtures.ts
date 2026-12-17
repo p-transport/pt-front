@@ -30,7 +30,7 @@ export function cleanFixture(): { map: MapDocument; dataset: Dataset } {
       {
         slug: 'r1', number: '1', title: 'A to B', alternativeName: '', start: 'A', end: 'B',
         placeSlugs: ['a', 'b'], operatorSlug: 'op', colour: '#f00', mode: 'bus', oneWay: false,
-        priority: 1, website: '', bookingUrl: '',
+        priority: 1, website: '', bookingUrl: '', hasTickets: false,
       },
     ],
     operators: [

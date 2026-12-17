@@ -26,6 +26,7 @@ const route = (r: Partial<DatasetRoute> & Pick<DatasetRoute, 'slug' | 'number' |
   priority: 5,
   website: '',
   bookingUrl: '',
+  hasTickets: false,
   ...r,
 })
 
