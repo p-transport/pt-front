@@ -17,6 +17,8 @@ Out of scope for this plan: choosing dates or passengers on our site, availabili
 - An agent proposes the picks and finds the place coordinates; Arnór checks them (decided 2026-12-17).
 - The WordPress plugin holds the API key and calls TourDesk. The static site never sees the key.
 - Built after cutover.
+- Cards show the photo. The plugin copies each photo to WordPress and the site serves it from there, so a visitor's browser never contacts TourDesk until they tap a card (decided 2026-12-17, subject to TourDesk's terms allowing the copy).
+- Tours show in random order (decided 2026-12-17).
 
 ## What the API offers
 
@@ -100,9 +102,13 @@ How that runs: the agent looks each of the 158 places up by name and region in o
 
 Open for this part:
 
-- How tours are ordered when many are near (Akureyri has 149): TourDesk's order, price, or hand-picked first.
 - Whether tours and a route's tickets may show in the same panel, and which comes first.
 - Whether a place's tours count as ads for the "Ad" label and the consent rules.
+
+## Photos and order
+
+- **Photos.** When the plugin fetches a card it downloads the thumbnail (`photoUrl`, on `cdn.tourdesk.io`) once into the WordPress uploads folder and the card points at that copy. A photo is fetched again only when its address at TourDesk changes, and copies of tours no longer shown are deleted on a schedule. If a download fails the card shows without a photo. Cards reserve the photo's space so the panel does not jump.
+- **Random order.** For a place with more nearby tours than the panel shows, the plugin's cached answer holds a larger set (for example the 12 nearest) and the browser picks and shuffles the few it shows on each visit. That keeps the cache simple and still gives every tour its turn. Picked tours and a route's tickets are shuffled the same way. To settle in the spec: whether "nearest" still limits the set before the shuffle, or any tour within the radius has an equal chance.
 
 ## Open questions
 
@@ -113,10 +119,9 @@ Still open about the API:
 
 For Arnór:
 
-- Should a ticket's photo be shown, or text only? Photos load from TourDesk's servers on every panel open.
 - Should a `ticket_click` analytics event replace `booking_click` for these, or be sent beside it?
 - Which tickets belong to each route, starting with the eight routes above whose links return nothing or the wrong tickets.
-- Do TourDesk's terms allow showing their prices and photos on our own pages?
+- Do TourDesk's terms allow copying their photos to our server, and showing their prices and photos on our own pages?
 
 ## Rough shape of the work
 
