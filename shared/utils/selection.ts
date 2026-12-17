@@ -152,14 +152,34 @@ function byListOrder(a: DatasetRoute, b: DatasetRoute): number {
   return a.priority - b.priority || a.number.localeCompare(b.number, 'en', { numeric: true }) || a.slug.localeCompare(b.slug)
 }
 
-function panelRoute(route: DatasetRoute, dataset: Dataset): PanelRoute {
+/**
+ * The colour a route's badge has wherever the site shows it: the colour of
+ * its badges on the map, so the panel agrees with the drawing, and the
+ * dataset's colour for a route with no badge on the map or with badges in
+ * more than one colour.
+ */
+function badgeColours(map: MapDocument): (route: DatasetRoute) => string {
+  const colours = new Map<string, Set<string>>()
+  for (const badge of map.routeBadges) {
+    if (!badge.route) continue
+    const set = colours.get(badge.route) ?? new Set<string>()
+    set.add(badge.colour)
+    colours.set(badge.route, set)
+  }
+  return (route) => {
+    const set = colours.get(route.slug)
+    return set?.size === 1 ? [...set][0]! : route.colour
+  }
+}
+
+function panelRoute(route: DatasetRoute, dataset: Dataset, colourOf: (route: DatasetRoute) => string): PanelRoute {
   const operator = dataset.operators.find(o => o.slug === route.operatorSlug)
   return {
     slug: route.slug,
     number: route.number,
     start: route.start,
     end: route.end,
-    colour: route.colour,
+    colour: colourOf(route),
     mode: route.mode,
     oneWay: route.oneWay,
     operator: operator ? { slug: operator.slug, title: operator.title } : null,
@@ -237,6 +257,7 @@ export function selectionView(
     const mode = modeOf.get(slug)
     return mode !== undefined && !filter[choiceOf(mode)]
   }
+  const colourOf = badgeColours(map)
   const dimmed: SelectionView['dimmed'] = {
     segments: map.segments.filter(s => s.routes.length > 0 && s.routes.every(isOff)).map(s => s.id),
     routes: dataset.routes.filter(r => isOff(r.slug)).map(r => r.slug),
@@ -264,7 +285,7 @@ export function selectionView(
           slug: place.slug,
           title: place.title,
           toursUrl: place.toursUrl,
-          routes: routes.map(r => panelRoute(r, dataset)),
+          routes: routes.map(r => panelRoute(r, dataset, colourOf)),
           hiddenByFilter: atPlace.length - routes.length,
         },
       }
@@ -294,7 +315,7 @@ export function selectionView(
           number: route.number,
           start: route.start,
           end: route.end,
-          colour: route.colour,
+          colour: colourOf(route),
           mode: route.mode,
           oneWay: route.oneWay,
           operator: operator ? { slug: operator.slug, title: operator.title } : null,
@@ -317,7 +338,7 @@ export function selectionView(
         panel: {
           kind: 'stretch',
           segment: line.id,
-          routes: routes.map(r => panelRoute(r, dataset)),
+          routes: routes.map(r => panelRoute(r, dataset, colourOf)),
           hiddenByFilter: all.length - routes.length,
         },
       }
@@ -377,7 +398,7 @@ export function selectionView(
           website: operator.website,
           logo: operator.logo,
           colour: operator.colour,
-          routes: routes.map(r => panelRoute(r, dataset)),
+          routes: routes.map(r => panelRoute(r, dataset, colourOf)),
           hiddenByFilter: all.length - routes.length,
         },
       }

@@ -421,3 +421,43 @@ describe('a one-way route in a list', () => {
     expect(oneWayIn(stretch.panel)).toEqual([['65', true]])
   })
 })
+
+describe('the colour of a route badge in the panel', () => {
+  const badge = (route: string, colour: string) =>
+    ({ route, text: route, position: { x: 0, y: 0 }, width: 18, height: 12, colour })
+
+  it('is the colour of the route\'s badge on the map, in every list and on the route\'s own panel', () => {
+    const { map, dataset } = westFixture()
+    map.routeBadges = [badge('65', '#c10d19'), badge('65', '#c10d19')]
+
+    const place = selectionView(dataset, map, { kind: 'place', slug: 'borgarnes' })
+    const operator = selectionView(dataset, map, { kind: 'operator', slug: 'straeto' })
+    const stretch = selectionView(dataset, map, { kind: 'stretch', segment: 'seg-borgarnes-budardalur' })
+    const route = selectionView(dataset, map, { kind: 'route', slug: '65' })
+
+    const colourOf65 = (panel: typeof place.panel) =>
+      panel && 'routes' in panel ? panel.routes.find(r => r.slug === '65')?.colour : undefined
+    expect(colourOf65(place.panel)).toBe('#c10d19')
+    expect(colourOf65(operator.panel)).toBe('#c10d19')
+    expect(colourOf65(stretch.panel)).toBe('#c10d19')
+    expect(route.panel).toMatchObject({ kind: 'route', colour: '#c10d19' })
+  })
+
+  it('is the dataset\'s colour for a route with no badge on the map', () => {
+    const { map, dataset } = westFixture()
+    map.routeBadges = [badge('65', '#c10d19')]
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: 'flight-isafjordur' })
+
+    expect(view.panel).toMatchObject({ kind: 'route', colour: '#1B61AA' })
+  })
+
+  it('is the dataset\'s colour when the route\'s badges on the map differ in colour', () => {
+    const { map, dataset } = westFixture()
+    map.routeBadges = [badge('65', '#5c98d2'), badge('65', '#5c98d3')]
+
+    const view = selectionView(dataset, map, { kind: 'route', slug: '65' })
+
+    expect(view.panel).toMatchObject({ kind: 'route', colour: '#dd3333' })
+  })
+})
