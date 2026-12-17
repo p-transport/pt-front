@@ -588,6 +588,25 @@ function onHandleClick() {
   outline-offset: 2px;
 }
 
+/* On a route's own panel booking is the one primary action: filled. Rows in
+   a list stay outlined. */
+.route-actions .route-book {
+  border-color: var(--color-action);
+  background: var(--color-action);
+  color: var(--color-on-action);
+}
+
+@media (hover: hover) {
+  .route-actions .route-book:hover {
+    border-color: var(--color-action-hover);
+    background: var(--color-action-hover);
+  }
+}
+
+.route-actions .route-book:active {
+  background: var(--color-action-hover);
+}
+
 .panel-back {
   display: inline-flex;
   align-items: center;
