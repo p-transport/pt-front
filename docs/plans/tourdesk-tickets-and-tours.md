@@ -56,7 +56,7 @@ Whether those links also fail for a visitor on TourDesk's own pages was not chec
 
 Each route gets one optional field in WordPress: the list of its ticket ids (`15501-1, 15504-1`). The plugin asks `TourSearch` for exactly those. A vendor id or a search phrase is not used for matching, since a phrase pulls in unrelated tickets and a vendor's list holds tours that are not this route.
 
-The maintainer picks the tickets. A helper on the route's edit screen can search TourDesk by phrase or vendor and offer the results to tick. The booking link stays as the fallback and as the "See all on TourDesk" link under the cards.
+An agent proposes each route's tickets and Arnór approves them (see the picks below). For later changes, a helper on the route's edit screen can search TourDesk by phrase or vendor and offer the results to tick. The booking link stays as the fallback and as the "See all on TourDesk" link under the cards.
 
 ## How the data reaches the site
 
@@ -92,7 +92,7 @@ Decided (Arnór, 2026-12-17): 1 and 2. A place with picked tours shows those; a 
 
 The picks are made by an agent, as the coordinates are. How that would run: for each place, region and the site as a whole, the agent searches TourDesk (by position, attraction, tag and phrase), proposes a short list of ticket ids with one line of reasoning each, and writes them to a file. Arnór looks through the proposals on a dev page that shows each card as the site would, and keeps, drops or swaps them. A migration then saves the approved picks. Picks go stale when TourDesk withdraws a ticket, so the plugin drops a pick the API no longer returns and the nearest tours fill the gap; the agent's run can be repeated to refresh the lists.
 
-Not yet settled, my reading: the same agent run can also propose each route's tickets, which Arnór would otherwise pick by hand. Confirm before the spec.
+Decided (Arnór, 2026-12-17): the same agent run also proposes each route's tickets, checked by Arnór on the same dev page.
 
 Coordinates (Arnór, 2026-12-17): an agent finds the latitude and longitude of each place.
 
