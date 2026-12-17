@@ -3,8 +3,10 @@
 //
 // Each route or place is fetched once per visit, in the browser once the
 // panel is mounted, with a 10-second timeout; its cards are picked (shuffled
-// and capped) once, so going back to it shows the same cards. A failed, slow or malformed answer counts
-// as no cards: the panel keeps today's links and shows no error.
+// and capped) once, so going back to it shows the same cards. A failed, slow
+// or malformed answer counts as no cards: the panel keeps today's links and
+// shows no error. It is not kept, so opening the same route or place again
+// tries again.
 
 import { onMounted, ref, watch, type Ref } from 'vue'
 import { isToursAnswer, panelCards, type ToursAnswer } from '~~/shared/utils/tour-cards'
@@ -24,8 +26,14 @@ function fetchCards(base: string, target: ToursFor): Promise<ToursAnswer> {
   if (!answer) {
     answer = fetch(`${base}/pt/v2/tours?${key}`, { signal: AbortSignal.timeout(10_000) })
       .then(res => res.ok ? res.json() : null)
-      .then(body => isToursAnswer(body) ? panelCards(body, Math.random) : NONE)
-      .catch(() => NONE)
+      .then((body) => {
+        if (!isToursAnswer(body)) throw new Error('No tours answer')
+        return panelCards(body, Math.random)
+      })
+      .catch(() => {
+        answers.delete(key)
+        return NONE
+      })
     answers.set(key, answer)
   }
   return answer

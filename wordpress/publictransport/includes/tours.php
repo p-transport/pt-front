@@ -22,6 +22,8 @@ const PT_TOURS_PHOTO_WIDTH   = 480;
 const PT_TOURS_PHOTO_MAX     = 5 * MB_IN_BYTES;
 const PT_TOURS_PHOTO_QUEUE   = 'pt_tours_photo_queue';
 const PT_TOURS_GENERATION    = 'pt_tours_generation';
+// A ticket id, `activityId-providerId`, such as 15501-1, for use in a regex.
+const PT_TOURS_ID_PATTERN    = '\d+-\d+';
 
 const PT_TOURS_FIELD_KEYS = [
 	'latitude'        => 'field_pt_place_latitude',
@@ -104,7 +106,7 @@ function pt_tours_ids( $text ): array {
 		return [];
 	}
 	$ids = preg_split( '/[\s,]+/', $text, -1, PREG_SPLIT_NO_EMPTY ) ?: [];
-	return array_values( array_unique( array_filter( $ids, fn ( $id ) => 1 === preg_match( '/^\d+-\d+$/', $id ) ) ) );
+	return array_values( array_unique( array_filter( $ids, fn ( $id ) => 1 === preg_match( '/^' . PT_TOURS_ID_PATTERN . '$/', $id ) ) ) );
 }
 
 /**
@@ -125,7 +127,8 @@ function pt_tourdesk_key(): ?string {
  * @return array[]|null
  */
 function pt_tourdesk_search( array $body ): ?array {
-	$cache_key = 'pt_td_' . md5( wp_json_encode( $body ) );
+	// The prefix moves on when the items kept change, so old copies are not read.
+	$cache_key = 'pt_td2_' . md5( wp_json_encode( $body ) );
 	$cached    = get_transient( $cache_key );
 	if ( is_array( $cached ) ) {
 		return $cached;
@@ -148,6 +151,7 @@ function pt_tourdesk_search( array $body ): ?array {
 		? null
 		: json_decode( wp_remote_retrieve_body( $response ), true );
 	if ( ! is_array( $json ) || ! is_array( $json['activities'] ?? null ) ) {
+		error_log( 'pt_tours: TourDesk search failed: ' . ( is_wp_error( $response ) ? $response->get_error_message() : 'HTTP ' . wp_remote_retrieve_response_code( $response ) ) );
 		pt_tourdesk_down( true );
 		return null;
 	}
@@ -159,7 +163,7 @@ function pt_tourdesk_search( array $body ): ?array {
 			continue;
 		}
 		$item = [];
-		foreach ( [ 'uniqueKey', 'title', 'vendor', 'formattedPrice', 'durationFormatted', 'tourUrl', 'photoUrl' ] as $name ) {
+		foreach ( [ 'uniqueKey', 'title', 'vendor', 'price', 'currency', 'formattedPrice', 'durationFormatted', 'tourUrl', 'photoUrl' ] as $name ) {
 			$item[ $name ] = is_scalar( $activity[ $name ] ?? null ) ? trim( (string) $activity[ $name ] ) : '';
 		}
 		$items[] = $item;
@@ -195,13 +199,27 @@ function pt_tours_cards( array $items ): array {
 			'id'       => $item['uniqueKey'],
 			'title'    => $item['title'],
 			'vendor'   => $item['vendor'],
-			'price'    => $item['formattedPrice'],
+			'price'    => pt_tours_price( $item ),
 			'duration' => $item['durationFormatted'],
 			'url'      => $item['tourUrl'],
 			'_photo'   => $item['photoUrl'],
 		];
 	}
 	return $cards;
+}
+
+/**
+ * A search item's price in English style, such as "4,320 ISK", or TourDesk's
+ * own formatted price when the number or the currency is missing.
+ */
+function pt_tours_price( array $item ): string {
+	$price    = $item['price'] ?? '';
+	$currency = $item['currency'] ?? '';
+	if ( ! is_numeric( $price ) || (float) $price <= 0 || '' === $currency ) {
+		return $item['formattedPrice'];
+	}
+	// Whole units: prices are ISK, which TourDesk shows without decimals.
+	return number_format( (float) $price ) . ' ' . $currency;
 }
 
 /**
@@ -270,8 +288,8 @@ function pt_tours_for_place( int $place_id ): array {
 }
 
 /**
- * A route's tickets, and the tours of its first and last place merged,
- * without repeats and without its own tickets.
+ * A route's tickets, and the tours of its first and last place taken in turn,
+ * so both ends are represented, without repeats and without its own tickets.
  */
 function pt_tours_for_route( int $route_id ): array {
 	$ticket_ids = pt_tours_ids( get_field( 'ticket_ids', $route_id, false ) );
@@ -283,11 +301,13 @@ function pt_tours_for_route( int $route_id ): array {
 	) );
 	$ends = $place_ids ? array_unique( [ reset( $place_ids ), end( $place_ids ) ] ) : [];
 
+	$lists = array_map( 'pt_tours_for_place', $ends );
 	$tours = [];
 	$seen  = array_flip( $ticket_ids );
-	foreach ( $ends as $place_id ) {
-		foreach ( pt_tours_for_place( $place_id ) as $card ) {
-			if ( ! isset( $seen[ $card['id'] ] ) ) {
+	for ( $i = 0; $lists && $i < max( array_map( 'count', $lists ) ); $i++ ) {
+		foreach ( $lists as $list ) {
+			$card = $list[ $i ] ?? null;
+			if ( null !== $card && ! isset( $seen[ $card['id'] ] ) ) {
 				$seen[ $card['id'] ] = true;
 				$tours[]             = $card;
 			}
@@ -371,11 +391,18 @@ function pt_tourdesk_down( bool $failed = false ): bool {
 function pt_tours_public_card( array $card ): array {
 	$file = pt_tours_photo_file( $card['id'], $card['_photo'] ?? '' );
 	unset( $card['_photo'] );
-	$uploads       = wp_upload_dir( null, false );
-	$card['photo'] = null !== $file && file_exists( $uploads['basedir'] . '/' . PT_TOURS_PHOTO_DIR . '/' . $file )
-		? $uploads['baseurl'] . '/' . PT_TOURS_PHOTO_DIR . '/' . $file
+	$card['photo'] = null !== $file && file_exists( pt_tours_photo_dir() . '/' . $file )
+		? pt_tours_photo_dir( 'baseurl' ) . '/' . $file
 		: null;
 	return $card;
+}
+
+/**
+ * The folder of the photo copies, uploads/pt-tours: its path, or with
+ * 'baseurl' its address.
+ */
+function pt_tours_photo_dir( string $base = 'basedir' ): string {
+	return wp_upload_dir( null, false )[ $base ] . '/' . PT_TOURS_PHOTO_DIR;
 }
 
 /**
@@ -398,7 +425,7 @@ function pt_tours_photo_file( string $id, string $source ): ?string {
  * @param array[] $cards
  */
 function pt_tours_note_photos( array $cards ): void {
-	$dir     = wp_upload_dir( null, false )['basedir'] . '/' . PT_TOURS_PHOTO_DIR;
+	$dir     = pt_tours_photo_dir();
 	$missing = [];
 	foreach ( $cards as $card ) {
 		$file = pt_tours_photo_file( $card['id'], $card['_photo'] ?? '' );
@@ -414,11 +441,41 @@ function pt_tours_note_photos( array $cards ): void {
 	if ( ! $missing ) {
 		return;
 	}
-	$queue = get_option( PT_TOURS_PHOTO_QUEUE, [] );
-	update_option( PT_TOURS_PHOTO_QUEUE, array_merge( is_array( $queue ) ? $queue : [], $missing ), false );
+	pt_tours_change_queue( fn ( array $queue ) => array_merge( $queue, $missing ) );
 	if ( ! wp_next_scheduled( 'pt_tours_fetch_photos' ) ) {
 		wp_schedule_single_event( time(), 'pt_tours_fetch_photos' );
 	}
+}
+
+/**
+ * Changes the photo queue to what $change returns for it, under a short lock,
+ * so two requests queueing photos at once, or one and the background job, do
+ * not overwrite each other's change. The lock is a row inserted only when
+ * there is none, as WordPress's upgrader does; one older than 30 seconds is
+ * taken as left behind. Answers false when the lock could not be had within
+ * about a second; the queue is then unchanged.
+ */
+function pt_tours_change_queue( callable $change ): bool {
+	global $wpdb;
+	$lock = PT_TOURS_PHOTO_QUEUE . '_lock';
+	$take = fn () => 1 === (int) $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO `$wpdb->options` ( `option_name`, `option_value`, `autoload` ) VALUES ( %s, %s, 'no' )", $lock, time() ) );
+	for ( $try = 0; ! $take(); $try++ ) {
+		if ( $try >= 10 ) {
+			return false;
+		}
+		$since = $wpdb->get_var( $wpdb->prepare( "SELECT option_value FROM `$wpdb->options` WHERE option_name = %s", $lock ) );
+		if ( null !== $since && (int) $since < time() - 30 ) {
+			$wpdb->delete( $wpdb->options, [ 'option_name' => $lock ] );
+		} else {
+			usleep( 100000 );
+		}
+	}
+	// Read the queue afresh: another request may have changed it since this one cached it.
+	wp_cache_delete( PT_TOURS_PHOTO_QUEUE, 'options' );
+	$queue = get_option( PT_TOURS_PHOTO_QUEUE, [] );
+	update_option( PT_TOURS_PHOTO_QUEUE, $change( is_array( $queue ) ? $queue : [] ), false );
+	$wpdb->delete( $wpdb->options, [ 'option_name' => $lock ] );
+	return true;
 }
 
 /**
@@ -429,23 +486,25 @@ function pt_tours_note_photos( array $cards ): void {
  */
 add_action( 'pt_tours_fetch_photos', 'pt_tours_fetch_photos' );
 function pt_tours_fetch_photos(): void {
-	$queue = get_option( PT_TOURS_PHOTO_QUEUE, [] );
-	$queue = is_array( $queue ) ? $queue : [];
-	$batch = array_slice( $queue, 0, 20, true );
-	$rest  = array_diff_key( $queue, $batch );
-	update_option( PT_TOURS_PHOTO_QUEUE, $rest, false );
-	if ( $rest ) {
+	$batch = [];
+	$rest  = [];
+	$taken = pt_tours_change_queue( function ( array $queue ) use ( &$batch, &$rest ) {
+		$batch = array_slice( $queue, 0, 20, true );
+		$rest  = array_diff_key( $queue, $batch );
+		return $rest;
+	} );
+	if ( ! $taken || $rest ) {
 		wp_schedule_single_event( time() + 60, 'pt_tours_fetch_photos' );
 	}
 
 	require_once ABSPATH . 'wp-admin/includes/file.php';
-	$dir = wp_upload_dir( null, false )['basedir'] . '/' . PT_TOURS_PHOTO_DIR;
+	$dir = pt_tours_photo_dir();
 	if ( ! wp_mkdir_p( $dir ) ) {
 		return;
 	}
 	foreach ( $batch as $file => $source ) {
 		// Only a queued name that matches its source, on cdn.tourdesk.io.
-		if ( ! preg_match( '/^(\d+-\d+)-[0-9a-f]{12}\.jpg$/', (string) $file, $m ) || ! is_string( $source ) || pt_tours_photo_file( $m[1], $source ) !== $file || file_exists( "$dir/$file" ) ) {
+		if ( ! preg_match( '/^(' . PT_TOURS_ID_PATTERN . ')-[0-9a-f]{12}\.jpg$/', (string) $file, $m ) || ! is_string( $source ) || pt_tours_photo_file( $m[1], $source ) !== $file || file_exists( "$dir/$file" ) ) {
 			continue;
 		}
 		pt_tours_copy_photo( $source, "$dir/$file" );
@@ -465,12 +524,14 @@ function pt_tours_copy_photo( string $source, string $target ): void {
 		&& 200 === wp_remote_retrieve_response_code( $response )
 		&& filesize( $tmp ) <= PT_TOURS_PHOTO_MAX
 		&& in_array( wp_get_image_mime( $tmp ), [ 'image/jpeg', 'image/png', 'image/webp' ], true );
-	if ( $ok ) {
-		$editor = wp_get_image_editor( $tmp );
-		if ( ! is_wp_error( $editor ) ) {
-			$editor->resize( PT_TOURS_PHOTO_WIDTH, null );
-			$editor->save( $target, 'image/jpeg' );
-		}
+	$editor = $ok ? wp_get_image_editor( $tmp ) : null;
+	$saved  = false;
+	if ( $editor && ! is_wp_error( $editor ) ) {
+		$editor->resize( PT_TOURS_PHOTO_WIDTH, null );
+		$saved = ! is_wp_error( $editor->save( $target, 'image/jpeg' ) );
+	}
+	if ( ! $saved ) {
+		error_log( 'pt_tours: photo not saved: ' . basename( $target ) . ( $ok ? ' (could not be scaled or written)' : ' (download failed or not a JPEG, PNG or WebP up to 5 MB)' ) );
 	}
 	wp_delete_file( $tmp );
 }
@@ -485,7 +546,7 @@ add_action( 'init', function () {
 } );
 add_action( 'pt_tours_clean_photos', 'pt_tours_clean_photos' );
 function pt_tours_clean_photos(): void {
-	$dir = wp_upload_dir( null, false )['basedir'] . '/' . PT_TOURS_PHOTO_DIR;
+	$dir = pt_tours_photo_dir();
 	foreach ( glob( "$dir/*.jpg" ) ?: [] as $file ) {
 		if ( filemtime( $file ) < time() - 30 * DAY_IN_SECONDS ) {
 			wp_delete_file( $file );

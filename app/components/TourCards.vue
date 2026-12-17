@@ -8,14 +8,15 @@
 
   Props: `id`, for the heading; `heading`; `cards`; `kind`, `context` and
   `slug`, for the `ticket_click` event; `loading`, to show placeholders that
-  keep the room the cards will take; `seeAll`, the route's or place's own
+  keep the room the cards will take (drawn only after mount, so the generated
+  page has no grey bars); `seeAll`, the route's or place's own
   TourDesk link, shown under the list.
 -->
 <template>
   <section class="tours" :aria-labelledby="id" :aria-busy="loading || undefined">
     <h3 :id="id" class="tours-heading">{{ heading }}</h3>
     <p class="tours-seller">Sold by TourDesk. Opens in a new tab.</p>
-    <ul v-if="loading" class="tours-list" aria-hidden="true">
+    <ul v-if="loading" class="tours-list" :class="{ 'tours-list--reserved': !mounted }" aria-hidden="true">
       <li v-for="n in 2" :key="n" class="tour-card tour-card--placeholder">
         <span class="tour-photo" />
         <span class="tour-text">
@@ -32,10 +33,14 @@
           </span>
           <span class="tour-text">
             <span class="tour-title">{{ card.title }}</span>
-            <span class="sr-only">, </span>
-            <span class="tour-line">{{ card.vendor }}</span>
-            <span class="sr-only">, </span>
-            <span class="tour-line">{{ [card.price, card.duration].filter(Boolean).join(' · ') }}</span>
+            <template v-if="card.vendor">
+              <span class="sr-only">, </span>
+              <span class="tour-line">{{ card.vendor }}</span>
+            </template>
+            <template v-if="card.price || card.duration">
+              <span class="sr-only">, </span>
+              <span class="tour-line">{{ card.price }}<template v-if="card.price && card.duration"><span aria-hidden="true"> · </span><span class="sr-only">, </span></template>{{ card.duration }}</span>
+            </template>
             <span class="sr-only"> (opens in a new tab)</span>
           </span>
         </a>
@@ -49,12 +54,16 @@
 </template>
 
 <script setup lang="ts">
+import { onMounted, ref } from 'vue'
 import { ExternalLink } from '@lucide/vue'
 import { safeUrl } from '~~/shared/utils/safe-url'
 import type { TourCard } from '~~/shared/utils/tour-cards'
 
 /** A photo that fails to load leaves the neutral block, not a broken image. */
 const hideImage = (e: Event) => { (e.target as HTMLImageElement).hidden = true }
+
+const mounted = ref(false)
+onMounted(() => { mounted.value = true })
 
 defineProps<{
   id: string
@@ -130,7 +139,7 @@ a.tour-card:focus-visible,
   aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: var(--radius-sm);
-  background: var(--color-surface-hover);
+  background: var(--color-surface-pressed);
 }
 
 .tour-image {
@@ -163,6 +172,10 @@ a.tour-card:focus-visible,
   font-size: var(--text-sm);
   line-height: var(--leading-snug);
   overflow-wrap: anywhere;
+}
+
+.tours-list--reserved {
+  visibility: hidden;
 }
 
 .placeholder-line {

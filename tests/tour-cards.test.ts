@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isToursAnswer, panelCards } from '../shared/utils/tour-cards'
+import { isToursAnswer, panelCards, seeAllUrl } from '../shared/utils/tour-cards'
 
 const card = (id: string, overrides: Record<string, unknown> = {}) => ({
   id,
@@ -97,5 +97,23 @@ describe('the cards a panel shows', () => {
 
   it('shows nothing for an empty answer', () => {
     expect(panelCards({ tickets: [], tours: [] }, keepOrder)).toEqual({ tickets: [], tours: [] })
+  })
+})
+
+describe('the "See all on TourDesk" link', () => {
+  it('is a TourDesk search or seller page', () => {
+    expect(seeAllUrl('https://publictransport.tourdesk.is/Tour?vendorId=181')).toBe('https://publictransport.tourdesk.is/Tour?vendorId=181')
+    expect(seeAllUrl('https://tourdesk.is/Tour/Search?q=Akureyri')).toBe('https://tourdesk.is/Tour/Search?q=Akureyri')
+  })
+
+  it('is not shown for a single ticket\'s page, which is one of the cards again', () => {
+    expect(seeAllUrl('https://publictransport.tourdesk.is/Tour/Item/1353/1/blue-lagoon')).toBeNull()
+    expect(seeAllUrl('https://publictransport.tourdesk.is/tour/item/25007/1')).toBeNull()
+  })
+
+  it('is not shown for another site, or without a link', () => {
+    expect(seeAllUrl('https://www.re.is/tours')).toBeNull()
+    expect(seeAllUrl('http://publictransport.tourdesk.is/Tour')).toBeNull()
+    expect(seeAllUrl(null)).toBeNull()
   })
 })

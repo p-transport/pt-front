@@ -92,8 +92,8 @@
             <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(panel.operator.slug)}`)" class="route-operator">{{ panel.operator.title }}</NuxtLink>
           </template>
         </p>
-        <div v-if="safeUrl(panel.bookingUrl) || safeUrl(panel.operatorWebsite)" class="route-actions">
-          <a v-if="safeUrl(panel.bookingUrl) && !ticketsSeeAll" :href="safeUrl(panel.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
+        <div v-if="(safeUrl(panel.bookingUrl) && !bookingReplaced) || safeUrl(panel.operatorWebsite)" class="route-actions">
+          <a v-if="safeUrl(panel.bookingUrl) && !bookingReplaced" :href="safeUrl(panel.bookingUrl) ?? undefined" target="_blank" rel="noopener" class="route-book" @click="$track('booking_click', { slug: panel.slug })">
             Book now<span class="sr-only"> (opens in a new tab)</span>
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
@@ -203,9 +203,11 @@
           kind="tour"
           context="place"
           :slug="panel.slug"
-          :see-all="safeUrl(panel.toursUrl)"
+          :see-all="seeAllUrl(safeUrl(panel.toursUrl))"
         />
-        <a v-else-if="panel.kind === 'place' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
+        <!-- Today's link, in the generated page and once no tours came; not
+             while they load, so it cannot vanish under the traveller. -->
+        <a v-else-if="panel.kind === 'place' && tours.status !== 'loading' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
           Find tours around {{ panel.title }}<span class="sr-only"> (opens in a new tab)</span>
           <ExternalLink :size="16" aria-hidden="true" />
         </a>
@@ -245,7 +247,7 @@ import type { RouteMode } from '~~/shared/types/dataset'
 import type { OperatorGroup, Panel } from '~~/shared/utils/selection'
 import { badgeTextColour } from '~~/shared/utils/badge-contrast'
 import { safeUrl } from '~~/shared/utils/safe-url'
-import { onTourDesk } from '~~/shared/utils/tour-cards'
+import { onTourDesk, seeAllUrl } from '~~/shared/utils/tour-cards'
 import AdSlot from '~/components/AdSlot.vue'
 import TourCards from '~/components/TourCards.vue'
 import { useTours } from '~/composables/useTours'
@@ -305,14 +307,20 @@ const tours = useTours(computed(() =>
   props.panel.kind === 'route' || props.panel.kind === 'place' ? { kind: props.panel.kind, slug: props.panel.slug } : null))
 
 /**
- * With tickets showing, a booking link on TourDesk moves under them as "See
- * all on TourDesk"; a booking link to another site stays "Book now".
+ * A route's booking link on TourDesk is what its tickets replace: hidden from
+ * mount while they load and while they show, back when none come, so it never
+ * vanishes once the traveller can reach it. The generated page keeps it. A
+ * booking link to another site stays "Book now".
  */
-const ticketsSeeAll = computed(() => {
-  if (props.panel.kind !== 'route' || !tours.value.cards.tickets.length) return null
+const bookingReplaced = computed(() => {
+  if (props.panel.kind !== 'route' || !props.panel.hasTickets) return false
   const url = safeUrl(props.panel.bookingUrl)
-  return url && onTourDesk(url) ? url : null
+  return !!url && onTourDesk(url) && (tours.value.status === 'loading' || tours.value.cards.tickets.length > 0)
 })
+
+/** With tickets showing, the booking link under them as "See all on TourDesk", unless it is one ticket's page. */
+const ticketsSeeAll = computed(() =>
+  props.panel.kind === 'route' && tours.value.cards.tickets.length ? seeAllUrl(safeUrl(props.panel.bookingUrl)) : null)
 
 const routeToursHeading = computed(() => {
   if (props.panel.kind !== 'route') return ''

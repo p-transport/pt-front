@@ -37,6 +37,15 @@ export function onTourDesk(url: string): boolean {
   }
 }
 
+/**
+ * The link for "See all on TourDesk": `url` when it is on TourDesk and not a
+ * single ticket's page (`/Tour/Item/…`), which would only open a card again.
+ */
+export function seeAllUrl(url: string | null): string | null {
+  if (!url || !onTourDesk(url)) return null
+  return /^\/tour\/item\//i.test(new URL(url).pathname) ? null : url
+}
+
 /** A Fisher–Yates shuffle drawing from `random`, which returns a number in [0, 1). */
 function shuffled<T>(items: T[], random: () => number): T[] {
   const out = [...items]
