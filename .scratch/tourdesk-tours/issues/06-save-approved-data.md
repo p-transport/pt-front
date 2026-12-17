@@ -31,3 +31,4 @@ A claimed, idempotent migration writes the approved coordinates, route ticket id
 - `curl pt/v2/tours` after wp-cron copied the photos (69 copies): route `kef-airport-reykjavik` 4 tickets, 8 tours; `stykkisholmur-flatey-brjanslaekur` 6 tickets, 2 tours; `reykjavik-blue-lagoon-2` 3 tickets, 7 tours; place `reykjavik`, `akureyri` and `vik` 6 tours each; every card has a photo.
 - Local's cron loopback does not run here (each page load takes the cron lock), so the photo job was run by calling `wp-cron.php?doing_wp_cron={lock}` three times, one batch of 20 each.
 - `npm test` 111 passed, `npm run typecheck` clean.
+- Commit: 8e691c8.
