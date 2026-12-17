@@ -441,7 +441,8 @@ const itemSteps = computed<ItemStep[]>(() => {
         notes: [notes.places[p.slug]!],
         highlight: { segments: [], places: [p.slug], routes: [] },
         outlineSegments: [],
-        ring: { ...at, r: 14 },
+        // The map already rings a highlighted place; a second ring read as two links.
+        ring: null,
         area: around(at, 70),
       })
     }
