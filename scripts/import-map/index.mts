@@ -462,10 +462,23 @@ if (previous) {
         lost.push(`  place ${old.slug}: no mark at ${old.symbol.position.x}, ${old.symbol.position.y}`)
         continue
       }
-      const mark = owner.marks!.find(m => at(m.position, old.symbol!.position))!
-      owner.marks = owner.marks!.filter(m => m !== mark)
-      if (!owner.marks.length) delete owner.marks
-      places.push({ slug: old.slug, symbol: mark, label: old.label })
+      // Its further marks, such as an airport's second mark, may come from other places.
+      const take = (position: { x: number, y: number }) => {
+        const from = places.find(p => p.marks?.some(m => at(m.position, position)))
+        if (!from) return undefined
+        const mark = from.marks!.find(m => at(m.position, position))!
+        from.marks = from.marks!.filter(m => m !== mark)
+        if (!from.marks.length) delete from.marks
+        return mark
+      }
+      const split: MapPlace = { slug: old.slug, symbol: take(old.symbol.position)!, label: old.label }
+      const further = (old.marks ?? []).flatMap((m) => {
+        const mark = take(m.position)
+        if (!mark) lost.push(`  place ${old.slug}: no mark at ${m.position.x}, ${m.position.y}`)
+        return mark ? [mark] : []
+      })
+      if (further.length) split.marks = further
+      places.push(split)
       kept.places++
       continue
     }
