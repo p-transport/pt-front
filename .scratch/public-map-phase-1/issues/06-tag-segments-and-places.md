@@ -1,6 +1,6 @@
 # 06: Tag segments and places
 
-Status: claimed
+Status: done
 
 ## Parent
 
@@ -12,12 +12,12 @@ Arnór opens a development-only tagging page, sees the draft map, and reviews wh
 
 ## Acceptance criteria
 
-- [ ] The tagging page lets a person assign routes to a segment, confirm or correct a place match, and attach badges and symbols to routes, and it writes the map document
-- [ ] The tagging page is absent from the production build
-- [ ] Every segment has a drafted route assignment before review
-- [ ] Arnór has reviewed the assignments
-- [ ] The integrity check runs over the real map document and the saved dataset in the test suite and reports no faults, or each remaining fault is listed on this ticket with the reason
-- [ ] The integrity check runs in the build and fails it, naming each fault
+- [x] The tagging page lets a person assign routes to a segment, confirm or correct a place match, and attach badges and symbols to routes, and it writes the map document
+- [x] The tagging page is absent from the production build
+- [x] Every segment has a drafted route assignment before review
+- [x] Arnór has reviewed the assignments
+- [x] The integrity check runs over the real map document and the saved dataset in the test suite and reports no faults, or each remaining fault is listed on this ticket with the reason
+- [x] The integrity check runs in the build and fails it, naming each fault
 
 ## Blocked by
 
@@ -40,3 +40,5 @@ Arnór opens a development-only tagging page, sees the draft map, and reviews wh
 - Open with Arnór after the review: what is still wrong on Bláfjöll (number TRB, drawn badge "SKI") and on the two Blue Lagoon routes; whether 91 lists Egilsstaðir Airport; EF's place order; `segment-118` (Akureyri to its airport, no route); 63's arrow (Andreas); 79 against Strætó's data; route 95 unanswered; 57's highlight still curls through Akranes because segments 050 and 106 include that branch; other flights (Húsavík, Vestmannaeyjar, Gjögur and others) have no separate airport place.
 - Arnór, 2026-12-17: route 91 lists Egilsstaðir Airport (built in `369d2cf`: 91 starts at the airport, then Egilsstaðir, as drawn); EF's order is Egilsstaðir, Airport, Fellabær; `segment-118` stays drawn with no route; other airports get their own place only where the drawing shows a separate mark. None of Húsavík, Vestmannaeyjar, Gjögur, Grímsey, Vopnafjörður, Þórshöfn or Reykjavík has one, so those flights keep the town. After it: 102 tests pass, typecheck clean, generate with no new faults, re-import unchanged, fixture version `734df40039bc`.
 - Not fixed: route 57's highlight still curls through the Akranes branch. Segments 050 and 106 are single paths in the drawing; splitting them in the import needs hard-coded cut points or a rule that would renumber segments across the map. The clean fix is in the drawing.
+- Arnór, 2026-12-17: Bláfjöll's number is SKI (built in `302b870`, through the route-review migration); route 95 is right as shown. On the two Blue Lagoon routes he marked wrong he could not say what was wrong ("I don't know"), so they stay as decided earlier: four routes, both operators on both lines. Final checks: 103 tests pass, typecheck clean, generate with no new faults, re-import unchanged, live endpoint equals the fixture (`af6381601056`).
+- Closed with these left open, none blocking: 63's one-way arrow (Arnór asks Andreas); 79 against Strætó's own data; 57's highlight through the Akranes branch (fix in the drawing); Látrabjarg has no line (accepted fault).
