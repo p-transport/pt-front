@@ -20,7 +20,11 @@ _Avoid_: Provider, company, carrier
 
 **Service type**:
 The kind of service an operator runs, as the printed sheet groups them: scheduled public buses, scheduled tourist buses, passenger boats, scheduled ferries, domestic flights and airport or Blue Lagoon transfers. It carries the season and whether pre-booking is needed.
-_Avoid_: Category, mode, provider type
+_Avoid_: Category, provider type; "mode" for a service type (a mode is the kind of vehicle)
+
+**Mode**:
+The kind of vehicle a route runs: bus, ferry, car ferry or flight. The map's filter switches modes on and off, with ferry and car ferry under one choice.
+_Avoid_: Service type, transport type, vehicle
 
 **Region** (IS: landshluti):
 One of the eight parts of the country a place belongs to, such as Westfjords or Highlands.
