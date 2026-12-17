@@ -26,7 +26,7 @@ None
 
 Proposed in `wordpress/publictransport/data/place-coordinates.json`: all 160 places have a point, none is null, and all lie inside the bounding box. Confidence: 132 high, 26 medium, 2 low.
 
-Sources: Nominatim (153 queries, at most one a second, user agent `pt-place-lookup/1.0`, nothing personal sent); one Overpass extract of OSM bus stops, ferry terminals, airfields and settlements, plus three small Overpass queries for road junctions; the National Land Survey's IS 50V place names (WFS at gis.lmi.is) to cross-check every name. Where OSM has a stop, ferry terminal or airfield for the place, that is the point. Every route leg was measured; no bus leg is over 85 km except long legs between towns that are really that far apart.
+Sources: Nominatim (153 queries, at most one a second, user agent `pt-place-lookup/1.0`, nothing personal sent); one Overpass extract of OSM bus stops, ferry terminals, airfields and settlements, plus three small Overpass queries for road junctions; the National Land Survey's IS 50V place names (WFS at gis.lmi.is) to cross-check every name. Where OSM has a stop, ferry terminal or airfield for the place, that is the point. Every route leg was measured against its neighbours: all bus and ferry legs are between 1 and 83 km straight-line, which fits the roads.
 
 Look at these first:
 
@@ -45,4 +45,4 @@ Look at these first:
 
 Glaciers (Vatnajökull, Langjökull, Mýrdalsjökull, Drangajökull, Snæfellsjökull) are medium with their centre as a representative point. `keflavik-international-airport` uses the terminal stop, not the airfield centre.
 
-Commit: COMMIT_SHA
+Commit: 551e335
