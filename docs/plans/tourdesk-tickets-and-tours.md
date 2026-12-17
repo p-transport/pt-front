@@ -1,4 +1,4 @@
-# TourDesk tickets on routes
+# TourDesk tickets and tours on the map
 
 Status: draft plan, not approved. Written 2026-12-16. To be built after the phase 1 cutover, as its own spec and tickets.
 
@@ -6,12 +6,15 @@ Status: draft plan, not approved. Written 2026-12-16. To be built after the phas
 
 A route's panel shows the tickets TourDesk sells for that route as cards: photo, title, price, duration and the seller. Tapping a card opens that ticket on TourDesk, where the traveller books and pays. Today the same panel has one "Book now" link that opens a TourDesk search page.
 
-Out of scope for this plan: choosing dates or passengers on our site, availability and creating orders. Tours that are not tied to a route are explored in their own section below and are not decided yet.
+A place's panel shows tours for that place the same way: the tours picked for it when it has any, otherwise the tours nearest to it.
+
+Out of scope for this plan: choosing dates or passengers on our site, availability, creating orders, a separate tours page and tours in the site search.
 
 ## Decisions made (Arnór, 2026-12-16)
 
 - Tour cards that link out to TourDesk. No availability and no booking on our site.
-- Matched to routes only.
+- Routes show their tickets. Places show tours: picked ones first, nearest otherwise (decided 2026-12-17).
+- An agent proposes the picks and finds the place coordinates; Arnór checks them (decided 2026-12-17).
 - The WordPress plugin holds the API key and calls TourDesk. The static site never sees the key.
 - Built after cutover.
 
@@ -66,7 +69,7 @@ Only routes with TourDesk fields make a request.
 
 ## Exploration: tours not tied to a route
 
-Asked by Arnór on 2026-12-17: how the site could also sell tours that are not a route's tickets. Nothing here is decided.
+Asked by Arnór on 2026-12-17: how the site could also sell tours that are not a route's tickets. Decided the same day: options 1 and 2 below are built; 3 and 4 are not.
 
 What the API can find them by (read-only calls, 2026-12-17). This affiliate can sell 1747 tours.
 
@@ -85,11 +88,15 @@ Ways to use it, smallest first:
 3. **A tours page.** One page to browse all tours by attraction and tag, with its own search, each card linking out. This is a second product beside the map: 1747 tours need paging, filters and an order to sort by, and TourDesk's own site already does it.
 4. **Tours in the site search.** Typing "whale" offers tours beside places and routes. Each keystroke would need a call through the plugin, so it is slower than today's instant search.
 
-Recommended: 1, with 2 as an override (a place with hand-picked tours shows those instead of the nearest). Together they put tours where a traveller is already looking at a place, and need no new page. 3 and 4 wait until the cards have shown whether people tap them.
+Decided (Arnór, 2026-12-17): 1 and 2. A place with picked tours shows those; a place with none shows the nearest. 3 and 4 are left out until the cards have shown whether people tap them.
 
-Decided for option 1 (Arnór, 2026-12-17): if it is built, an agent finds the latitude and longitude of each place.
+The picks are made by an agent, as the coordinates are. How that would run: for each place, region and the site as a whole, the agent searches TourDesk (by position, attraction, tag and phrase), proposes a short list of ticket ids with one line of reasoning each, and writes them to a file. Arnór looks through the proposals on a dev page that shows each card as the site would, and keeps, drops or swaps them. A migration then saves the approved picks. Picks go stale when TourDesk withdraws a ticket, so the plugin drops a pick the API no longer returns and the nearest tours fill the gap; the agent's run can be repeated to refresh the lists.
 
-How that would run: the agent looks each of the 158 places up by name and region in open map data (OpenStreetMap, checked against the National Land Survey's place names where two places share a name), and writes the result to a file with its source and a confidence mark. Bus stops that are crossroads or farms rather than towns get the stop's own position, not the nearest town's. Arnór checks the uncertain ones on a dev page that shows every point on a real map, and a migration then saves the coordinates to the places in WordPress.
+Not yet settled, my reading: the same agent run can also propose each route's tickets, which Arnór would otherwise pick by hand. Confirm before the spec.
+
+Coordinates (Arnór, 2026-12-17): an agent finds the latitude and longitude of each place.
+
+How that runs: the agent looks each of the 158 places up by name and region in open map data (OpenStreetMap, checked against the National Land Survey's place names where two places share a name), and writes the result to a file with its source and a confidence mark. Bus stops that are crossroads or farms rather than towns get the stop's own position, not the nearest town's. Arnór checks the uncertain ones on a dev page that shows every point on a real map, and a migration then saves the coordinates to the places in WordPress.
 
 Open for this part:
 
