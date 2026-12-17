@@ -49,6 +49,11 @@ describe('the route review', () => {
     expect(placesOf('akureyri-husavik')).not.toContain('laugar')
   })
 
+  it('numbers the Bláfjöll route SKI, as its drawn badge does', () => {
+    expect(dataset.routes.find(r => r.slug === 'blafjoll')).toMatchObject({ number: 'SKI', title: 'SKI Reykjavík - Bláfjöll' })
+    expect(map.routeBadges.filter(b => b.route === 'blafjoll').map(b => b.text)).toEqual(['SKI'])
+  })
+
   it('spells Litli Árskógssandur crossroads as the drawing does', () => {
     expect(dataset.places.find(p => p.slug === 'litli-arsskogssandur-crossroads')?.title).toBe('Litli Árskógssandur Crossroads')
   })

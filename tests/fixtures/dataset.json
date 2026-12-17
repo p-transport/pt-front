@@ -1,5 +1,5 @@
 {
-  "version": "734df40039bc",
+  "version": "af6381601056",
   "places": [
     {
       "slug": "265",
@@ -1282,8 +1282,8 @@
     },
     {
       "slug": "blafjoll",
-      "number": "TRB",
-      "title": "TRB Reykjavík - Bláfjöll",
+      "number": "SKI",
+      "title": "SKI Reykjavík - Bláfjöll",
       "alternativeName": "",
       "start": "Reykjavík",
       "end": "Bláfjöll",

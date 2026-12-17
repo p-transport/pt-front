@@ -52,6 +52,11 @@ const PT_REVIEW_PLACE_TITLES = [
 	'litli-arsskogssandur-crossroads' => [ 'Litli Ársskógssandur Crossroads', 'Litli Árskógssandur Crossroads' ],
 ];
 
+/** Route numbers as the drawing's badges have them: slug => [ old, new ] (Arnór, 17 Dec 2026). */
+const PT_REVIEW_RENUMBER = [
+	'blafjoll' => [ 'TRB', 'SKI' ],
+];
+
 /** The place fields the migration writes, with their ACF keys. */
 const PT_PLACE_FIELD_KEYS = [
 	'region'    => 'field_5ce48430ad264',
@@ -73,6 +78,17 @@ function pt_migrate_route_review(): void {
 		$place = pt_cleanup_post( 'markers', $slug );
 		if ( $place && $old === $place->post_title ) {
 			wp_update_post( [ 'ID' => $place->ID, 'post_title' => $new ] );
+		}
+	}
+
+	// As in the cleanup migration: the number, and the title where it starts with it.
+	foreach ( PT_REVIEW_RENUMBER as $slug => [ $old, $new ] ) {
+		$route = pt_cleanup_post( 'routes', $slug );
+		if ( $route && $old === get_post_meta( $route->ID, 'number', true ) ) {
+			pt_cleanup_meta( $route->ID, 'number', $new );
+			if ( str_starts_with( $route->post_title, $old . ' ' ) ) {
+				wp_update_post( [ 'ID' => $route->ID, 'post_title' => $new . substr( $route->post_title, strlen( $old ) ) ] );
+			}
 		}
 	}
 
