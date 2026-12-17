@@ -23,8 +23,8 @@ export const WEB_COLOURS: Record<string, string> = {
   '#3bb64c': '#63a443',
   '#00b9f2': '#009cdf',
   '#31a5dc': '#5c98d2', // Highland blue
-  '#30a5dc': '#5c98d3',
-  '#31a6dc': '#5c99d3',
+  '#30a5dc': '#5c98d2', // the live map has #5c98d3, one step off: a conversion artefact
+  '#31a6dc': '#5c98d2', // the live map has #5c99d3, one step off: a conversion artefact
   '#1468b8': '#3a61a7',
   '#006abb': '#1b61a9',
   '#8d5a39': '#845f3b',
