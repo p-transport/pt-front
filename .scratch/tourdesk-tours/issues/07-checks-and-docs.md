@@ -1,6 +1,6 @@
 # 07: Checks and docs
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
