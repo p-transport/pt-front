@@ -277,9 +277,11 @@ onBeforeUnmount(() => {
   transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 
-.nav-link:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-text);
+@media (hover: hover) {
+  .nav-link:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+  }
 }
 
 .nav-link[aria-current='page'] {
@@ -332,8 +334,10 @@ onBeforeUnmount(() => {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.nav-pdf-link:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .nav-pdf-link:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 /* Menu button and menu, below 840px */
@@ -353,8 +357,10 @@ onBeforeUnmount(() => {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.nav-menu-button:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .nav-menu-button:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .nav-menu {
@@ -389,8 +395,10 @@ onBeforeUnmount(() => {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.nav-menu-link:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .nav-menu-link:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .nav-menu-link[aria-current='page'] {

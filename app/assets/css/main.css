@@ -116,8 +116,10 @@ body {
   transition: text-decoration-thickness var(--duration-fast) var(--ease-standard);
 }
 
-.richtext a:hover {
-  text-decoration-thickness: 2px;
+@media (hover: hover) {
+  .richtext a:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .richtext img {

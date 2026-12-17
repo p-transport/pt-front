@@ -72,8 +72,10 @@ const choices: { choice: FilterChoice, label: string, icon: typeof Bus }[] = [
   border-radius: 0 var(--radius-md) var(--radius-md) 0;
 }
 
-.mode-toggle:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .mode-toggle:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 /* On: the filled state, with the icon as well as the colour. */
@@ -83,8 +85,10 @@ const choices: { choice: FilterChoice, label: string, icon: typeof Bus }[] = [
   color: var(--color-surface);
 }
 
-.mode-toggle[aria-pressed='true']:hover {
-  background: var(--color-text-secondary);
+@media (hover: hover) {
+  .mode-toggle[aria-pressed='true']:hover {
+    background: var(--color-text-secondary);
+  }
 }
 
 .mode-toggle:focus-visible {

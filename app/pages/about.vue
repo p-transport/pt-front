@@ -68,7 +68,9 @@ a.about-partner {
   transition: opacity var(--duration-fast) var(--ease-standard);
 }
 
-a.about-partner:hover {
-  opacity: 0.8;
+@media (hover: hover) {
+  a.about-partner:hover {
+    opacity: 0.8;
+  }
 }
 </style>
