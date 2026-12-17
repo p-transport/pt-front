@@ -30,3 +30,7 @@ In development, `/dev/map-import` draws the draft over the background, and `/dev
 ## The integrity check
 
 `npm test` runs the integrity check over `data/map-document.json` and the saved dataset; `npm run build` and `npm run generate` run it over the dataset the build embeds. Faults listed with a reason in `data/known-integrity-faults.json` are allowed; any other fault fails, and so does a listed fault that no longer occurs. Remove an entry when its fault is fixed.
+
+## TourDesk
+
+`/dev/tourdesk`, in `npm run dev` only, needs `TOURDESK_API_KEY` in `.env` to show the proposed tickets as cards; the WordPress plugin reads its own key from `PT_TOURDESK_API_KEY` in `wp-config.php`. Neither key is printed, logged or committed. `curl "http://localhost:10024/wp-json/pt/v2/tours?route={slug}"` (or `?place={slug}`) shows a panel's cards. The photo copies are made by WP-cron, whose loopback does not fire on the local site: request `http://localhost:10024/wp-cron.php?doing_wp_cron={lock}` by hand, where `{lock}` is the value of the `doing_cron` transient, once per batch of 20 photos (as in TourDesk ticket 06).

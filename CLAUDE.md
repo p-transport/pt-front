@@ -29,7 +29,15 @@ See `docs/agents/commands.md`: dev server, build, generate, deploy, `npm test` (
 - `app/components/SelectionPanel.vue` is the bottom sheet below 840px and a 400px side panel from 840px. The other components are `Navbar.vue`, `SiteSearch.vue` (a combobox over `shared/utils/search.ts`), `ModeFilter.vue`, `AdSlot.vue` (choice in `shared/utils/ad-choice.ts`), `TourCards.vue` (the TourDesk ticket and tour cards in the route and place panels, fetched in the browser by `app/composables/useTours.ts` from `pt/v2/tours` and picked by `shared/utils/tour-cards.ts`) and `CookieBanner.vue`.
 - The other pages are `about.vue`, `howtouse.vue` and `cookies.vue`; `app/error.vue` is the not-found page. Titles and descriptions come from `app/utils/page-meta.ts`.
 - `ssr` is on, so `npm run generate` writes each page's title, description and panel into its HTML. An address with no generated page gets `404.html` (`public/.htaccess`), and the app then shows the item if the fresh dataset has it.
-- The pages in `app/pages/dev/` (map import preview, tagging, route review, font check) and the save handlers in `modules/dev-tagging/` and `modules/dev-review/` exist in `npm run dev` only and are left out of every build.
+- The pages in `app/pages/dev/` (map import preview, tagging, route review, font check, TourDesk review) and the handlers in `modules/dev-tagging/`, `modules/dev-review/` and `modules/dev-tourdesk/` exist in `npm run dev` only and are left out of every build.
+
+## TourDesk tickets and tours
+
+Spec in `.scratch/tourdesk-tours/spec.md`; the words ticket, tour and pick are in `CONTEXT.md`.
+
+- **Endpoint:** `GET {apiBaseUrl}/pt/v2/tours?route={slug}` or `?place={slug}` answers `{ tickets, tours }` as cards (`wordpress/publictransport/includes/tours.php`). The plugin calls TourDesk's read-only `TourSearch` with the key in `PT_TOURDESK_API_KEY` (`wp-config.php`; without it, empty lists), caches each answer for an hour (5 minutes after a failure) and serves its own copies of the photos from `uploads/pt-tours/`, made by a WP-cron job. It never calls `TourBooking`. The dataset carries only `hasTickets` per route.
+- **Site:** `app/composables/useTours.ts` fetches the open route's or place's cards once per visit, in the browser only; `shared/utils/tour-cards.ts` (`isToursAnswer`, `panelCards`) checks, shuffles and caps them (tested); `app/components/TourCards.vue` renders one list under its heading in `SelectionPanel.vue`. A failed or empty answer leaves today's "Book now" and tours links. A tap sends `ticket_click`.
+- **Data:** proposed and approved coordinates, route tickets and picks are in `wordpress/publictransport/data/place-coordinates.json` and `tourdesk-picks.json`. `/dev/tourdesk` (with `modules/dev-tourdesk/`, dev only, key `TOURDESK_API_KEY` in `.env`) is where they are reviewed. The migration `pt_migration_tourdesk_data` (`includes/tourdesk-data.php`) wrote the approved ones into empty WordPress fields once; later changes are made in WordPress.
 
 ## Integrity check
 
@@ -45,7 +53,7 @@ Tailwind (`@nuxtjs/tailwindcss`) on the design tokens in `app/assets/css/tokens.
 
 ## WordPress plugin
 
-`wordpress/publictransport/` registers the post types (database keys `markers`, `routes`, `providers` and `regions`, exposed as places, routes, operators and regions), their ACF fields, the ad post type, the service type fields and the `pt/v2/dataset` endpoint, which is cached and cleared on save. One-time migrations run on `init` and record themselves in `pt_migration_*` options. It needs ACF Pro and the ACF Color Palette field. Locally the folder is linked into the Local site at `~/Local Sites/pt`, which answers on `http://localhost:10024`.
+`wordpress/publictransport/` registers the post types (database keys `markers`, `routes`, `providers` and `regions`, exposed as places, routes, operators and regions), their ACF fields, the ad post type, the service type fields, the TourDesk fields and the `pt/v2/dataset` and `pt/v2/tours` endpoints, which are cached and cleared on save. One-time migrations run on `init` and record themselves in `pt_migration_*` options. It needs ACF Pro and the ACF Color Palette field. Locally the folder is linked into the Local site at `~/Local Sites/pt`, which answers on `http://localhost:10024`.
 
 ## Deploy
 

@@ -1,6 +1,6 @@
 # TourDesk tickets and tours on the map
 
-Status: approved by Arnór on 2026-12-17, built now on the branch `tourdesk`. Spec and tickets: `.scratch/tourdesk-tours/`. Where the spec differs (tours on route panels, no "Ad" label, `ticket_click`, nearest by widening rings), the spec wins.
+Status: approved by Arnór on 2026-12-17 and built on the branch `tourdesk` (tickets 01–07, 2026-12-17). Spec and tickets: `.scratch/tourdesk-tours/`. Where the spec differs (tours on route panels, no "Ad" label, `ticket_click`, nearest by widening rings), the spec wins.
 
 ## What the traveller gets
 

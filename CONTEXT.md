@@ -47,3 +47,17 @@ _Avoid_: Marker Map, admin map
 **Print export**:
 A vector file of the map drawing alone, in one language, that Andreas finishes for print in Illustrator.
 _Avoid_: Operator map (that is the printed sheet as a whole)
+
+### TourDesk
+
+**Ticket**:
+Something TourDesk sells that a traveller books on TourDesk's own site, named by its id in the form `activityId-providerId`, such as `15501-1`. A route's tickets are the ones listed on it in WordPress, and they ride that route.
+_Avoid_: Activity, product, booking
+
+**Tour**:
+A ticket that is not a route's own, shown because it starts near a place: a whale watch, a glacier walk, a day trip.
+_Avoid_: Excursion, activity; "tour" for a route
+
+**Pick**:
+A ticket chosen by hand to show as a tour for a place, a region or the whole site. A place shows its picks first, its nearest tours when it has none, then its region's picks and the site's.
+_Avoid_: Featured tour, recommendation
