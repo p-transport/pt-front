@@ -255,6 +255,7 @@ describe('selecting a route', () => {
       operator: { slug: 'straeto', title: 'Strætó' },
       operatorWebsite: 'https://www.straeto.is',
       bookingUrl: 'https://book.example/57',
+      hasTickets: false,
       places: [{ slug: 'reykjavik', title: 'Reykjavík' }, { slug: 'borgarnes', title: 'Borgarnes' }],
       hiddenByFilter: false,
     })

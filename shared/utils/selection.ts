@@ -106,6 +106,8 @@ export type Panel =
     /** The operator's website, or null when it has none. */
     operatorWebsite: string | null
     bookingUrl: string | null
+    /** WordPress lists TourDesk tickets for the route: the panel keeps room for them. */
+    hasTickets: boolean
     /** The places the route serves, in order. */
     places: { slug: string; title: string }[]
     /** The filter switches the route's mode off: the map highlights nothing. */
@@ -321,6 +323,7 @@ export function selectionView(
           operator: operator ? { slug: operator.slug, title: operator.title } : null,
           operatorWebsite: operator?.website || null,
           bookingUrl: route.bookingUrl || null,
+          hasTickets: route.hasTickets,
           places,
           hiddenByFilter,
         },
