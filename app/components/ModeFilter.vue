@@ -15,6 +15,8 @@
       :title="c.label"
       @click="emit('toggle', c.choice)"
     >
+      <!-- On is told by the check as well as the fill. -->
+      <Check v-if="filter[c.choice]" :size="14" :stroke-width="3" aria-hidden="true" />
       <component :is="c.icon" :size="20" aria-hidden="true" />
       <span class="mode-label">{{ c.label }}</span>
     </button>
@@ -22,7 +24,7 @@
 </template>
 
 <script setup lang="ts">
-import { Bus, Plane, Ship } from '@lucide/vue'
+import { Bus, Check, Plane, Ship } from '@lucide/vue'
 import type { FilterChoice, ModeFilter } from '~~/shared/utils/selection'
 
 defineProps<{ filter: ModeFilter }>()
@@ -78,7 +80,7 @@ const choices: { choice: FilterChoice, label: string, icon: typeof Bus }[] = [
   }
 }
 
-/* On: the filled state, with the icon as well as the colour. */
+/* On: the filled state, with a check before the icon as well as the fill. */
 .mode-toggle[aria-pressed='true'] {
   background: var(--color-text);
   border-color: var(--color-text);
