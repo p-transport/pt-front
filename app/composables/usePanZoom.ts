@@ -19,8 +19,8 @@ export interface PanZoomState {
 }
 
 export interface PanZoomOptions {
-  /** The view to open with, given the element's width in CSS pixels. */
-  start: (width: number) => PanZoomState
+  /** The view to open with, given the element's width and height in CSS pixels. */
+  start: (width: number, height: number) => PanZoomState
   /** Called once the element has a size and the start view is set. */
   onStart?: () => void
 }
@@ -334,7 +334,7 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     if (!size.value.width || !size.value.height) return
     if (!started) {
       started = true
-      set(options.start(size.value.width))
+      set(options.start(size.value.width, size.value.height))
       options.onStart?.()
     }
     else {

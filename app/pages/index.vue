@@ -52,6 +52,7 @@
     <p class="map-credit">
       &copy; 2026 Cartography: Hugarflug ehf / Ingi Gunnar Jóhannsson. Published by
       <a href="https://www.hjolafaerni.is" target="_blank" rel="noopener">Hjólafærni á Íslandi<span class="sr-only"> (opens in a new tab)</span></a>. All rights reserved.
+      <span aria-hidden="true">·</span>{{ ' ' }}<NuxtLink to="/cookies">Cookie settings</NuxtLink>
     </p>
 
     <SelectionPanel v-if="selected.panel" ref="panel" :panel="selected.panel" @close="clearSelection" />
@@ -215,6 +216,23 @@ const startPlaces = ['reykjavik', 'keflavik-international-airport']
 const startPoints = doc.places
   .filter(p => startPlaces.includes(p.slug))
   .map(p => p.symbol?.position ?? p.label.position)
+// On a phone the map ad covers the bottom of the map: its top sits about
+// 185px above the map's bottom edge (88px up, about 96px tall). The start
+// places sit in the part above it, zoomed in further where the map's bottom
+// edge would otherwise hold them behind the ad.
+const PHONE_AD_CLEARANCE = 200
+const LABEL_DEPTH = 8 // drawing units a label reaches below its position
+const startLowest = Math.max(...doc.places
+  .filter(p => startPlaces.includes(p.slug))
+  .flatMap(p => [p.symbol?.position.y ?? -Infinity, p.label.position.y + LABEL_DEPTH]))
+function phoneStart(width: number, height: number) {
+  // A window too short to hold the places above the ad (a phone on its side) keeps the plain start.
+  if (height - PHONE_AD_CLEARANCE < 160) return { center: phoneCenter, zoom: 2 }
+  const fit = Math.min(width / doc.box.width, height / doc.box.height)
+  const below = doc.box.y + doc.box.height - startLowest
+  const zoom = Math.min(4, Math.max(2, PHONE_AD_CLEARANCE / (below * fit)))
+  return { zoom, center: { x: phoneCenter.x, y: phoneCenter.y + PHONE_AD_CLEARANCE / 2 / (fit * zoom) } }
+}
 const phoneCenter = startPoints.length
   ? {
       x: startPoints.reduce((sum, p) => sum + p.x, 0) / startPoints.length,
@@ -224,8 +242,13 @@ const phoneCenter = startPoints.length
 
 const viewport = ref<HTMLElement | null>(null)
 const { view, zoomIn, zoomOut, showWholeMap, reveal, revealArea, isWholeMap, isMaxZoom } = usePanZoom(viewport, doc.box, {
-  start: width => width < 840 ? { center: phoneCenter, zoom: 2 } : { center: wholeMap, zoom: 1 },
-  onStart: () => revealSelection(true),
+  start: (width, height) => width < 840 ? phoneStart(width, height) : { center: wholeMap, zoom: 1 },
+  // Once with the places' positions, then again with their labels as drawn,
+  // which the map renders a frame later.
+  onStart: () => {
+    revealSelection(true)
+    requestAnimationFrame(() => requestAnimationFrame(() => revealSelection(true)))
+  },
 })
 
 const panel = ref<InstanceType<typeof SelectionPanel> | null>(null)
@@ -492,7 +515,7 @@ onMounted(async () => {
 
 .floating-ad-container {
   position: absolute;
-  /* Above the credit and the cookie settings button */
+  /* Above the credit */
   bottom: calc(var(--space-8) + var(--space-5) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
@@ -510,8 +533,7 @@ onMounted(async () => {
   position: absolute;
   right: 0;
   bottom: env(safe-area-inset-bottom, 0px);
-  /* Clear of the cookie settings button in the bottom left corner */
-  max-width: calc(100% - 5rem);
+  max-width: 100%;
   margin: 0;
   padding: var(--space-1) var(--space-2);
   background: var(--color-surface);

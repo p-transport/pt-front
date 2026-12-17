@@ -22,7 +22,8 @@
   </Teleport>
   <Teleport to="#teleports">
     <Transition name="cookie-slide">
-      <NuxtLink v-if="!visible && settled" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
+      <!-- The map page has the link in its credit line instead, clear of the sheet. -->
+      <NuxtLink v-if="!visible && settled && !onMap" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
         <Cookie :size="18" aria-hidden="true" />
       </NuxtLink>
     </Transition>
@@ -30,12 +31,15 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
 import { Cookie } from '@lucide/vue'
 import { CONSENT_ACCEPTED, CONSENT_REJECTED, storeConsent, storedConsent, useConsentBanner } from '~/composables/useConsent'
 
 // Shared, so the cookie page can bring the banner back when the choice is cleared.
 const visible = useConsentBanner()
+// Every map address is the one page keyed `map`.
+const route = useRoute()
+const onMap = computed(() => route.meta.key === 'map')
 const settled = ref(false) // true once a choice has been stored
 
 onMounted(() => {
@@ -137,15 +141,16 @@ function reject() {
   }
 }
 
+/* Equal weight: accepting is not the view's primary action. */
 .btn-accept {
-  color: var(--color-on-action);
-  background: var(--color-action);
-  border: 1px solid var(--color-action);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
 }
 
 @media (hover: hover) {
   .btn-accept:hover {
-    background: var(--color-action-hover);
+    background: var(--color-surface-hover);
   }
 }
 
