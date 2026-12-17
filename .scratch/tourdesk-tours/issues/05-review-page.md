@@ -1,6 +1,6 @@
 # 05: Review page for coordinates, tickets and picks
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
