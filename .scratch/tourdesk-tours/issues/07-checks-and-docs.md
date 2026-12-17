@@ -41,3 +41,19 @@ The cards are checked by hand the way travellers will use them, and the docs des
   3. **Stykkishólmur's "See all"** (vendor 181, "stykkishólmur") lists 4 of the route's 6 tickets.
   4. **TourDesk's text as given** (design question): titles keep TourDesk's capitals ("CLASSIC KAYAKING ADVENTURE") and hyphens ("Stykkishólmur - Flatey"); the seller can differ from the route's operator (Seatours' route sold as "Ferjuleiðir Baldur Breiðafirði", Flybus as "Icelandic Mountain Guides by Icelandia"). The spec passes them on unchanged.
   5. **Local photo host:** the Local site's URL `wp.publictransport.local` does not resolve on this machine; photos can only be seen once it does, or on production.
+
+### Review fixes
+
+All in 077e688 unless noted. `npm test` 114 passed, `npm run typecheck` clean, `NUXT_PUBLIC_API_BASE_URL=http://localhost:10024/wp-json npm run generate` exit 0; Chrome checks in same-origin iframes at 1290 and 320 px, no sideways scroll.
+
+1. **Fixed.** A route's tours take its first and last place's tours in turn, deduped, minus its tickets, capped at 12. `?route=saudarkrokur-drangey` now alternates Hestasport (Sauðárkrókur) and Siglufjörður tours.
+2. **Fixed.** A place's "See all on TourDesk" only when the link is on TourDesk.
+3. **Fixed.** A route with tickets keeps "Book now" in the generated HTML, hides it from mount while tickets load and while they show, and shows it again when none come (checked with `pt/v2/tours` made to reject). A place shows today's tours link in the generated HTML and after loading with no cards, neither while loading.
+4. **Fixed.** The placeholders are in the generated HTML with `visibility: hidden` (room reserved, no grey bars), drawn from mount.
+5. **Fixed.** "·" is `aria-hidden` with an sr-only comma; empty seller, price or duration leave no line and no ", ,"; the empty photo block is `--color-surface-pressed`.
+6. **Fixed.** A failed, non-OK or malformed answer is dropped from the cache, so opening the same route or place again retries. An empty answer stays cached.
+7. **Fixed.** `seeAllUrl()` in `shared/utils/tour-cards.ts` (tested) gives no "See all" for a `/Tour/Item/` page; with tickets showing, such a booking link is still replaced by the cards. Askja and Blue Lagoon routes now show neither.
+8. **Fixed.** Search items' `price` and `currency` (checked: `15501-1` gives `3999.0`, `ISK`, formatted `3.999 ISK`) become "3,999 ISK", whole units; `formattedPrice` when either is missing. The search cache key prefix moved to `pt_td2_`.
+9. **Fixed.** The photo queue is changed under a row lock (`INSERT IGNORE`, as WordPress's upgrader does; stale after 30 s; gives up after about a second), checked with a temporary PHP file, since deleted. `error_log` lines for a failed search (error or HTTP code only) and an unsaved photo (file name only); `pt_tours_photo_dir()` and `PT_TOURS_ID_PATTERN`.
+10. **Not a fault on our side; nothing changed.** `askja-2` is at the caldera (65.03044, -16.74689), which is right. `354839-1` sets its own location to 64.7843, -17.209108, "Vatnajökull National Park": a generic point on the glacier about 35 km south of Askja, though the tour runs at Jökulsárlón. TourDesk's geosearch matches that stored location, so the 10 and 30 km rings find nothing and the 60 km ring finds this tour. Fix: picks for Askja, or ask the seller to correct the location.
+11. **Fixed.** Ticket 03's comment says 28 places, the count in `tourdesk-picks.json`.
