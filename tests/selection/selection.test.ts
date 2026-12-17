@@ -17,8 +17,8 @@ describe('selecting a place', () => {
       toursUrl: null,
       hiddenByFilter: 0,
       routes: [
-        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
-        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
       ],
     })
   })
@@ -89,8 +89,8 @@ describe('selecting an operator', () => {
       logo: null,
       colour: '#dd3333',
       routes: [
-        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
-        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
       ],
       hiddenByFilter: 0,
     })
@@ -358,8 +358,8 @@ describe('a stretch shared by several routes', () => {
       segment: 'seg-shared',
       hiddenByFilter: 0,
       routes: [
-        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
-        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '57', number: '57', start: 'Reykjavík', end: 'Akureyri', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
+        { slug: '65', number: '65', start: 'Borgarnes', end: 'Búðardalur', colour: '#dd3333', mode: 'bus', oneWay: false, operator: { slug: 'straeto', title: 'Strætó' }, bookingUrl: null },
       ],
     })
   })
@@ -402,5 +402,22 @@ describe('a shared stretch with the mode filter on', () => {
     expect(segmentSelection(dataset, map, 'seg-mixed', { bus: false, ferry: true, flight: false })).toEqual({ kind: 'stretch', segment: 'seg-mixed' })
     expect(view.highlight).toEqual({ segments: [], places: [], routes: [] })
     expect(view.panel).toEqual({ kind: 'stretch', segment: 'seg-mixed', routes: [], hiddenByFilter: 3 })
+  })
+})
+
+describe('a one-way route in a list', () => {
+  it('is marked one-way in the place, operator and stretch lists', () => {
+    const { map, dataset } = westFixture()
+    dataset.routes.find(r => r.slug === '65')!.oneWay = true
+
+    const place = selectionView(dataset, map, { kind: 'place', slug: 'borgarnes' })
+    const operator = selectionView(dataset, map, { kind: 'operator', slug: 'straeto' })
+    const stretch = selectionView(dataset, map, { kind: 'stretch', segment: 'seg-borgarnes-budardalur' })
+
+    const oneWayIn = (panel: typeof place.panel) =>
+      panel && 'routes' in panel ? panel.routes.map(r => [r.slug, r.oneWay]) : null
+    expect(oneWayIn(place.panel)).toEqual([['57', false], ['65', true]])
+    expect(oneWayIn(operator.panel)).toEqual([['57', false], ['65', true]])
+    expect(oneWayIn(stretch.panel)).toEqual([['65', true]])
   })
 })

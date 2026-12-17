@@ -147,20 +147,32 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
   const zoomOut = () => go(zoomedAbout(state.value, 1 / STEP, middle()))
   const showWholeMap = () => go({ center: { x: box.x + box.width / 2, y: box.y + box.height / 2 }, zoom: 1 })
   /**
-   * Bring `point` (drawing coordinates) into view at the current zoom,
-   * gliding only when it is not already well inside the element.
+   * Bring `area` (drawing coordinates) whole into view, centred on it,
+   * zooming out only as far as it needs to fit and never zooming in. Does
+   * nothing when it is already well inside the element.
    */
-  function reveal(point: Point, options: { instant?: boolean } = {}) {
+  function revealArea(area: MapBox, options: { instant?: boolean } = {}) {
     const margin = 32
     const scale = fit() * state.value.zoom
     const v = view.value
-    const px = (point.x - v.x) * scale
-    const py = (point.y - v.y) * scale
-    if (px >= margin && px <= size.value.width - margin && py >= margin && py <= size.value.height - margin) return
-    const to = { zoom: state.value.zoom, center: point }
+    const left = (area.x - v.x) * scale
+    const top = (area.y - v.y) * scale
+    const right = (area.x + area.width - v.x) * scale
+    const bottom = (area.y + area.height - v.y) * scale
+    if (left >= margin && right <= size.value.width - margin && top >= margin && bottom <= size.value.height - margin) return
+    const room = { width: size.value.width - 2 * margin, height: size.value.height - 2 * margin }
+    const fits = Math.min(
+      area.width > 0 ? room.width / (area.width * fit()) : Infinity,
+      area.height > 0 ? room.height / (area.height * fit()) : Infinity,
+    )
+    const to = { zoom: Math.min(state.value.zoom, fits), center: { x: area.x + area.width / 2, y: area.y + area.height / 2 } }
     if (options.instant) set(to)
     else go(to)
   }
+
+  /** Bring `point` (drawing coordinates) into view at the current zoom. */
+  const reveal = (point: Point, options: { instant?: boolean } = {}) =>
+    revealArea({ x: point.x, y: point.y, width: 0, height: 0 }, options)
 
   /** Glide to show `area` (drawing coordinates) whole, with `margin` as a share of its size on each side. */
   function showArea(area: MapBox, margin = 0.1) {
@@ -361,5 +373,5 @@ export function usePanZoom(target: Ref<HTMLElement | null>, box: MapBox, options
     el.removeEventListener('keydown', onKeyDown)
   })
 
-  return { view, zoomIn, zoomOut, showWholeMap, showArea, reveal, isWholeMap, isMaxZoom }
+  return { view, zoomIn, zoomOut, showWholeMap, showArea, reveal, revealArea, isWholeMap, isMaxZoom }
 }

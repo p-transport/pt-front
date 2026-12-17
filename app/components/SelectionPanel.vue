@@ -103,7 +103,10 @@
             <ExternalLink :size="14" aria-hidden="true" />
           </a>
         </div>
-        <p v-if="panel.hiddenByFilter" class="panel-empty">The filter on the map hides this route.</p>
+        <p v-if="panel.hiddenByFilter" class="panel-empty">
+          The filter on the map hides this route.
+          <NuxtLink :to="showAll" class="panel-show-all">Show all routes</NuxtLink>
+        </p>
         <h3 class="panel-subheading">Places in order</h3>
         <ol v-if="panel.places.length" class="route-places">
           <li v-for="(p, i) in panel.places" :key="i">
@@ -116,20 +119,30 @@
       <template v-if="panel.kind === 'place' || panel.kind === 'operator' || panel.kind === 'stretch'">
         <ul v-if="panel.routes.length" class="panel-routes" aria-label="Routes">
           <li v-for="r in panel.routes" :key="r.slug" class="route-row">
+            <!-- The link carries the number for a screen reader, so two routes
+                 with the same end points have different names. -->
             <span
               v-if="r.number"
               class="route-badge"
+              aria-hidden="true"
               :style="{ backgroundColor: r.colour, color: badgeTextColour(r.colour) }"
             >{{ r.number }}</span>
             <div class="route-text">
               <p class="route-ends">
-                <NuxtLink :to="keepFilter(`/route/${encodeURIComponent(r.slug)}`)" class="route-link">{{ r.start }} – {{ r.end }}</NuxtLink>
+                <NuxtLink :to="keepFilter(`/route/${encodeURIComponent(r.slug)}`)" class="route-link"><span v-if="r.number" class="sr-only">Route {{ r.number }}, </span>{{ r.start }} – {{ r.end }}</NuxtLink>
               </p>
               <p class="route-meta">
                 <span class="route-mode">
                   <component :is="modeIcon[r.mode]" :size="16" aria-hidden="true" />
                   {{ modeLabel[r.mode] }}
                 </span>
+                <template v-if="r.oneWay">
+                  <span aria-hidden="true">·</span>
+                  <span class="route-mode">
+                    <ArrowRight :size="16" aria-hidden="true" />
+                    One-way
+                  </span>
+                </template>
                 <template v-if="r.operator && panel.kind !== 'operator'">
                   <span aria-hidden="true">·</span>
                   <NuxtLink :to="keepFilter(`/operator/${encodeURIComponent(r.operator.slug)}`)" class="route-operator">{{ r.operator.title }}</NuxtLink>
@@ -142,8 +155,12 @@
             </a>
           </li>
         </ul>
-        <p v-else-if="panel.hiddenByFilter" class="panel-empty">
-          <template v-if="panel.kind === 'stretch'">
+        <p v-else-if="!panel.hiddenByFilter" class="panel-empty">{{ panel.kind === 'place' ? 'No scheduled routes stop here.' : 'No routes listed.' }}</p>
+        <!-- Whenever the filter hides some routes, say so and offer a way out:
+             a shared link can carry a filter its reader never set. -->
+        <p v-if="panel.hiddenByFilter" class="panel-empty">
+          <template v-if="panel.routes.length">{{ hiddenMore(panel) }}</template>
+          <template v-else-if="panel.kind === 'stretch'">
             {{ panel.hiddenByFilter === 1 ? '1 route runs' : `${panel.hiddenByFilter} routes run` }} on this stretch, but the filter on the map hides
             {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
           </template>
@@ -155,8 +172,8 @@
             {{ panel.title }} runs {{ panel.hiddenByFilter === 1 ? '1 route' : `${panel.hiddenByFilter} routes` }}, but the filter on the map hides
             {{ panel.hiddenByFilter === 1 ? 'it' : 'them' }}.
           </template>
+          {{ ' ' }}<NuxtLink :to="showAll" class="panel-show-all">Show all routes</NuxtLink>
         </p>
-        <p v-else class="panel-empty">{{ panel.kind === 'place' ? 'No scheduled routes stop here.' : 'No routes listed.' }}</p>
 
         <a v-if="panel.kind === 'place' && safeUrl(panel.toursUrl)" :href="safeUrl(panel.toursUrl) ?? undefined" target="_blank" rel="noopener" class="panel-tours">
           Find tours around {{ panel.title }}<span class="sr-only"> (opens in a new tab)</span>
@@ -167,6 +184,7 @@
       <template v-else-if="panel.kind === 'operators'">
         <p v-if="panel.hiddenByFilter" class="panel-empty">
           The filter on the map hides {{ panel.hiddenByFilter === 1 ? '1 operator' : `${panel.hiddenByFilter} operators` }}.
+          <NuxtLink :to="showAll" class="panel-show-all">Show all operators</NuxtLink>
         </p>
         <section v-for="group in panel.groups" :key="group.slug" class="operator-group" :aria-labelledby="`group-${group.slug}`">
           <h3 :id="`group-${group.slug}`" class="panel-subheading">{{ group.name }}</h3>
@@ -185,7 +203,7 @@
 
       <NuxtLink v-else-if="panel.kind === 'notFound'" :to="keepFilter('/')" class="panel-tours">Go to the map</NuxtLink>
 
-      <AdSlot class="panel-ad" placement="panel" :place="panel.kind === 'place' ? panel.slug : null" :panel="true" />
+      <AdSlot class="panel-ad" placement="panel" :place="panel.kind === 'place' ? panel.slug : null" :panel="true" @closed="heading?.focus()" />
     </div>
   </section>
 </template>
@@ -236,6 +254,18 @@ function groupLine(group: OperatorGroup): string {
 // Moving between selections keeps the map's mode filter, which lives in the address.
 const route = useRoute()
 const keepFilter = (path: string) => ({ path, query: route.query.modes ? { modes: route.query.modes } : {} })
+
+/** Under a list the filter has shortened: how many more routes it hides. */
+function hiddenMore(panel: Extract<Panel, { kind: 'place' | 'operator' | 'stretch' }>): string {
+  const n = panel.hiddenByFilter
+  const more = n === 1 ? '1 more route' : `${n} more routes`
+  if (panel.kind === 'place') return `${more} ${n === 1 ? 'stops' : 'stop'} here, hidden by the filter on the map.`
+  if (panel.kind === 'stretch') return `${more} ${n === 1 ? 'runs' : 'run'} on this stretch, hidden by the filter on the map.`
+  return `${panel.title} runs ${more}, hidden by the filter on the map.`
+}
+
+// The same selection with the filter off.
+const showAll = computed(() => ({ path: route.path, query: { ...route.query, modes: undefined } }))
 
 const routeCount = (n: number) => n === 0 ? 'No routes' : n === 1 ? '1 route' : `${n} routes`
 
@@ -430,8 +460,10 @@ function onHandleClick() {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.panel-close:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .panel-close:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .panel-close:active {
@@ -538,9 +570,11 @@ function onHandleClick() {
   padding: 0 var(--space-4);
 }
 
-.route-book:hover,
-.panel-tours:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .route-book:hover,
+  .panel-tours:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .route-book:active,
@@ -580,8 +614,10 @@ function onHandleClick() {
   }
 }
 
-.panel-back:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .panel-back:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .panel-back:focus-visible,
@@ -600,9 +636,11 @@ function onHandleClick() {
   text-underline-offset: 2px;
 }
 
-.route-link:hover,
-.route-place:hover {
-  text-decoration-color: currentColor;
+@media (hover: hover) {
+  .route-link:hover,
+  .route-place:hover {
+    text-decoration-color: currentColor;
+  }
 }
 
 .route-link:focus-visible,
@@ -652,8 +690,10 @@ function onHandleClick() {
   text-underline-offset: 2px;
 }
 
-.route-operator:hover {
-  color: var(--color-text);
+@media (hover: hover) {
+  .route-operator:hover {
+    color: var(--color-text);
+  }
 }
 
 .operator-details {
@@ -698,9 +738,11 @@ function onHandleClick() {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.operator-contact-link:hover,
-.operator-row:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .operator-contact-link:hover,
+  .operator-row:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .operator-contact-link:active,
@@ -772,5 +814,13 @@ function onHandleClick() {
 .panel-empty {
   margin: var(--space-3) 0 0;
   color: var(--color-text-secondary);
+}
+
+.panel-show-all {
+  color: var(--color-text);
+  font-weight: var(--weight-semibold);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  white-space: nowrap;
 }
 </style>

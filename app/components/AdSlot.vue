@@ -5,7 +5,8 @@
 
   Props: `placement`, the map's slot or the panel's; `place`, the selected
   place's slug, or null when the selection is not a place; `panel`, whether
-  the panel is open.
+  the panel is open. Emits `closed` once its ad is closed, so the parent can
+  move focus off the button that is gone.
 
   The image is decorative (empty alternative text): the title and text carry
   everything the ad says.
@@ -36,6 +37,7 @@ import { safeUrl } from '~~/shared/utils/safe-url'
 import { useDataset } from '~/composables/useDataset'
 
 const props = defineProps<{ placement: 'map' | 'panel'; place: string | null; panel: boolean }>()
+const emit = defineEmits<{ closed: [] }>()
 
 const STORAGE_KEY = 'pt_closed_ads'
 
@@ -70,6 +72,7 @@ const ad = computed(() => ready.value
 function close() {
   if (!ad.value) return
   closed.value = [...closed.value, ad.value.slug]
+  emit('closed')
   try {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(closed.value))
   } catch {
@@ -109,8 +112,10 @@ function close() {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.ad-link:hover {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .ad-link:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 .ad-link:focus-visible,
@@ -174,9 +179,11 @@ function close() {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.ad-close:hover {
-  background: var(--color-surface-hover);
-  color: var(--color-text);
+@media (hover: hover) {
+  .ad-close:hover {
+    background: var(--color-surface-hover);
+    color: var(--color-text);
+  }
 }
 
 .ad-close:active {

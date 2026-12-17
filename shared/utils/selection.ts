@@ -63,6 +63,7 @@ export interface PanelRoute {
   end: string
   colour: string
   mode: RouteMode
+  oneWay: boolean
   /** Null when the route's operator is not in the dataset. */
   operator: { slug: string; title: string } | null
   bookingUrl: string | null
@@ -160,6 +161,7 @@ function panelRoute(route: DatasetRoute, dataset: Dataset): PanelRoute {
     end: route.end,
     colour: route.colour,
     mode: route.mode,
+    oneWay: route.oneWay,
     operator: operator ? { slug: operator.slug, title: operator.title } : null,
     bookingUrl: route.bookingUrl || null,
   }

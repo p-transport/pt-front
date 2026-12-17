@@ -46,11 +46,12 @@
       placement="map"
       :place="selection.kind === 'place' ? selection.slug : null"
       :panel="Boolean(selected.panel)"
+      @closed="onMapAdClosed"
     />
 
     <p class="map-credit">
       &copy; 2026 Cartography: Hugarflug ehf / Ingi Gunnar Jóhannsson. Published by
-      <a href="https://www.hjolafaerni.is" target="_blank" rel="noopener">Hjólafærni á Íslandi</a>. All rights reserved.
+      <a href="https://www.hjolafaerni.is" target="_blank" rel="noopener">Hjólafærni á Íslandi<span class="sr-only"> (opens in a new tab)</span></a>. All rights reserved.
     </p>
 
     <SelectionPanel v-if="selected.panel" ref="panel" :panel="selected.panel" @close="clearSelection" />
@@ -222,12 +223,18 @@ const phoneCenter = startPoints.length
   : wholeMap
 
 const viewport = ref<HTMLElement | null>(null)
-const { view, zoomIn, zoomOut, showWholeMap, reveal, isWholeMap, isMaxZoom } = usePanZoom(viewport, doc.box, {
+const { view, zoomIn, zoomOut, showWholeMap, reveal, revealArea, isWholeMap, isMaxZoom } = usePanZoom(viewport, doc.box, {
   start: width => width < 840 ? { center: phoneCenter, zoom: 2 } : { center: wholeMap, zoom: 1 },
   onStart: () => revealSelection(true),
 })
 
 const panel = ref<InstanceType<typeof SelectionPanel> | null>(null)
+
+/** Closing the map's ad leaves focus on the panel heading, or on the map. */
+function onMapAdClosed() {
+  if (panel.value) panel.value.focusHeading()
+  else viewport.value?.focus({ preventScroll: true })
+}
 
 /** The middle of a segment's path, for bringing a line into view. */
 function segmentMiddle(index: number) {
@@ -248,7 +255,7 @@ function onPlaceFocus(e: FocusEvent) {
   if (middle) reveal(middle)
 }
 
-/** Keeps the selected place, the middle of a route's or an operator's places, or a stretch in sight. */
+/** Keeps the selected place, all of a route's or an operator's places with their labels, or a stretch in sight. */
 function revealSelection(instant = false) {
   const panel = selected.value.panel
   if (panel?.kind === 'stretch') {
@@ -259,16 +266,28 @@ function revealSelection(instant = false) {
   const slugs = panel?.kind === 'operator'
     ? dataset.value.routes.filter(r => r.operatorSlug === panel.slug).flatMap(r => r.placeSlugs)
     : panel?.kind === 'route' ? panel.places.map(p => p.slug) : selected.value.highlight.places.slice(0, 1)
-  const points = doc.places.filter(p => slugs.includes(p.slug)).map(p => p.symbol?.position ?? p.label.position)
-  if (!points.length) return
-  reveal({
-    x: points.reduce((sum, p) => sum + p.x, 0) / points.length,
-    y: points.reduce((sum, p) => sum + p.y, 0) / points.length,
+  // Each place's mark and label as drawn (the map's units are the drawing's),
+  // or its position before the map has rendered.
+  const boxes = doc.places.filter(p => slugs.includes(p.slug)).map((p) => {
+    const drawn = viewport.value?.querySelector<SVGGraphicsElement>(`[data-slug="${CSS.escape(p.slug)}"]`)?.getBBox()
+    const at = p.symbol?.position ?? p.label.position
+    return drawn ?? { x: at.x, y: at.y, width: 0, height: 0 }
+  })
+  if (!boxes.length) return
+  const x = Math.min(...boxes.map(b => b.x))
+  const y = Math.min(...boxes.map(b => b.y))
+  revealArea({
+    x,
+    y,
+    width: Math.max(...boxes.map(b => b.x + b.width)) - x,
+    height: Math.max(...boxes.map(b => b.y + b.height)) - y,
   }, { instant })
 }
 
-// Opening a selection moves focus to the panel heading.
-watch(() => JSON.stringify(selection.value), async () => {
+// Opening a selection moves focus to the panel heading. On an address with
+// no generated page the panel appears only once the refresh has answered,
+// with the selection unchanged, so its appearing counts as opening too.
+watch(() => `${JSON.stringify(selection.value)} ${selected.value.panel?.kind ?? ''}`, async () => {
   await nextTick()
   if (selected.value.panel) panel.value?.focusHeading()
   // After the map has taken its new size beside or above the panel.
@@ -379,6 +398,11 @@ onMounted(async () => {
   .map-home--panel .floating-ad-container {
     left: calc(50% + 200px);
   }
+
+  /* The credit wraps within the map beside the panel, not under it. */
+  .map-home--panel .map-credit {
+    max-width: calc(100% - 400px);
+  }
 }
 
 .map-filter {
@@ -436,8 +460,10 @@ onMounted(async () => {
   transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.map-button:hover:not(:disabled) {
-  background: var(--color-surface-hover);
+@media (hover: hover) {
+  .map-button:hover:not(:disabled) {
+    background: var(--color-surface-hover);
+  }
 }
 
 .map-button:active:not(:disabled) {

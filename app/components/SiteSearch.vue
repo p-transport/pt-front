@@ -39,6 +39,8 @@
         <span class="search-option-title">{{ result.title }}</span>
         <span class="search-option-kind">{{ result.kind === 'place' ? 'Place' : 'Operator' }}</span>
       </li>
+      <!-- Not an option: the status line says the same to a screen reader. -->
+      <li v-if="more" class="search-more" role="none" aria-hidden="true">Keep typing to narrow the list.</li>
     </ul>
     <p v-else-if="noMatch" class="search-empty">{{ emptyText }}</p>
 
@@ -65,7 +67,10 @@ const query = ref('')
 const open = ref(false)
 const active = ref(-1)
 
-const results = computed(() => searchDataset(dataset.value, query.value, limit))
+// One more than is shown, to tell whether the list is cut.
+const found = computed(() => searchDataset(dataset.value, query.value, limit + 1))
+const results = computed(() => found.value.slice(0, limit))
+const more = computed(() => found.value.length > limit)
 const hasQuery = computed(() => query.value.trim() !== '')
 const listOpen = computed(() => open.value && results.value.length > 0)
 const noMatch = computed(() => open.value && hasQuery.value && results.value.length === 0)
@@ -76,6 +81,7 @@ const announcement = computed(() => {
   if (!open.value || !hasQuery.value) return ''
   const n = results.value.length
   if (n === 0) return emptyText.value
+  if (more.value) return `First ${n} matches. Keep typing to narrow the list.`
   return `${n} ${n === 1 ? 'match' : 'matches'}`
 })
 
@@ -199,6 +205,12 @@ function onFocusOut(e: FocusEvent) {
 
 .search-option-kind {
   flex-shrink: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+}
+
+.search-more {
+  padding: var(--space-2) var(--space-3);
   color: var(--color-text-secondary);
   font-size: var(--text-sm);
 }
