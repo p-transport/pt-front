@@ -1,6 +1,6 @@
 # 06: Tag segments and places
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
