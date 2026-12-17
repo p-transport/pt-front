@@ -1,6 +1,6 @@
 # 04: Ticket and tour cards in the panels
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 

@@ -1,6 +1,6 @@
 # 02: Propose place coordinates
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 

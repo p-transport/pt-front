@@ -1,6 +1,6 @@
 # 03: Propose route tickets and picked tours
 
-Status: ready-for-agent
+Status: claimed
 
 ## Parent
 
