@@ -24,15 +24,36 @@ TourDesk affiliate access API v1.0, described at `https://api.tourdesk.io/swagge
 - `GET /api/v1.0/Vendor` lists vendors with their ids.
 - Availability and `POST /TourBooking/{id}` exist and are not used here.
 
+## What the API showed (read-only calls with the key, 2026-12-17)
+
+- The key works. No order was created.
+- Ticket links are credited to this affiliate: every `tourUrl` starts with `https://publictransport.tourdesk.is/`.
+- Prices come in ISK only, already formatted ("3.999 ISK"). Search has no language setting and answers in English. Tour details take a language: `en` and `de` work, `is` fails with a 500.
+- `page` counts from 0. Asking for page 1 of a short list returns nothing.
+- A ticket's id is `activityId-providerId`, for example `15501-1`. `activityIds: ["15501-1", "15504-1"]` returns exactly those tickets. A bare `15501` fails with a 500.
+- Searching by phrase is loose. `"Flybus"` returns the four Flybus tickets and also a luggage storage ticket; `Highland bus` returns 207 tours. Searching by vendor is exact (Gentle Giants: 3 tickets; Baldur with "stykkishólmur": 4).
+- A search item has a thumbnail (`photoUrl` on `cdn.tourdesk.io`), a title, the seller, price and duration. Its `description` is HTML with inline styles and `availableDates` is empty, so cards use neither.
+- The responses carry no rate-limit or cache headers.
+- `GET /Vendor` lists 4308 sellers worldwide, not only those this affiliate sells.
+
+Of the ten routes that link to TourDesk today, five links return nothing through the API:
+
+| Route | Today's link | Through the API |
+| --- | --- | --- |
+| `kef-airport-reykjavik` | search "Flybus" | 5 tickets, one of them luggage storage |
+| `stykkisholmur-flatey-brjanslaekur` | vendor 181, "stykkishólmur" | 4 tickets, all Baldur |
+| `husavik-flatey-skjalfandi` | vendor 15 | 3 Gentle Giants whale tours, none of them this route |
+| `bolungarvik-hornstrandir` | vendor 11201 | nothing |
+| `hb1-reykjavik-thorsmork`, `reykjavik-skogar`, `iceland-on-your-own-hiking-pass` | vendor 10542 | nothing; the vendor is not in the list |
+| `kef-airport-blue-lagoon-2`, `reykjavik-blue-lagoon-2`, `myvatn-herdubreidarlindir-askja` | tickets 3190, 1353, 25007 | the tickets no longer exist |
+
+Whether those links also fail for a visitor on TourDesk's own pages was not checked.
+
 ## How a route finds its tickets
 
-Ten routes already carry a TourDesk address in their booking link, and each address holds what a search needs:
+Each route gets one optional field in WordPress: the list of its ticket ids (`15501-1, 15504-1`). The plugin asks `TourSearch` for exactly those. A vendor id or a search phrase is not used for matching, since a phrase pulls in unrelated tickets and a vendor's list holds tours that are not this route.
 
-- a vendor id (`?vendor=11201`), sometimes with a search phrase (`searchParameter=…`);
-- a search phrase alone (`Transfer?searchParameter="Flybus"`);
-- one ticket (`Tour/Item/3190/1/…`, activity 3190 of provider 1).
-
-Proposed: each route gets three optional fields in WordPress (vendor ids, search phrase, ticket ids) and the plugin turns them into one `TourSearch` call. A migration fills them from today's booking links. The booking link stays as the fallback and as the "See all on TourDesk" link under the cards.
+The maintainer picks the tickets. A helper on the route's edit screen can search TourDesk by phrase or vendor and offer the results to tick. The booking link stays as the fallback and as the "See all on TourDesk" link under the cards.
 
 ## How the data reaches the site
 
@@ -45,25 +66,23 @@ Only routes with TourDesk fields make a request.
 
 ## Open questions
 
-Need the API key to answer (read-only calls):
+Still open about the API:
 
-- Does `tourUrl` point at `publictransport.tourdesk.is`, so sales are credited to this affiliate?
-- Does a search by vendor and phrase return the same tickets as today's links for the ten routes?
-- Which languages (`culture`) and which currency do results come in?
-- Are there rate limits, and how fresh must prices be? That sets the cache time.
-- How many tickets does a typical route return? That sets how many cards to show.
+- Rate limits and how often prices change. Ask TourDesk; until then cache each route's answer for an hour.
+- Whether TourDesk can answer in Icelandic.
 
 For Arnór:
 
 - Should a ticket's photo be shown, or text only? Photos load from TourDesk's servers on every panel open.
 - Should a `ticket_click` analytics event replace `booking_click` for these, or be sent beside it?
+- Which tickets belong to each route, starting with the eight routes above whose links return nothing or the wrong tickets.
 - Do TourDesk's terms allow showing their prices and photos on our own pages?
 
 ## Rough shape of the work
 
-1. Explore the API with the key and settle the open questions above.
-2. Plugin: key setting, route fields and their migration, the tickets endpoint with caching and a failure path.
+1. Arnór picks the tickets for each route and asks TourDesk about rate limits and terms.
+2. Plugin: key setting, the ticket ids field and the picker, the tickets endpoint with caching and a failure path.
 3. Site: ticket cards in the route panel, loading and failure states, the fallback link, analytics.
 4. Checks: the ten routes by hand against TourDesk, phone widths, keyboard and screen reader.
 
-Test seams to agree in the spec: the pure function that turns a route's fields into a search request, and the one that turns a search answer into cards.
+Test seams to agree in the spec: the pure function that turns a route's ticket ids into a search request, and the one that turns a search answer into cards.
