@@ -107,3 +107,27 @@ describe('search ranking', () => {
     expect(titles(searchDataset(many, 'stop', 5))[0]).toBe('Stop 00')
   })
 })
+
+describe('searching for a route by its number', () => {
+  const withRoutes = {
+    ...data,
+    routes: [
+      { slug: 'reykjavik-hofn', number: '52', start: 'Reykjavík', end: 'Höfn' },
+      { slug: 'reykjavik-borgarnes', number: '57', start: 'Reykjavík', end: 'Akureyri' },
+      { slug: 'flybus-transfer', number: 'TXL', start: 'Keflavík Airport', end: 'Reykjavík' },
+      { slug: 'no-number', number: '', start: 'Hella', end: 'Höfn' },
+    ],
+  }
+
+  it('finds route 52 when typing "52", named by its number and end points', () => {
+    expect(searchDataset(withRoutes, '52')).toEqual([{ kind: 'route', slug: 'reykjavik-hofn', title: '52 Reykjavík – Höfn' }])
+  })
+
+  it('finds a lettered route number whatever the case', () => {
+    expect(searchDataset(withRoutes, 'txl').map(r => r.slug)).toEqual(['flybus-transfer'])
+  })
+
+  it('does not list routes for a place name', () => {
+    expect(searchDataset(withRoutes, 'hofn').map(r => r.kind)).not.toContain('route')
+  })
+})

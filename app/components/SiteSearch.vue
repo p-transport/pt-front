@@ -1,6 +1,6 @@
 <template>
   <div role="search" class="nav-search" @focusout="onFocusOut">
-    <label for="site-search" class="sr-only">Search places and operators</label>
+    <label for="site-search" class="sr-only">Search places, operators and route numbers</label>
     <Search class="nav-search-icon" :size="18" aria-hidden="true" />
     <input
       id="site-search"
@@ -23,7 +23,7 @@
       @focus="open = true"
     >
 
-    <ul v-if="listOpen" id="site-search-list" role="listbox" aria-label="Matching places and operators" class="search-list">
+    <ul v-if="listOpen" id="site-search-list" role="listbox" aria-label="Matching places, operators and routes" class="search-list">
       <li
         v-for="(result, i) in results"
         :id="`site-search-option-${i}`"
@@ -37,7 +37,7 @@
         @pointermove="active = i"
       >
         <span class="search-option-title">{{ result.title }}</span>
-        <span class="search-option-kind">{{ result.kind === 'place' ? 'Place' : 'Operator' }}</span>
+        <span class="search-option-kind">{{ kindLabel[result.kind] }}</span>
       </li>
       <!-- Not an option: the status line says the same to a screen reader. -->
       <li v-if="more" class="search-more" role="none" aria-hidden="true">Keep typing to narrow the list.</li>
@@ -74,7 +74,8 @@ const more = computed(() => found.value.length > limit)
 const hasQuery = computed(() => query.value.trim() !== '')
 const listOpen = computed(() => open.value && results.value.length > 0)
 const noMatch = computed(() => open.value && hasQuery.value && results.value.length === 0)
-const emptyText = computed(() => `No places or operators match ‘${query.value.trim()}’.`)
+const kindLabel: Record<SearchResult['kind'], string> = { place: 'Place', operator: 'Operator', route: 'Route' }
+const emptyText = computed(() => `No places, operators or routes match ‘${query.value.trim()}’.`)
 const activeId = computed(() => (listOpen.value && active.value >= 0 ? `site-search-option-${active.value}` : undefined))
 
 const announcement = computed(() => {
@@ -90,12 +91,10 @@ function close() {
   active.value = -1
 }
 
-/** A pick goes to the place's or operator's address and keeps the mode filter. */
+/** A pick goes to the place's, operator's or route's address and keeps the mode filter. */
 function pick(result: SearchResult) {
   $track('search', { slug: result.slug, kind: result.kind, search_term: query.value.trim() })
-  const path = result.kind === 'place'
-    ? `/place/${encodeURIComponent(result.slug)}`
-    : `/operator/${encodeURIComponent(result.slug)}`
+  const path = `/${result.kind}/${encodeURIComponent(result.slug)}`
   const modes = route.query.modes
   router.push({ path, query: modes ? { modes } : {} })
   query.value = ''

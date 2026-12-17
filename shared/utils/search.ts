@@ -1,9 +1,10 @@
 // Search matching (spec, "Site"): places and operators by name, ignoring case
-// and accents and reading þ, ð and æ as th, d and ae, so "Hofn" finds Höfn.
+// and accents and reading þ, ð and æ as th, d and ae, so "Hofn" finds Höfn;
+// routes by their number, so "52" finds route 52.
 // Pure, so the tests and the search field read the same answer.
 
 export interface SearchResult {
-  kind: 'place' | 'operator'
+  kind: 'place' | 'operator' | 'route'
   slug: string
   title: string
 }
@@ -11,6 +12,13 @@ export interface SearchResult {
 interface Named {
   slug: string
   title: string
+}
+
+interface Numbered {
+  slug: string
+  number: string
+  start: string
+  end: string
 }
 
 /** A name or a query in the form that is compared: lower case, no accents, þ ð æ as th d ae. */
@@ -34,14 +42,18 @@ function rank(name: string, query: string): number | null {
   return name.includes(query) ? 3 : null
 }
 
+const kindOrder: SearchResult['kind'][] = ['place', 'operator', 'route']
+
 /**
- * The places and operators whose names match what was typed, best first: the
- * whole name, then names that start with it, then words that start with it,
- * then names that contain it. Equal matches list places before operators, then
- * by name. Nothing matches an empty query.
+ * The places and operators whose names match what was typed, and the routes
+ * whose numbers do, best first: the whole name or number, then names and
+ * numbers that start with it, then words that start with it, then names that
+ * contain it. Equal matches list places, then operators, then routes, then by
+ * name. A route is named by its number and end points. Nothing matches an
+ * empty query.
  */
 export function searchDataset(
-  data: { places: Named[]; operators: Named[] },
+  data: { places: Named[]; operators: Named[]; routes?: Numbered[] },
   query: string,
   limit = Infinity,
 ): SearchResult[] {
@@ -57,9 +69,15 @@ export function searchDataset(
   }
   collect(data.places, 'place')
   collect(data.operators, 'operator')
+  for (const { slug, number, start, end } of data.routes ?? []) {
+    const name = foldName(number)
+    if (!name) continue
+    const r = name === q ? 0 : name.startsWith(q) ? 1 : null
+    if (r !== null) found.push({ result: { kind: 'route', slug, title: `${number} ${start} – ${end}` }, rank: r, name })
+  }
   found.sort((a, b) =>
     a.rank - b.rank
-    || (a.result.kind === b.result.kind ? 0 : a.result.kind === 'place' ? -1 : 1)
+    || kindOrder.indexOf(a.result.kind) - kindOrder.indexOf(b.result.kind)
     || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))
   return found.slice(0, limit).map(f => f.result)
 }

@@ -35,7 +35,7 @@ Each event fires once per action.
 | `place_select` | A place opens: tapped on the map, followed from the panel, picked in search, or opened from its address (`/place/{slug}`) | `slug`: the place's slug |
 | `route_select` | A route opens: its line or badge tapped on the map, followed from the panel, or opened from its address (`/route/{slug}`) | `slug`: the route's slug |
 | `operator_select` | An operator opens: followed from the panel or the operator list, picked in search, or opened from its address (`/operator/{slug}`) | `slug`: the operator's slug |
-| `search` | A search result is picked | `slug`: the picked place's or operator's slug; `kind`: `place` or `operator`; `search_term`: what was typed |
+| `search` | A search result is picked | `slug`: the picked place's, operator's or route's slug; `kind`: `place`, `operator` or `route`; `search_term`: what was typed |
 | `filter` | A mode filter toggle is pressed | `slug`: the choice, `bus`, `ferry` or `flight`; `on`: `true` when the press turned it on |
 | `booking_click` | A "Book now" link is followed, on a route's panel or in a list of routes | `slug`: the route's slug |
 | `ad_click` | An ad is followed | `slug`: the ad's slug; `placement`: `map` or `panel` |
@@ -44,6 +44,6 @@ Each event fires once per action.
 Notes:
 
 - The three `*_select` events follow the address, so moving back and forward through history sends them again, while a filter change, which keeps the selection, does not. An unknown slug sends nothing.
-- Picking a search result sends `search` and then the `place_select` or `operator_select` for the page it opens.
+- Picking a search result sends `search` and then the `place_select`, `operator_select` or `route_select` for the page it opens.
 - A shared stretch ("Routes on this stretch") and the operator list send no select event.
 - The link events fire on a click or tap, including Enter on a focused link. Opening a link from its context menu sends nothing.
