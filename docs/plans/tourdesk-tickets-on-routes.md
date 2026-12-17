@@ -6,7 +6,7 @@ Status: draft plan, not approved. Written 2026-12-16. To be built after the phas
 
 A route's panel shows the tickets TourDesk sells for that route as cards: photo, title, price, duration and the seller. Tapping a card opens that ticket on TourDesk, where the traveller books and pays. Today the same panel has one "Book now" link that opens a TourDesk search page.
 
-Out of scope for this plan: choosing dates or passengers on our site, availability, creating orders, and TourDesk content on places, operators or a separate tours page.
+Out of scope for this plan: choosing dates or passengers on our site, availability and creating orders. Tours that are not tied to a route are explored in their own section below and are not decided yet.
 
 ## Decisions made (Arnór, 2026-12-16)
 
@@ -63,6 +63,36 @@ The maintainer picks the tickets. A helper on the route's edit screen can search
 4. Generated pages keep the plain link in their HTML. The cards are added in the browser, since prices change more often than deploys.
 
 Only routes with TourDesk fields make a request.
+
+## Exploration: tours not tied to a route
+
+Asked by Arnór on 2026-12-17: how the site could also sell tours that are not a route's tickets. Nothing here is decided.
+
+What the API can find them by (read-only calls, 2026-12-17). This affiliate can sell 1747 tours.
+
+- **Position on the real map works.** A search with a latitude, a longitude and a radius in metres returns the tours around that point: 24 within 30 km of Ísafjörður, 11 around Höfn, 149 within 20 km of Akureyri.
+- **Attraction by name works.** TourDesk has 26 attractions (Golden Circle, South Coast, Westfjords, Lake Mývatn, Landmannalaugar, Þórsmörk, Askja, Westman Islands and others). "Westfjords" returns 34 tours.
+- **Tag by name works.** 133 tags (Whale Watching, Hiking, Hot Springs, Northern Lights, Airport/City Transfers and others). "Whale Watching" returns 42.
+- **A phrase works, loosely.** "Akureyri" returns 155 tours, "Höfn" 17, some of them unrelated. This is what 131 places' "tours" links do today.
+- **Region, travel method and the bestseller flag did not filter.** Each returned all 1747 tours, whether the ids were sent as the API describes or not.
+
+Places in WordPress have a name, a region and a tours link. They have no coordinates.
+
+Ways to use it, smallest first:
+
+1. **Tours near a place.** A place's panel shows the three or four tours closest to it, with "See all on TourDesk" below. Needs a latitude and longitude on each of the 158 places in WordPress (filled once, by a lookup that Arnór checks), or falls back to today's phrase. It reuses the cards, the endpoint and the cache built for routes. A small place far from everything shows nothing, or widens its radius.
+2. **Hand-picked tours.** The maintainer attaches chosen ticket ids to a place, a region or the whole site, the way ads are attached today, and they show as cards. Full control and no surprises, but someone has to keep the lists current.
+3. **A tours page.** One page to browse all tours by attraction and tag, with its own search, each card linking out. This is a second product beside the map: 1747 tours need paging, filters and an order to sort by, and TourDesk's own site already does it.
+4. **Tours in the site search.** Typing "whale" offers tours beside places and routes. Each keystroke would need a call through the plugin, so it is slower than today's instant search.
+
+Recommended: 1, with 2 as an override (a place with hand-picked tours shows those instead of the nearest). Together they put tours where a traveller is already looking at a place, and need no new page. 3 and 4 wait until the cards have shown whether people tap them.
+
+Open for this part:
+
+- Where the coordinates come from and who checks them.
+- How tours are ordered when many are near (Akureyri has 149): TourDesk's order, price, or hand-picked first.
+- Whether tours and a route's tickets may show in the same panel, and which comes first.
+- Whether a place's tours count as ads for the "Ad" label and the consent rules.
 
 ## Open questions
 
