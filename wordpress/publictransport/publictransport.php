@@ -18,4 +18,5 @@ require_once __DIR__ . '/includes/fields.php';
 require_once __DIR__ . '/includes/service-types.php';
 require_once __DIR__ . '/includes/dataset.php';
 require_once __DIR__ . '/includes/cleanup.php';
+require_once __DIR__ . '/includes/route-review.php';
 require_once __DIR__ . '/includes/ads.php';

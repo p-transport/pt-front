@@ -1,5 +1,5 @@
 {
-  "version": "b5243f597bff",
+  "version": "3639db39f933",
   "places": [
     {
       "slug": "265",
@@ -40,6 +40,12 @@
     {
       "slug": "akureyri",
       "title": "Akureyri",
+      "region": "north-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Akureyri"
+    },
+    {
+      "slug": "akureyri-airport",
+      "title": "Akureyri Airport",
       "region": "north-iceland",
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Akureyri"
     },
@@ -202,6 +208,12 @@
     {
       "slug": "egilsstadir",
       "title": "Egilsstaðir",
+      "region": "east-iceland",
+      "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Egilssta%C3%B0ir"
+    },
+    {
+      "slug": "egilsstadir-airport",
+      "title": "Egilsstaðir Airport",
       "region": "east-iceland",
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=Egilssta%C3%B0ir"
     },
@@ -573,7 +585,7 @@
     },
     {
       "slug": "litli-arsskogssandur-crossroads",
-      "title": "Litli Ársskógssandur Crossroads",
+      "title": "Litli Árskógssandur Crossroads",
       "region": "north-iceland",
       "toursUrl": "https://publictransport.tourdesk.is/en/Tour?searchParameter=%C3%81rsk%C3%B3gssandur%20crossroads&regions=9"
     },
@@ -1152,7 +1164,7 @@
       "start": "Akureyri",
       "end": "Grímsey",
       "placeSlugs": [
-        "akureyri",
+        "akureyri-airport",
         "grimsey"
       ],
       "operatorSlug": "nordlandair",
@@ -1176,7 +1188,6 @@
         "nordausturvegur",
         "godafoss-fossholl",
         "einarsstadaskali",
-        "laugar",
         "adaldalsvegur",
         "husavik"
       ],
@@ -1219,7 +1230,7 @@
       "start": "Akureyri",
       "end": "Þórshöfn",
       "placeSlugs": [
-        "akureyri",
+        "akureyri-airport",
         "thorshofn"
       ],
       "operatorSlug": "nordlandair",
@@ -1238,7 +1249,7 @@
       "start": "Akureyri",
       "end": "Vopnafjörður",
       "placeSlugs": [
-        "akureyri",
+        "akureyri-airport",
         "vopnafjordur"
       ],
       "operatorSlug": "nordlandair",
@@ -1521,6 +1532,7 @@
       "end": "Fellabær",
       "placeSlugs": [
         "egilsstadir",
+        "egilsstadir-airport",
         "fellabaer"
       ],
       "operatorSlug": "mulathing",
@@ -1940,7 +1952,7 @@
       "end": "Akureyri",
       "placeSlugs": [
         "reykjavik",
-        "akureyri"
+        "akureyri-airport"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1e73be",
@@ -1960,7 +1972,6 @@
       "placeSlugs": [
         "reykjavik",
         "vallargrundkjalarnes",
-        "akranes",
         "melahverfi",
         "borgarnes",
         "bifrost",
@@ -2047,7 +2058,7 @@
       "end": "Egilsstaðir",
       "placeSlugs": [
         "reykjavik",
-        "egilsstadir"
+        "egilsstadir-airport"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1B61AA",
@@ -2114,8 +2125,7 @@
       "end": "Höfn",
       "placeSlugs": [
         "reykjavik",
-        "hofn-airport",
-        "hofn"
+        "hofn-airport"
       ],
       "operatorSlug": "eagle-air",
       "colour": "#db324b",
@@ -2153,8 +2163,7 @@
       "end": "Ísafjörður",
       "placeSlugs": [
         "reykjavik",
-        "isafjordur-airport",
-        "isafjordur"
+        "isafjordur-airport"
       ],
       "operatorSlug": "icelandair",
       "colour": "#1B61AA",
@@ -2407,7 +2416,8 @@
       "end": "Egilsstaðir",
       "placeSlugs": [
         "266",
-        "egilsstadir"
+        "egilsstadir",
+        "egilsstadir-airport"
       ],
       "operatorSlug": "straeto",
       "colour": "#dd3333",
