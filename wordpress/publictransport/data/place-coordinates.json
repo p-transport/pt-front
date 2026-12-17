@@ -5,7 +5,7 @@
     "lng": -13.81716,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Borgarfjörður - Fjarðarborg' (node 9524090060)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "266": {
     "title": "Seyðisfjörður",
@@ -13,7 +13,7 @@
     "lng": -14.00490,
     "source": "OpenStreetMap (Overpass): place=town 'Seyðisfjörður' (node 249086462)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "300": {
     "title": "Freysnes",
@@ -22,7 +22,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Freysnes' (node 9363072183)",
     "confidence": "high",
     "note": "Stop at Hótel Skaftafell on the Ring Road; a farm in Egilsstaðir shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "3769": {
     "title": "Snæfellsjökull",
@@ -31,7 +31,7 @@
     "source": "OpenStreetMap Nominatim: natural=glacier 'Snæfellsjökull'",
     "confidence": "medium",
     "note": "Representative point: the glacier centre (summit area). No route serves it; tours start from Arnarstapi, Hellissandur and Ólafsvík.",
-    "status": "proposed"
+    "status": "approved"
   },
   "adaldalsvegur": {
     "title": "Aðaldalsvegur",
@@ -40,7 +40,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Aðaldalsvegur' (node 11459961407)",
     "confidence": "medium",
     "note": "A road, not a settlement: the OSM stop named Aðaldalsvegur, on Aðaldalsvegur between Einarsstaðaskáli and Húsavík. Check where the bus actually stops.",
-    "status": "proposed"
+    "status": "approved"
   },
   "akranes": {
     "title": "Akranes",
@@ -48,7 +48,7 @@
     "lng": -22.08335,
     "source": "OpenStreetMap (Overpass): place=town 'Akranes' (node 122273962)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "akureyri": {
     "title": "Akureyri",
@@ -56,7 +56,7 @@
     "lng": -18.11218,
     "source": "OpenStreetMap Nominatim: place=town 'Akureyri'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "akureyri-airport": {
     "title": "Akureyri Airport",
@@ -64,7 +64,7 @@
     "lng": -18.07332,
     "source": "OpenStreetMap Nominatim: aeroway=aerodrome 'Akureyrarflugvöllur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "arnarstapi": {
     "title": "Arnarstapi",
@@ -73,7 +73,7 @@
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Arnarstapi' on Snæfellsnes",
     "confidence": "high",
     "note": "A farm in Borgarbyggð shares the name; Snæfellsnes (west-iceland, tourist hamlet) chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "arskogssandur": {
     "title": "Árskógssandur",
@@ -82,7 +82,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Árskógssandur' (node 2623368273)",
     "confidence": "high",
     "note": "Hrísey ferry harbour.",
-    "status": "proposed"
+    "status": "approved"
   },
   "asbyrgi": {
     "title": "Ásbyrgi",
@@ -91,7 +91,7 @@
     "source": "OpenStreetMap Nominatim: place=locality 'Ásbyrgi' (Norðurþing)",
     "confidence": "high",
     "note": "Several houses elsewhere share the name; the canyon in Norðurþing chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "askja-2": {
     "title": "Askja",
@@ -100,7 +100,7 @@
     "source": "OpenStreetMap Nominatim: natural=volcano 'Askja'",
     "confidence": "medium",
     "note": "Representative point: the caldera. Buses stop at the Vikraborgir car park about 2-3 km north-east; check whether that is better.",
-    "status": "proposed"
+    "status": "approved"
   },
   "baula": {
     "title": "Baula",
@@ -109,7 +109,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Baula' (node 2291676606)",
     "confidence": "medium",
     "note": "The Baulan service station at the Ring Road / road 50 junction, not the mountain Baula (about 20 km north). Neighbours Varmalandsskóli and Reykholt V fit.",
-    "status": "proposed"
+    "status": "approved"
   },
   "bifrost": {
     "title": "Bifröst",
@@ -117,7 +117,7 @@
     "lng": -21.55225,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Bifröst' (node 6376623293)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "bildudalur": {
     "title": "Bíldudalur",
@@ -125,7 +125,7 @@
     "lng": -23.59886,
     "source": "OpenStreetMap Nominatim: place=village 'Bíldudalur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "bildudalur-airport": {
     "title": "Bíldudalur Airport",
@@ -133,7 +133,7 @@
     "lng": -23.54554,
     "source": "OpenStreetMap Nominatim: aeroway=aerodrome 'Bíldudalsflugvöllur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "blafjoll": {
     "title": "Bláfjöll",
@@ -142,7 +142,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Bláfjöll' (node 13326117773)",
     "confidence": "high",
     "note": "Ski area stop; a peak in Rangárþing eystra shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "blonduos-2": {
     "title": "Blönduós",
@@ -150,7 +150,7 @@
     "lng": -20.27595,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Blönduós' (node 693747737)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "blue-lagoon": {
     "title": "Blue Lagoon",
@@ -158,7 +158,7 @@
     "lng": -22.44935,
     "source": "OpenStreetMap Nominatim: leisure=resort 'Bláa lónið'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "bolungarvik": {
     "title": "Bolungarvík",
@@ -166,7 +166,7 @@
     "lng": -23.25073,
     "source": "OpenStreetMap (Overpass): place=town 'Bolungarvík' (node 256613036)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "borg": {
     "title": "Borg",
@@ -175,7 +175,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Borg í Grímsnesi' (node 1781724742)",
     "confidence": "high",
     "note": "Many farms are called Borg; Borg í Grímsnesi chosen, between its neighbours Selfoss and Reykholt S.",
-    "status": "proposed"
+    "status": "approved"
   },
   "borgarnes": {
     "title": "Borgarnes",
@@ -184,7 +184,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Borgarnes' (node 694333712)",
     "confidence": "high",
     "note": "Stop at Hyrnan / N1 by the bridge.",
-    "status": "proposed"
+    "status": "approved"
   },
   "brautarholt": {
     "title": "Brautarholt",
@@ -193,7 +193,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Brautarholt' (node 1953299305)",
     "confidence": "high",
     "note": "Several farms share the name; Brautarholt in Skeiða- og Gnúpverjahreppur chosen, near its neighbours Flúðir, Laugarás and Laugarvatn.",
-    "status": "proposed"
+    "status": "approved"
   },
   "breiddalsvik": {
     "title": "Breiðdalsvík",
@@ -201,7 +201,7 @@
     "lng": -14.00932,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Breiðdalsvík - Kaupfjelagið' (node 9525512454)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "brjanslaekur": {
     "title": "Brjánslækur",
@@ -210,7 +210,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Brjánslækur' (node 7235197495)",
     "confidence": "high",
     "note": "Baldur ferry harbour.",
-    "status": "proposed"
+    "status": "approved"
   },
   "bru": {
     "title": "Brú",
@@ -219,7 +219,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Brú' (node 13331225861)",
     "confidence": "medium",
     "note": "Many places are called Brú. OSM has a stop named Brú on the road towards Þórsmörk, between its neighbours Hvolsvöllur and Þórsmörk; the farm Brú is about 5 km west (63.666, -20.046). Check which one the route means.",
-    "status": "proposed"
+    "status": "approved"
   },
   "budardalur": {
     "title": "Búðardalur",
@@ -228,7 +228,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Búðardalur' (node 2143185938)",
     "confidence": "high",
     "note": "A farm on Skarðsströnd shares the name; the village chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "dalvik": {
     "title": "Dalvík",
@@ -237,7 +237,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Dalvík' (node 11439803631)",
     "confidence": "high",
     "note": "Also the Grímsey ferry harbour (ferry terminal 200 m away).",
-    "status": "proposed"
+    "status": "approved"
   },
   "dettifoss": {
     "title": "Dettifoss",
@@ -246,7 +246,7 @@
     "source": "OpenStreetMap Nominatim: waterway=waterfall 'Dettifoss'",
     "confidence": "high",
     "note": "The place has no region in the dataset.",
-    "status": "proposed"
+    "status": "approved"
   },
   "djupivogur-2": {
     "title": "Djúpivogur",
@@ -255,7 +255,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Djúpivogur - Hótel Framtíð' (node 9524267016)",
     "confidence": "high",
     "note": "A street in Hafnir (Reykjanesbær) shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "drangajokull": {
     "title": "Drangajökull",
@@ -264,7 +264,7 @@
     "source": "OpenStreetMap Nominatim: natural=glacier 'Drangajökull'",
     "confidence": "medium",
     "note": "Representative point: the glacier centre. No route serves it.",
-    "status": "proposed"
+    "status": "approved"
   },
   "drangey": {
     "title": "Drangey",
@@ -273,7 +273,7 @@
     "source": "OpenStreetMap Nominatim: place=islet 'Drangey' (Skagafjörður)",
     "confidence": "high",
     "note": "An islet off the Strandir coast shares the name; the Skagafjörður island chosen (neighbour Sauðárkrókur).",
-    "status": "proposed"
+    "status": "approved"
   },
   "drangsnes": {
     "title": "Drangsnes",
@@ -281,7 +281,7 @@
     "lng": -21.44294,
     "source": "OpenStreetMap Nominatim: place=hamlet 'Drangsnes'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "dynjandi": {
     "title": "Dynjandi",
@@ -290,7 +290,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Dynjandi' (node 13330560477)",
     "confidence": "high",
     "note": "Car park below the falls; waterfalls in Hornafjörður share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "egilsstadir": {
     "title": "Egilsstaðir",
@@ -298,7 +298,7 @@
     "lng": -14.40601,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Egilsstaðir' (node 2109399189)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "egilsstadir-airport": {
     "title": "Egilsstaðir Airport",
@@ -306,7 +306,7 @@
     "lng": -14.40199,
     "source": "OpenStreetMap Nominatim: aeroway=aerodrome 'Egilsstaðaflugvöllur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "einarsstadaskali": {
     "title": "Einarsstaðaskáli",
@@ -315,7 +315,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Laugar - Einarsstaðaskáli' (node 11459961411)",
     "confidence": "high",
     "note": "Roadhouse stop at the Laugar turn-off; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "eskifjordur": {
     "title": "Eskifjörður",
@@ -323,7 +323,7 @@
     "lng": -14.01324,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Eskifjörður - Valhöll' (node 9522002909)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "eyrarbakki": {
     "title": "Eyrarbakki",
@@ -331,7 +331,7 @@
     "lng": -21.14814,
     "source": "OpenStreetMap Nominatim: place=village 'Eyrarbakki'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "faskrudsfjordur": {
     "title": "Fáskrúðsfjörður",
@@ -339,7 +339,7 @@
     "lng": -14.00759,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Fáskrúðsfjörður - Skrúður' (node 9525471902)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "fellabaer": {
     "title": "Fellabær",
@@ -347,7 +347,7 @@
     "lng": -14.42596,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Fellabær' (node 2109397632)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "flatey": {
     "title": "Flatey",
@@ -356,7 +356,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Flatey' (node 2440872246)",
     "confidence": "high",
     "note": "Flatey á Breiðafirði (Baldur ferry stop between Stykkishólmur and Brjánslækur); several islands share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "flatey-n": {
     "title": "Flatey N",
@@ -365,7 +365,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Flatey (Skjálfanda)' (node 13866011222)",
     "confidence": "medium",
     "note": "Flatey á Skjálfanda (neighbour Húsavík), not Flatey á Breiðafirði. Medium because the dataset title only says \"Flatey N\".",
-    "status": "proposed"
+    "status": "approved"
   },
   "flateyri": {
     "title": "Flateyri",
@@ -373,7 +373,7 @@
     "lng": -23.51067,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Flateyri - N1' (node 13374170526)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "flokalundur": {
     "title": "Flókalundur",
@@ -382,7 +382,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Flókalundur' (node 13330560479)",
     "confidence": "high",
     "note": "A farm in Skagafjörður shares the name; the Vatnsfjörður hotel chosen (neighbours Brjánslækur and Dynjandi).",
-    "status": "proposed"
+    "status": "approved"
   },
   "fludir": {
     "title": "Flúðir",
@@ -391,7 +391,7 @@
     "source": "OpenStreetMap Nominatim: place=village 'Flúðir'",
     "confidence": "high",
     "note": "A farm near Egilsstaðir shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "fnjoskarbru": {
     "title": "Fnjóskárbrú",
@@ -400,7 +400,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Fnjóskárbrú' (node 9359772555)",
     "confidence": "high",
     "note": "Crossroads stop by the Fnjóská bridge on the Ring Road.",
-    "status": "proposed"
+    "status": "approved"
   },
   "gardur": {
     "title": "Garður",
@@ -408,7 +408,7 @@
     "lng": -22.65051,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Pósthúsið Garði' (node 4425453651)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "geysir": {
     "title": "Geysir",
@@ -417,7 +417,7 @@
     "source": "OpenStreetMap Nominatim: natural=geyser 'Stóri Geysir'",
     "confidence": "high",
     "note": "Point on the geyser; the visitor centre and bus park are about 500 m south (64.3092, -20.3039).",
-    "status": "proposed"
+    "status": "approved"
   },
   "gjogur": {
     "title": "Gjögur",
@@ -426,7 +426,7 @@
     "source": "OpenStreetMap (Overpass): aeroway=aerodrome 'Gjögursflugvöllur' (way 564069714)",
     "confidence": "medium",
     "note": "Its only route is a flight from Reykjavík, so the airfield (about 1 km from the Gjögur hamlet) is used. A peak in Hornafjörður shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "godafoss-fossholl": {
     "title": "Goðafoss (Fosshóll)",
@@ -435,7 +435,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Fosshóll - Goðafoss' (node 2109082660)",
     "confidence": "high",
     "note": "Stop at the Fosshóll hotel by Goðafoss; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "grimsey": {
     "title": "Grímsey",
@@ -444,7 +444,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Grímsey' (node 3804890525)",
     "confidence": "high",
     "note": "Grímsey in the Arctic circle (ferry from Dalvík, flights from Akureyri); the airport is 800 m north (66.5464, -18.0170).",
-    "status": "proposed"
+    "status": "approved"
   },
   "grimsey-v": {
     "title": "Grímsey V",
@@ -453,7 +453,7 @@
     "source": "OpenStreetMap Nominatim: place=island 'Grímsey' (Steingrímsfjörður)",
     "confidence": "medium",
     "note": "Grímsey in Steingrímsfjörður, off Drangsnes (boat from Drangsnes, OSM ferry terminal 65.6875, -21.4441). Chosen from the region (westfjords) and the \"V\" suffix; it has no route.",
-    "status": "proposed"
+    "status": "approved"
   },
   "grindavik": {
     "title": "Grindavík",
@@ -461,7 +461,7 @@
     "lng": -22.43175,
     "source": "OpenStreetMap (Overpass): place=town 'Grindavík' (node 244149207)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "grindavik-crossroads": {
     "title": "Grindavík - crossroads",
@@ -470,7 +470,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Grindavíkurafleggjari' (node 3716819921)",
     "confidence": "high",
     "note": "Stop at the Grindavík turn-off on Reykjanesbraut (midpoint of the two platforms, nodes 3716819921 and 6385919265).",
-    "status": "proposed"
+    "status": "approved"
   },
   "grundarfjordur": {
     "title": "Grundarfjörður",
@@ -478,7 +478,7 @@
     "lng": -23.26038,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Grundarfjörður' (node 661621038)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "gullfoss": {
     "title": "Gullfoss",
@@ -487,7 +487,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Gullfoss' (node 2459513598)",
     "confidence": "high",
     "note": "Visitor centre stop above the falls; smaller falls in the west share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hauganes": {
     "title": "Hauganes",
@@ -496,7 +496,7 @@
     "source": "OpenStreetMap Nominatim: place=hamlet 'Hauganes' (Dalvíkurbyggð)",
     "confidence": "high",
     "note": "A headland near Ísafjörður shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hella": {
     "title": "Hella",
@@ -504,7 +504,7 @@
     "lng": -20.40056,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Hella' (node 1781604027)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hellissandur": {
     "title": "Hellissandur",
@@ -512,7 +512,7 @@
     "lng": -23.88246,
     "source": "OpenStreetMap Nominatim: place=village 'Hellissandur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "herdubreidarlindir": {
     "title": "Herðubreiðarlindir",
@@ -521,7 +521,7 @@
     "source": "OpenStreetMap Nominatim: tourism=camp_site 'Herðubreiðarlindir'",
     "confidence": "high",
     "note": "The hut and campsite.",
-    "status": "proposed"
+    "status": "approved"
   },
   "heydalur-crossroads": {
     "title": "Heydalur Crossroads",
@@ -530,7 +530,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Heydalur' (node 13330458780)",
     "confidence": "medium",
     "note": "A crossroads: the OSM stop named Heydalur on road 61 at Mjóifjörður, presumably the turn-off to Heydalur. The Heydalur guesthouse itself is about 11 km up the valley (65.842, -22.675).",
-    "status": "proposed"
+    "status": "approved"
   },
   "hjalteyri": {
     "title": "Hjalteyri",
@@ -538,7 +538,7 @@
     "lng": -18.19891,
     "source": "OpenStreetMap Nominatim: place=hamlet 'Hjalteyri'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hjalteyri-crossroads": {
     "title": "Hjalteyri crossroads",
@@ -547,7 +547,7 @@
     "source": "OpenStreetMap (Overpass): junction of Hjalteyrarvegur (811) and Ólafsfjarðarvegur (82), node 267723293",
     "confidence": "medium",
     "note": "A crossroads with no named stop in OSM: the point where the road to Hjalteyri leaves road 82, about 3 km west of Hjalteyri.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hnifsdalur": {
     "title": "Hnífsdalur",
@@ -555,7 +555,7 @@
     "lng": -23.12140,
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Hnífsdalur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hofn": {
     "title": "Höfn",
@@ -563,7 +563,7 @@
     "lng": -15.20804,
     "source": "OpenStreetMap (Overpass): place=town 'Höfn' (node 249085731)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hofn-airport": {
     "title": "Höfn Airport",
@@ -572,7 +572,7 @@
     "source": "OpenStreetMap (Overpass): aeroway=aerodrome 'Hornafjarðarflugvöllur' (way 1097489395)",
     "confidence": "high",
     "note": "Nominatim found nothing for \"Höfn Airport\"; OSM names it Hornafjarðarflugvöllur (HFN).",
-    "status": "proposed"
+    "status": "approved"
   },
   "hofsos": {
     "title": "Hofsós",
@@ -580,7 +580,7 @@
     "lng": -19.41102,
     "source": "OpenStreetMap Nominatim: place=village 'Hofsós'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "holmavik": {
     "title": "Hólmavík",
@@ -588,7 +588,7 @@
     "lng": -21.68599,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Hólmavík - Kaupfélag' (node 2143196508)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hornstrandir-area": {
     "title": "Hornstrandir - Area",
@@ -597,7 +597,7 @@
     "source": "OpenStreetMap Nominatim: leisure=nature_reserve 'Hornstrandir' (centroid)",
     "confidence": "low",
     "note": "An area, not a point: the centroid of the nature reserve. Boats land at several bays (Hesteyri, Aðalvík, Hornvík, Veiðileysa); a landing place might serve better.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hornvik": {
     "title": "Hornvík",
@@ -606,7 +606,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Strandferðir - Hornvík' (node 4406105397)",
     "confidence": "high",
     "note": "Boat landing in Hornvík.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hrisey": {
     "title": "Hrísey",
@@ -615,7 +615,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Hrísey' (node 619959768)",
     "confidence": "high",
     "note": "Hrísey in Eyjafjörður; islands in Breiðafjörður share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "husavik": {
     "title": "Húsavík",
@@ -624,7 +624,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Húsavík' (node 11459961408)",
     "confidence": "high",
     "note": "Bays elsewhere share the name; the town chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hvammstangavegur-crossroads": {
     "title": "Hvammstangavegur Crossroads",
@@ -633,7 +633,7 @@
     "source": "OpenStreetMap (Overpass): junction of Hvammstangavegur (72) and the Ring Road, node 262196704",
     "confidence": "medium",
     "note": "A crossroads with no named stop in OSM: where road 72 to Hvammstangi leaves the Ring Road, about 5 km south of Hvammstangi.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hvammstangi": {
     "title": "Hvammstangi",
@@ -641,7 +641,7 @@
     "lng": -20.94403,
     "source": "OpenStreetMap Nominatim: place=village 'Hvammstangi'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hvanneyri": {
     "title": "Hvanneyri",
@@ -649,7 +649,7 @@
     "lng": -21.76646,
     "source": "OpenStreetMap Nominatim: place=village 'Hvanneyri' (Borgarbyggð)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hveragerdi": {
     "title": "Hveragerði",
@@ -657,7 +657,7 @@
     "lng": -21.18444,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Hveragerði' (node 1619587489)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "hveravellir": {
     "title": "Hveravellir",
@@ -666,7 +666,7 @@
     "source": "OpenStreetMap Nominatim: 'Hveravellir' hut road (Húnabyggð), beside the nature reserve",
     "confidence": "high",
     "note": "The hot-spring area on Kjölur. Nominatim's first hit (a \"volcano\" at 64.756, -19.998) and a farm near Húsavík were rejected.",
-    "status": "proposed"
+    "status": "approved"
   },
   "hvolsvollur": {
     "title": "Hvolsvöllur",
@@ -674,7 +674,7 @@
     "lng": -20.23416,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Hvolsvöllur' (node 1967302771)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "isafjordur": {
     "title": "Ísafjörður",
@@ -682,7 +682,7 @@
     "lng": -23.11935,
     "source": "OpenStreetMap Nominatim: place=town 'Ísafjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "isafjordur-airport": {
     "title": "Ísafjörður Airport",
@@ -690,7 +690,7 @@
     "lng": -23.13858,
     "source": "OpenStreetMap Nominatim: aeroway=aerodrome 'Ísafjarðarflugvöllur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "jokulsa-a-fjollum": {
     "title": "Jökulsá á Fjöllum",
@@ -699,7 +699,7 @@
     "source": "OpenStreetMap (Overpass): Ring Road bridge over Jökulsá á Fjöllum (way 177399807)",
     "confidence": "medium",
     "note": "A river: the Ring Road bridge near Grímsstaðir, between its neighbours Mývatn and Vopnafjörður Crossroads. The map may mean another point on the river.",
-    "status": "proposed"
+    "status": "approved"
   },
   "jokulsarlon": {
     "title": "Jökulsárlón",
@@ -708,7 +708,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Jökulsárlón' (node 9363072186)",
     "confidence": "high",
     "note": "Stop at the lagoon car park.",
-    "status": "proposed"
+    "status": "approved"
   },
   "keflavik-international-airport": {
     "title": "Keflavík International airport",
@@ -717,7 +717,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Keflavik Airport' (node 11052845952)",
     "confidence": "high",
     "note": "The terminal bus stop, not the airfield centre (63.985, -22.626).",
-    "status": "proposed"
+    "status": "approved"
   },
   "kerlingarfjoll": {
     "title": "Kerlingarfjöll",
@@ -726,7 +726,7 @@
     "source": "OpenStreetMap Nominatim: place=region 'Kerlingarfjöll'",
     "confidence": "medium",
     "note": "Representative point for the mountain range; the Highland Base / Ásgarður huts where buses stop are a few km west. A peak near Landmannalaugar shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "kirkjubaejarklaustur": {
     "title": "Kirkjubæjarklaustur",
@@ -734,7 +734,7 @@
     "lng": -18.03904,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Kirkjubæjarklaustur' (node 1812479106)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "kjolur": {
     "title": "Kjölur",
@@ -743,7 +743,7 @@
     "source": "National Land Survey of Iceland (IS 50V place names): 'Kjölur' (afréttur), centre of the named area",
     "confidence": "medium",
     "note": "An area, not a point: the centre of Kjölur between Langjökull and Hofsjökull as the Land Survey maps it, about 9 km south-west of Hveravellir. Peaks and farms elsewhere share the name; it has no route.",
-    "status": "proposed"
+    "status": "approved"
   },
   "kleppjarnsreykir": {
     "title": "Kleppjárnsreykir",
@@ -752,7 +752,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Kleppjárnsreykir' (node 2018487035)",
     "confidence": "high",
     "note": "Stop at the hamlet on road 50; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "kopasker": {
     "title": "Kópasker",
@@ -760,7 +760,7 @@
     "lng": -16.44661,
     "source": "OpenStreetMap Nominatim: place=village 'Kópasker'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "kroksfjardarnes": {
     "title": "Króksfjarðarnes",
@@ -768,7 +768,7 @@
     "lng": -21.91662,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Króksfjarðarnes' (node 1895193633)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "landeyjahofn": {
     "title": "Landeyjahöfn",
@@ -776,7 +776,7 @@
     "lng": -20.11699,
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Landeyjahöfn' (node 868280054)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "landmannalaugar": {
     "title": "Landmannalaugar",
@@ -784,7 +784,7 @@
     "lng": -19.05843,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Landmannalaugar' (node 4384228092)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "langjokull": {
     "title": "Langjökull",
@@ -793,7 +793,7 @@
     "source": "OpenStreetMap Nominatim: natural=glacier 'Langjökull'",
     "confidence": "medium",
     "note": "Representative point: the glacier centre. No route serves it.",
-    "status": "proposed"
+    "status": "approved"
   },
   "latrabjarg": {
     "title": "Látrabjarg",
@@ -802,7 +802,7 @@
     "source": "OpenStreetMap Nominatim: tourism=viewpoint 'Látrabjarg' at the road end",
     "confidence": "high",
     "note": "The car park at Bjargtangar where the road ends, inside the bounding box (24.53 W).",
-    "status": "proposed"
+    "status": "approved"
   },
   "laugar": {
     "title": "Laugar",
@@ -811,7 +811,7 @@
     "source": "OpenStreetMap Nominatim: place=hamlet 'Laugar' (Þingeyjarsveit)",
     "confidence": "high",
     "note": "Many places are called Laugar; Laugar in Reykjadalur chosen (neighbours Einarsstaðaskáli and Skútustaðir).",
-    "status": "proposed"
+    "status": "approved"
   },
   "laugaras": {
     "title": "Laugarás",
@@ -820,7 +820,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Laugarás' (node 1952829187)",
     "confidence": "high",
     "note": "Laugarás in Biskupstungur; a hill and street in Reykjavík share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "laugarvatn": {
     "title": "Laugarvatn",
@@ -828,7 +828,7 @@
     "lng": -20.73441,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Laugarvatn' (node 1953369671)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "litli-arsskogssandur-crossroads": {
     "title": "Litli Árskógssandur Crossroads",
@@ -837,7 +837,7 @@
     "source": "OpenStreetMap (Overpass): junction of Árskógssandsvegur (808) and Ólafsfjarðarvegur (82), node 137804740",
     "confidence": "medium",
     "note": "A crossroads with no named stop in OSM: where the road to Árskógssandur (Litli-Árskógssandur) leaves road 82, about 2 km south of the harbour.",
-    "status": "proposed"
+    "status": "approved"
   },
   "melahverfi": {
     "title": "Melahverfi",
@@ -845,7 +845,7 @@
     "lng": -21.84949,
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Melahverfi'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "mjoifjordur": {
     "title": "Mjóifjörður",
@@ -854,7 +854,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Mjóifjörður' (node 2572299316)",
     "confidence": "high",
     "note": "The harbour at Brekka in Mjóifjörður east (ferry from Neskaupstaður); fjords in the Westfjords share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "myrdalsjokull": {
     "title": "Mýrdalsjökull",
@@ -863,7 +863,7 @@
     "source": "OpenStreetMap Nominatim: natural=glacier 'Mýrdalsjökull'",
     "confidence": "medium",
     "note": "Representative point: the glacier centre. No route serves it.",
-    "status": "proposed"
+    "status": "approved"
   },
   "myvatn": {
     "title": "Mývatn",
@@ -872,7 +872,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Mývatn - Reykjahlíð' (node 2109193616)",
     "confidence": "high",
     "note": "The lake is represented by the Reykjahlíð stop on its north-east shore; the lake centre is 65.603, -17.013.",
-    "status": "proposed"
+    "status": "approved"
   },
   "neskaupstadur": {
     "title": "Neskaupstaður",
@@ -880,7 +880,7 @@
     "lng": -13.68887,
     "source": "OpenStreetMap (Overpass): place=town 'Neskaupstaður' (node 256611930)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "nordausturvegur": {
     "title": "Norðausturvegur",
@@ -889,7 +889,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Norðausturvegur' (node 11459961412)",
     "confidence": "medium",
     "note": "A road, not a settlement: the OSM stop named Norðausturvegur, on the Ring Road between Fnjóskárbrú and Goðafoss, presumably at the turn-off to Norðausturvegur (85). Neighbours Fnjóskárbrú and Goðafoss fit.",
-    "status": "proposed"
+    "status": "approved"
   },
   "nordurfjordur": {
     "title": "Norðurfjörður",
@@ -897,7 +897,7 @@
     "lng": -21.54811,
     "source": "OpenStreetMap Nominatim: place=hamlet 'Norðurfjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "nyidalur": {
     "title": "Nýidalur",
@@ -905,7 +905,7 @@
     "lng": -18.07294,
     "source": "OpenStreetMap Nominatim: tourism=alpine_hut 'Nýidalur'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "olafsfjordur": {
     "title": "Ólafsfjörður",
@@ -913,7 +913,7 @@
     "lng": -18.64800,
     "source": "OpenStreetMap Nominatim: place=town 'Ólafsfjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "olafsvik": {
     "title": "Ólafsvík",
@@ -921,7 +921,7 @@
     "lng": -23.70260,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Ólafsvík' (node 2137213958)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "patreksfjordur": {
     "title": "Patreksfjörður",
@@ -929,7 +929,7 @@
     "lng": -24.00090,
     "source": "OpenStreetMap Nominatim: place=town 'Patreksfjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "raudasandur": {
     "title": "Rauðasandur",
@@ -938,7 +938,7 @@
     "source": "OpenStreetMap Nominatim: natural=beach 'Rauðasandur'",
     "confidence": "medium",
     "note": "Representative point on a 10 km beach; the Saurbær church and café car park is at the east end.",
-    "status": "proposed"
+    "status": "approved"
   },
   "raufarhofn": {
     "title": "Raufarhöfn",
@@ -946,7 +946,7 @@
     "lng": -15.95094,
     "source": "OpenStreetMap Nominatim: place=village 'Raufarhöfn'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "reydarfjordur": {
     "title": "Reyðarfjörður",
@@ -954,7 +954,7 @@
     "lng": -14.21880,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Reyðarfjörður - Molinn' (node 2830775186)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykholt": {
     "title": "Reykholt S",
@@ -963,7 +963,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Reykholt' (node 2020072398)",
     "confidence": "high",
     "note": "Two Reykholts: \"S\" is Reykholt in Biskupstungur (south-iceland), neighbours Borg and Flúðir.",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykholt-2": {
     "title": "Reykholt V",
@@ -972,7 +972,7 @@
     "source": "OpenStreetMap Nominatim: place=hamlet 'Reykholt' (Borgarbyggð)",
     "confidence": "medium",
     "note": "Two Reykholts: \"V\" is Reykholt in Borgarfjörður (west-iceland), neighbours Kleppjárnsreykir and Baula. No bus stop for it in OSM, so the hamlet point is used.",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykjanes": {
     "title": "Reykjanes",
@@ -981,7 +981,7 @@
     "source": "OpenStreetMap Nominatim: tourism=hotel 'Hotel Reykjanes' (Súðavíkurhreppur)",
     "confidence": "medium",
     "note": "Reykjanes in Ísafjarðardjúp (region westfjords), not the Reykjanes peninsula; the hotel at the old school is the point. It has no route.",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykjanesbaer": {
     "title": "Reykjanesbær",
@@ -989,7 +989,7 @@
     "lng": -22.55615,
     "source": "OpenStreetMap (Overpass): place=town 'Reykjanesbær' (node 129958272)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykjarfjordur": {
     "title": "Reykjarfjörður",
@@ -998,7 +998,7 @@
     "source": "OpenStreetMap Nominatim: place=locality 'Reykjarfjörður' (Ísafjarðarbær)",
     "confidence": "medium",
     "note": "Several fjords share the name; Reykjarfjörður nyrðri in Hornstrandir chosen (neighbours Norðurfjörður and Hornstrandir). Boat landing point not in OSM.",
-    "status": "proposed"
+    "status": "approved"
   },
   "reykjavik": {
     "title": "Reykjavík",
@@ -1007,7 +1007,7 @@
     "source": "OpenStreetMap (Overpass): place=city 'Reykjavík' (node 2107832620)",
     "confidence": "high",
     "note": "City centre. Flights leave from Reykjavík airport (64.129, -21.944) and buses from BSÍ / Mjódd; the centre point is used for all.",
-    "status": "proposed"
+    "status": "approved"
   },
   "rif": {
     "title": "Rif",
@@ -1016,7 +1016,7 @@
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Rif' (Snæfellsbær)",
     "confidence": "high",
     "note": "A track in Melrakkaslétta shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "rjupnavellir": {
     "title": "Rjúpnavellir",
@@ -1025,7 +1025,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Rjúpnavellir' (node 5047041979)",
     "confidence": "high",
     "note": "Streets in Kópavogur and Garðabær share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "sandgerdi": {
     "title": "Sandgerði",
@@ -1033,7 +1033,7 @@
     "lng": -22.70593,
     "source": "OpenStreetMap Nominatim: place=town 'Sandgerði'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "sandvik": {
     "title": "Sandvík",
@@ -1042,7 +1042,7 @@
     "source": "OpenStreetMap Nominatim: place=locality 'Litla-Sandvík' (Árborg)",
     "confidence": "low",
     "note": "Many bays are called Sandvík. Chosen from the neighbours Selfoss and Tjarnabyggð: the Sandvík farms (Litla-, Stóra-Sandvík) south-west of Selfoss. No stop named Sandvík in OSM; check where the bus stops.",
-    "status": "proposed"
+    "status": "approved"
   },
   "saudarkrokur": {
     "title": "Sauðárkrókur",
@@ -1050,7 +1050,7 @@
     "lng": -19.63682,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Sauðárkrókur - N1' (node 1890699485)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "selfoss": {
     "title": "Selfoss",
@@ -1059,7 +1059,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Selfoss - N1' (node 1619585805)",
     "confidence": "high",
     "note": "Several waterfalls share the name; the town chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "siglufjordur": {
     "title": "Siglufjörður",
@@ -1067,7 +1067,7 @@
     "lng": -18.90963,
     "source": "OpenStreetMap Nominatim: place=town 'Siglufjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "skaftafell": {
     "title": "Skaftafell",
@@ -1076,7 +1076,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Skaftafell' (node 1993735141)",
     "confidence": "high",
     "note": "Visitor centre stop.",
-    "status": "proposed"
+    "status": "approved"
   },
   "skagastrond": {
     "title": "Skagaströnd",
@@ -1084,7 +1084,7 @@
     "lng": -20.30056,
     "source": "OpenStreetMap Nominatim: place=village 'Skagaströnd'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "skjoldolfsstadir": {
     "title": "Skjöldólfsstaðir",
@@ -1093,7 +1093,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Skjöldólfsstaðir' (node 2095381597)",
     "confidence": "high",
     "note": "A farm in Breiðdalur shares the name; the Jökuldalur farm on the Ring Road chosen.",
-    "status": "proposed"
+    "status": "approved"
   },
   "skogar": {
     "title": "Skógar",
@@ -1102,7 +1102,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Skógar' (node 5017550321)",
     "confidence": "high",
     "note": "Skógar under Eyjafjöll; neighbourhoods in Reykjavík and Akranes share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "skriduland": {
     "title": "Skriðuland",
@@ -1111,7 +1111,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Skriðuland' (node 2143188375)",
     "confidence": "high",
     "note": "Skriðuland in Saurbær (Dalabyggð); farms in the north share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "skutustadir": {
     "title": "Skútustaðir",
@@ -1120,7 +1120,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Skútustaðir' (node 2095467154)",
     "confidence": "high",
     "note": "Farm and hotel stop on the south shore of Mývatn; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "sprengisandur": {
     "title": "Sprengisandur",
@@ -1129,7 +1129,7 @@
     "source": "National Land Survey of Iceland (IS 50V place names): 'Sprengisandur' (sandur), centre of the named area",
     "confidence": "medium",
     "note": "An area, not a point: the centre of the Sprengisandur area as the Land Survey maps it, about 8 km west of the Nýidalur hut. It has no route. Nominatim had no usable hit.",
-    "status": "proposed"
+    "status": "approved"
   },
   "stadarskali": {
     "title": "Staðarskáli",
@@ -1138,7 +1138,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Staðarskáli' (node 693747712)",
     "confidence": "high",
     "note": "Roadhouse stop on the Ring Road in Hrútafjörður; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "stodvarfjordur": {
     "title": "Stöðvarfjörður",
@@ -1146,7 +1146,7 @@
     "lng": -13.87540,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Stöðvarfjörður - Brekkan' (node 9525512449)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "stokkseyri": {
     "title": "Stokkseyri",
@@ -1154,7 +1154,7 @@
     "lng": -21.06115,
     "source": "OpenStreetMap Nominatim: place=village 'Stokkseyri'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "stykkisholmur": {
     "title": "Stykkishólmur",
@@ -1163,7 +1163,7 @@
     "source": "OpenStreetMap Nominatim: place=town 'Stykkishólmur'",
     "confidence": "high",
     "note": "The Baldur ferry harbour is 600 m north-east (65.078, -22.724).",
-    "status": "proposed"
+    "status": "approved"
   },
   "sudavik": {
     "title": "Súðavík",
@@ -1171,7 +1171,7 @@
     "lng": -22.99092,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Súðavík' (node 2144006646)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "sudureyri": {
     "title": "Suðureyri",
@@ -1180,7 +1180,7 @@
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Suðureyri' (Súgandafjörður)",
     "confidence": "high",
     "note": "A farm near Patreksfjörður shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "talknafjordur": {
     "title": "Tálknafjörður",
@@ -1188,7 +1188,7 @@
     "lng": -23.82490,
     "source": "OpenStreetMap Nominatim: place=village 'Tálknafjörður'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "thingeyri": {
     "title": "Þingeyri",
@@ -1196,7 +1196,7 @@
     "lng": -23.49245,
     "source": "OpenStreetMap Nominatim: place=village 'Þingeyri'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "thingvellir": {
     "title": "Þingvellir",
@@ -1205,7 +1205,7 @@
     "source": "OpenStreetMap Nominatim: place=locality 'Þingvellir'",
     "confidence": "high",
     "note": "National park; the point is by the church and Almannagjá. A farm near Stykkishólmur shares the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "thorlakshofn": {
     "title": "Þorlákshöfn",
@@ -1213,7 +1213,7 @@
     "lng": -21.38651,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Þorlákshöfn' (node 1952839339)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "thorshofn": {
     "title": "Þórshöfn",
@@ -1222,7 +1222,7 @@
     "source": "OpenStreetMap Nominatim: place=village 'Þórshöfn'",
     "confidence": "high",
     "note": "Its route is a flight; the airfield is 2 km north (66.2185, -15.3336).",
-    "status": "proposed"
+    "status": "approved"
   },
   "thorsmork": {
     "title": "Þórsmörk",
@@ -1231,7 +1231,7 @@
     "source": "OpenStreetMap Nominatim: tourism=camp_site 'Þórsmörk Langidalur'",
     "confidence": "medium",
     "note": "An area: Langidalur hut chosen. Buses also stop at Básar (about 3 km east) and Húsadalur (about 3 km west).",
-    "status": "proposed"
+    "status": "approved"
   },
   "tjarnabyggd": {
     "title": "Tjarnabyggð",
@@ -1239,7 +1239,7 @@
     "lng": -21.09524,
     "source": "OpenStreetMap Nominatim: place=hamlet 'Tjarnabyggð'",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "vallargrundkjalarnes": {
     "title": "Vallargrund (Kjalarnes)",
@@ -1247,7 +1247,7 @@
     "lng": -21.82977,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Vallargrund' (node 1619585589)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "varmahlid": {
     "title": "Varmahlíð",
@@ -1256,7 +1256,7 @@
     "source": "OpenStreetMap Nominatim: place=village 'Varmahlíð' (Skagafjörður)",
     "confidence": "high",
     "note": "Streets in Reykjavík and Hveragerði share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "varmalandsskoli": {
     "title": "Varmalandsskóli",
@@ -1265,7 +1265,7 @@
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Varmalandsskóli'",
     "confidence": "high",
     "note": "Stop at the school in Varmaland; the point is the OSM stop itself.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vatnajokull": {
     "title": "Vatnajökull",
@@ -1274,7 +1274,7 @@
     "source": "OpenStreetMap Nominatim: natural=glacier 'Vatnajökull'",
     "confidence": "medium",
     "note": "Representative point: the glacier centre. No route serves it.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vatnaleid": {
     "title": "Vatnaleið",
@@ -1283,7 +1283,7 @@
     "source": "OpenStreetMap Nominatim: highway=bus_stop 'Vatnaleið'",
     "confidence": "high",
     "note": "A road, not a settlement: the OSM stop at the north end of Vatnaleið (road 56), where it meets road 54 between Grundarfjörður and Stykkishólmur.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vegamot": {
     "title": "Vegamót",
@@ -1292,7 +1292,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Vegamót' (node 693747694)",
     "confidence": "high",
     "note": "Vegamót on Snæfellsnes (junction of roads 54 and 56); many other places are called Vegamót. Neighbours Borgarnes and Vatnaleið fit.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vestmannaeyjar": {
     "title": "Vestmannaeyjar",
@@ -1301,7 +1301,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Vestmannaeyjar' (node 2509483743)",
     "confidence": "high",
     "note": "Ferry harbour in Heimaey; the airport is 2 km south (63.425, -20.276).",
-    "status": "proposed"
+    "status": "approved"
   },
   "videy": {
     "title": "Viðey",
@@ -1310,7 +1310,7 @@
     "source": "OpenStreetMap (Overpass): amenity=ferry_terminal 'Viðey' (node 4451609056)",
     "confidence": "high",
     "note": "Landing on the island; the ferry leaves from Skarfabakki.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vidigerdi": {
     "title": "Víðigerði",
@@ -1319,7 +1319,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Víðigerði' (node 13322427170)",
     "confidence": "high",
     "note": "Víðigerði in Víðidalur on the Ring Road; places in Eyjafjörður and Grindavík share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vigur": {
     "title": "Vigur",
@@ -1328,7 +1328,7 @@
     "source": "OpenStreetMap Nominatim: place=islet 'Vigur'",
     "confidence": "high",
     "note": "The island in Ísafjarðardjúp.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vik": {
     "title": "Vík",
@@ -1336,7 +1336,7 @@
     "lng": -19.00056,
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Vík í Mýrdal' (node 1781597839)",
     "confidence": "high",
-    "status": "proposed"
+    "status": "approved"
   },
   "vogar": {
     "title": "Vogar",
@@ -1345,7 +1345,7 @@
     "source": "OpenStreetMap (Overpass): place=town 'Vogar' (node 421609805)",
     "confidence": "high",
     "note": "Vogar on Vatnsleysuströnd; a stop in Reykjavík and a hamlet at Mývatn share the name.",
-    "status": "proposed"
+    "status": "approved"
   },
   "vogar-crossroads": {
     "title": "Vogar - crossroads",
@@ -1354,7 +1354,7 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Vogaafleggjari' (node 6385919263)",
     "confidence": "high",
     "note": "Stop at the Vogar turn-off on Reykjanesbraut (midpoint of the two platforms, nodes 6385919263 and 6385919264).",
-    "status": "proposed"
+    "status": "approved"
   },
   "vopnafjordur": {
     "title": "Vopnafjörður",
@@ -1363,7 +1363,7 @@
     "source": "OpenStreetMap (Overpass): place=town 'Vopnafjörður' (node 59860048)",
     "confidence": "high",
     "note": "Its route is a flight; the airfield is 4 km south (65.720, -14.851).",
-    "status": "proposed"
+    "status": "approved"
   },
   "vopnafjordur-crossroads": {
     "title": "Vopnafjörður Crossroads",
@@ -1372,6 +1372,6 @@
     "source": "OpenStreetMap (Overpass): highway=bus_stop 'Vopnafjörður - Vegamót' (node 2109240491)",
     "confidence": "high",
     "note": "Stop where the road to Vopnafjörður leaves the Ring Road.",
-    "status": "proposed"
+    "status": "approved"
   }
 }
