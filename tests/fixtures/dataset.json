@@ -1,5 +1,5 @@
 {
-  "version": "a3a121a93a43",
+  "version": "638c40fe5514",
   "places": [
     {
       "slug": "265",
@@ -1839,7 +1839,7 @@
       "priority": 2,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Transportation/Transfer?searchParameter=%22Flybus%22",
-      "hasTickets": false
+      "hasTickets": true
     },
     {
       "slug": "mn-mjoifjordur-neskaupstadur",
@@ -1880,7 +1880,7 @@
       "priority": 4,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/25007/1/Askja_classic",
-      "hasTickets": false
+      "hasTickets": true
     },
     {
       "slug": "nordurfjordur-hornvik",
@@ -2101,7 +2101,7 @@
       "priority": 4,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour/Item/1353/1/Reykjavik_-_Blue_Lagoon_transfer",
-      "hasTickets": false
+      "hasTickets": true
     },
     {
       "slug": "reykjavik-egilsstadir",
@@ -2537,7 +2537,7 @@
       "priority": 3,
       "website": "",
       "bookingUrl": "https://publictransport.tourdesk.is/Tour?vendor=181&searchParameter=stykkish%C3%B3lmur",
-      "hasTickets": false
+      "hasTickets": true
     },
     {
       "slug": "stykkisholmur-hellissandur",
