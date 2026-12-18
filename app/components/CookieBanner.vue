@@ -1,4 +1,7 @@
 <template>
+  <!-- The banner comes first in the page, so a keyboard user meets it before
+       the map; the settings button comes last, after the page's content.
+       Server rendering supports `body` and `#teleports` targets. -->
   <Teleport to="body">
     <Transition name="cookie-slide">
       <div v-if="visible" class="cookie-banner" role="dialog" aria-label="Cookie consent" aria-live="polite">
@@ -16,83 +19,77 @@
         </div>
       </div>
     </Transition>
-
+  </Teleport>
+  <Teleport to="#teleports">
     <Transition name="cookie-slide">
-      <NuxtLink v-if="!visible && settled" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
-        <span class="material-icons" style="font-size:18px;color:#8B5E3C;">cookie</span>
+      <!-- The map page has the link in its credit line instead, clear of the sheet. -->
+      <NuxtLink v-if="!visible && settled && !onMap" to="/cookies" class="cookie-settings-btn" aria-label="Cookie settings">
+        <Cookie :size="18" aria-hidden="true" />
       </NuxtLink>
     </Transition>
   </Teleport>
 </template>
 
-<script>
-import { ref, onMounted } from 'vue'
+<script setup lang="ts">
+import { computed, ref, onMounted } from 'vue'
+import { Cookie } from '@lucide/vue'
+import { CONSENT_ACCEPTED, CONSENT_REJECTED, storeConsent, storedConsent, useConsentBanner } from '~/composables/useConsent'
 
-const STORAGE_KEY = 'cookie_consent'
+// Shared, so the cookie page can bring the banner back when the choice is cleared.
+const visible = useConsentBanner()
+// Every map address is the one page keyed `map`.
+const route = useRoute()
+const onMap = computed(() => route.meta.key === 'map')
+const settled = ref(false) // true once a choice has been stored
 
-export default {
-  name: 'CookieBanner',
-  setup() {
-    const visible = ref(false)
-    const settled = ref(false) // true once a choice has been stored
+onMounted(() => {
+  if (storedConsent()) settled.value = true
+  else visible.value = true
+})
 
-    onMounted(() => {
-      if (!localStorage.getItem(STORAGE_KEY)) {
-        visible.value = true
-      } else {
-        settled.value = true
-      }
-    })
+function accept() {
+  storeConsent(CONSENT_ACCEPTED)
+  visible.value = false
+  settled.value = true
+}
 
-    function accept() {
-      localStorage.setItem(STORAGE_KEY, 'accepted')
-      visible.value = false
-      settled.value = true
-      window.dispatchEvent(new Event('cookie-consent-accepted'))
-    }
-
-    function reject() {
-      localStorage.setItem(STORAGE_KEY, 'rejected')
-      visible.value = false
-      settled.value = true
-    }
-
-    return { visible, settled, accept, reject }
-  }
+function reject() {
+  storeConsent(CONSENT_REJECTED)
+  visible.value = false
+  settled.value = true
 }
 </script>
 
 <style scoped>
 .cookie-banner {
   position: fixed;
-  bottom: 24px;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
-  width: calc(100% - 32px);
-  max-width: 760px;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 1.25rem;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.10);
-  padding: 16px 20px;
+  width: calc(100% - 2 * var(--space-4));
+  max-width: 47.5rem;
+  max-height: calc(100dvh - 2 * var(--space-5));
+  overflow-y: auto;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-dialog);
 }
 
 .cookie-inner {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
   flex-wrap: wrap;
 }
 
 .cookie-text {
   flex: 1;
-  min-width: 200px;
-  font-size: 0.875rem;
-  color: #374151;
-  line-height: 1.5;
+  min-width: 12.5rem;
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
 }
 
 .cookie-text p {
@@ -100,107 +97,112 @@ export default {
 }
 
 .cookie-link {
-  color: #0066cc;
+  color: var(--color-text);
   text-decoration: underline;
+  text-underline-offset: 0.15em;
   white-space: nowrap;
 }
 
-.cookie-link:hover {
-  color: #0052a3;
+@media (hover: hover) {
+  .cookie-link:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
 .cookie-actions {
   display: flex;
-  gap: 8px;
+  gap: var(--space-2);
   flex-shrink: 0;
   flex-wrap: wrap;
 }
 
-.btn-reject {
-  padding: 8px 16px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background: transparent;
-  color: #374151;
-  transition: background 0.2s ease, color 0.2s ease;
-  white-space: nowrap;
-}
-
-.btn-reject:hover {
-  background: rgba(0, 0, 0, 0.06);
-  color: #111827;
-}
-
+.btn-reject,
 .btn-accept {
-  padding: 8px 20px;
-  border-radius: 999px;
-  font-size: 0.875rem;
-  font-weight: 600;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-md);
   cursor: pointer;
-  border: none;
-  background: #0066cc;
-  color: #fff;
-  transition: background 0.2s ease;
   white-space: nowrap;
+  transition: background-color var(--duration-fast) var(--ease-standard);
 }
 
-.btn-accept:hover {
-  background: #0052a3;
+.btn-reject {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+@media (hover: hover) {
+  .btn-reject:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+/* Equal weight: accepting is not the view's primary action. */
+.btn-accept {
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+}
+
+@media (hover: hover) {
+  .btn-accept:hover {
+    background: var(--color-surface-hover);
+  }
 }
 
 /* Persistent cookie settings button */
 .cookie-settings-btn {
   position: fixed;
-  bottom: 20px;
-  left: 20px;
+  bottom: calc(var(--space-5) + env(safe-area-inset-bottom, 0px));
+  left: calc(var(--space-5) + env(safe-area-inset-left, 0px));
   z-index: 1000;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
-  backdrop-filter: blur(18px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.10);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
-  text-decoration: none;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
-  line-height: 1;
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-text-secondary);
+  background: var(--color-surface);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-menu);
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
 }
 
-.cookie-settings-btn:hover {
-  transform: scale(1.12);
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
-}
-
-@media (max-width: 480px) {
-  .cookie-settings-btn {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
-    left: 16px;
+@media (hover: hover) {
+  .cookie-settings-btn:hover {
+    color: var(--color-text);
+    background: var(--color-surface-hover);
   }
 }
 
-/* Slide up / down transition */
+/* Slides up a few pixels and fades; under reduced motion it only fades */
 .cookie-slide-enter-active,
 .cookie-slide-leave-active {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transition: opacity var(--duration-slow) var(--ease-standard), transform var(--duration-slow) var(--ease-standard);
 }
 
 .cookie-slide-enter-from,
 .cookie-slide-leave-to {
   opacity: 0;
-  transform: translateX(-50%) translateY(16px);
+}
+
+.cookie-banner.cookie-slide-enter-from,
+.cookie-banner.cookie-slide-leave-to {
+  transform: translateX(-50%) translateY(calc(2 * var(--motion-shift)));
 }
 
 @media (max-width: 480px) {
   .cookie-banner {
-    bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cookie-settings-btn {
+    bottom: calc(var(--space-4) + env(safe-area-inset-bottom, 0px));
+    left: calc(var(--space-4) + env(safe-area-inset-left, 0px));
   }
 
   .cookie-inner {

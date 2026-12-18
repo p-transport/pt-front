@@ -1,7 +1,8 @@
 <template>
-  <div class="min-h-screen flex flex-col">
+  <div class="app-shell">
+    <a href="#main" class="skip-link">Skip to content</a>
     <Navbar />
-    <main class="m-0 p-0 flex-grow bg-white">
+    <main id="main" tabindex="-1" class="app-main">
       <slot />
     </main>
     <CookieBanner />
@@ -18,85 +19,42 @@ onMounted(() => {
   wp434.load()
   wp484.load()
 })
-
-useHead({
-  link: [
-    { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
-    { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap' },
-    { rel: 'stylesheet', href: 'https://fonts.googleapis.com/icon?family=Material+Icons' }
-  ],
-  meta: [
-    { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' }
-  ]
-})
 </script>
 
 <style>
-:root {
-  --primary: #0066cc;
-  --primary-hover: #0052a3;
-  --safe-area-inset-top: env(safe-area-inset-top, 0px);
-  --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
-}
-
-/* Global styles */
-body, html {
-  margin: 0;
-  padding: 0;
-  height: 100%;
-  /* Prevent overscroll/bounce effect */
-  width: 100%;
-}
-
-/* Fix for iOS vh units */
-@supports (-webkit-touch-callout: none) {
-  .min-h-screen {
-    min-height: -webkit-fill-available;
-  }
-}
-
-.min-h-screen {
+.app-shell {
   min-height: 100vh;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  background: var(--color-canvas);
 }
 
-.flex-grow {
+.app-main {
   flex-grow: 1;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-.text-primary {
-  color: var(--primary);
+.app-main:focus {
+  outline: none;
 }
 
-.bg-primary {
-  background-color: var(--primary);
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 100;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-action);
+  color: var(--color-on-action);
+  font-weight: var(--weight-semibold);
+  border-radius: var(--radius-md);
+  transform: translateY(-200%);
 }
 
-.hover\:bg-primary:hover {
-  background-color: var(--primary);
-}
-
-.hover\:text-primary:hover {
-  color: var(--primary);
-}
-
-.border-primary {
-  border-color: var(--primary);
-}
-
-/* Removed footer-container and footer-ad styles */
-
-/* Page transitions — fade to white between routes */
-.page-leave-active {
-  transition: opacity 0.18s ease;
-}
-.page-enter-active {
-  transition: opacity 0.25s ease;
-}
-.page-enter-from,
-.page-leave-to {
-  opacity: 0;
+.skip-link:focus {
+  transform: none;
 }
 </style>

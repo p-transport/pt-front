@@ -4,9 +4,9 @@ import { defineNuxtConfig } from 'nuxt/config'
 export default defineNuxtConfig({
   devtools: { enabled: true },
 
-  ssr: false,
-
-  buildDir: 'node_modules/.cache/nuxt',
+  // Generation renders every page's title, description and panel into its
+  // HTML; the map itself renders in the browser (spec, "Site").
+  ssr: true,
 
   app: {
     pageTransition: { name: 'page', mode: 'out-in' },
@@ -15,7 +15,8 @@ export default defineNuxtConfig({
       title: 'PublicTransport.is',
       meta: [
         { charset: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+        // The only viewport declaration. It allows pinch zoom (WCAG 1.4.4).
+        { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: 'An interactive map showing public transport options in and around Iceland.' },
         { property: 'og:title', content: 'PublicTransport.is - Iceland Public Transport Map' },
         { property: 'og:site_name', content: 'PublicTransport.is' },
@@ -33,61 +34,39 @@ export default defineNuxtConfig({
       ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-        { rel: 'preload', href: '/pt20260609_en.svg', as: 'image', type: 'image/svg+xml' },
-      ],
-      style: [
-        {
-          innerHTML: [
-            'html{background-color:#E3E3E3}',
-            '#page-loader{position:fixed;inset:0;background:#E3E3E3;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .4s ease}',
-            '#page-loader.out{opacity:0;pointer-events:none}',
-            '@keyframes pl-spin{to{transform:rotate(360deg)}}',
-            '#page-loader-ring{width:144px;height:144px;border:6px solid rgba(0,157,224,.15);border-top-color:#009de0;border-radius:50%;animation:pl-spin .75s linear infinite}',
-          ].join('')
-        }
-      ],
-      script: [
-        {
-          innerHTML: '(function(){function mk(){var d=document.createElement("div");d.id="page-loader";var r=document.createElement("div");r.id="page-loader-ring";d.appendChild(r);document.body.appendChild(d);}if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk);})();'
-        }
+        { rel: 'preload', href: '/map/background.svg', as: 'image', type: 'image/svg+xml' },
+        { rel: 'preload', href: '/fonts/source-sans-3-latin-wght-normal.woff2', as: 'font', type: 'font/woff2', crossorigin: '' },
       ]
     }
   },
 
   // Global CSS
   css: [
+    '~/assets/css/tokens.css',
     '~/assets/css/main.css',
-    '~/assets/css/leaflet.css',
   ],
 
   // Modules
   modules: [
     '@nuxtjs/tailwindcss',
-    '@nuxtjs/google-fonts'
-  ],
-
-  // Google Fonts configuration
-  googleFonts: {
-    families: {
-      Inter: [400, 700, 900],
+    // Pages under /dev are development tools and never part of a build.
+    (_options, nuxt) => {
+      if (nuxt.options.dev) return
+      nuxt.hook('pages:extend', (pages) => {
+        for (let i = pages.length - 1; i >= 0; i--) {
+          if (pages[i]!.path === '/dev' || pages[i]!.path.startsWith('/dev/')) pages.splice(i, 1)
+        }
+      })
     },
-    display: 'swap',
-    subsets: ['latin', 'latin-ext'],
-    download: false,
-    prefetch: true,
-    preconnect: true,
-  },
-
-  // Build Configuration
-  build: {
-    transpile: ['leaflet', '@vue-leaflet/vue-leaflet'],
-  },
+  ],
 
   // Nuxt.js Runtime Config
   runtimeConfig: {
     public: {
-      apiBaseUrl: 'https://wp.publictransport.is/wp-json',
-      googleAnalyticsMeasurementId: process.env.GOOGLE_ANALYTICS_ID || "G-877BES8YN8" // Set to empty string if no ID provided
+      // Read by the build (`modules/dataset.ts`) and by the refresh on load.
+      apiBaseUrl: process.env.NUXT_PUBLIC_API_BASE_URL || 'https://wp.publictransport.is/wp-json',
+      // From the environment only; without an ID, analytics is off.
+      googleAnalyticsMeasurementId: process.env.GOOGLE_ANALYTICS_ID ?? ''
     }
   },
 

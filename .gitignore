@@ -92,3 +92,6 @@ sw.*
 *.sql
 *.sql.bz2
 *.sql.gz
+
+# oh-my-claudecode session state
+.omc/

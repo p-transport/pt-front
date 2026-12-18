@@ -1,0 +1,476 @@
+{
+  "routes": {
+    "50-reykjavik-akranes-borgarnes": {
+      "answer": "not-sure",
+      "text": "",
+      "answeredAt": "2026-12-16T22:45:19.386Z"
+    },
+    "51-reykjavik-selfoss": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:45:41.889Z"
+    },
+    "reykjavik-hofn": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:45:57.025Z"
+    },
+    "reykjavik-landeyjahofn": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:46:33.209Z"
+    },
+    "reykjavik-akureyri-akureyri-reykjavik": {
+      "answer": "something-wrong",
+      "text": "Route 50 is Reykjavík Akranes Borgarnes.",
+      "answeredAt": "2026-12-16T22:47:49.593Z"
+    },
+    "patreksfjordur-brjanslaekur-isafjordur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:48:04.284Z"
+    },
+    "63-borgarnes-varmarlandsskoli": {
+      "answer": "something-wrong",
+      "text": "I think the arrow might be not needed, but need to confirm with Andreas.",
+      "answeredAt": "2026-12-16T22:48:44.286Z"
+    },
+    "64-borgarnes-kleppjarnsreykir": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:48:59.010Z"
+    },
+    "selfoss-fludir-selfoss": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:49:05.953Z"
+    },
+    "selfoss-fludir-laugarvatn-selfoss": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:49:10.822Z"
+    },
+    "akureyri-husavik": {
+      "answer": "something-wrong",
+      "text": "Need to compare Strætó routes to their data. Laugar looks like it isn't connected like this.",
+      "answeredAt": "2026-12-16T22:50:06.033Z"
+    },
+    "borgarnes-reykholt-borgarnes": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:50:15.002Z"
+    },
+    "91-egilsstadir-neskaupstadur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-16T22:51:01.208Z"
+    },
+    "seydisfjordur-egilsstadir": {
+      "answer": "something-wrong",
+      "text": "This is Egilsstaðir Airport. Buses to there go from Fellabær and Seyðisfjörður.",
+      "answeredAt": "2026-12-17T00:12:56.314Z"
+    },
+    "akureyri-grimsey": {
+      "answer": "something-wrong",
+      "text": "Akureyri Airport should be a dedicated marker.",
+      "answeredAt": "2026-12-17T00:13:50.101Z"
+    },
+    "akureyri-vopnafjordur": {
+      "answer": "something-wrong",
+      "text": "Again, Akureyri Airport is the origin.",
+      "answeredAt": "2026-12-17T00:14:15.326Z"
+    },
+    "akureyri-thorshofn": {
+      "answer": "something-wrong",
+      "text": "Akureyri Airport is the marker.",
+      "answeredAt": "2026-12-17T00:14:30.372Z"
+    },
+    "reykjavik-akureyri": {
+      "answer": "something-wrong",
+      "text": "Akureyri Airport",
+      "answeredAt": "2026-12-17T00:14:44.819Z"
+    },
+    "reykjavik-egilsstadir": {
+      "answer": "something-wrong",
+      "text": "Egilsstaðir Airport wrongly marked.",
+      "answeredAt": "2026-12-17T00:15:00.539Z"
+    },
+    "reykjavik-isafjordur": {
+      "answer": "something-wrong",
+      "text": "Only mark Ísafjörður Airport, not Ísafjörður",
+      "answeredAt": "2026-12-17T00:15:24.601Z"
+    },
+    "bolungarvik-hornstrandir": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:15:31.916Z"
+    },
+    "kef-airport-blue-lagoon": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:15:39.653Z"
+    },
+    "kef-airport-blue-lagoon-2": {
+      "answer": "something-wrong",
+      "text": "already explained to agent",
+      "answeredAt": "2026-12-17T00:15:55.245Z"
+    },
+    "reykjavik-blue-lagoon": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:16:02.362Z"
+    },
+    "reykjavik-blue-lagoon-2": {
+      "answer": "something-wrong",
+      "text": "already explained",
+      "answeredAt": "2026-12-17T00:16:13.783Z"
+    },
+    "isafjordur-hornstrandir": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:17:14.143Z"
+    },
+    "reykjavik-hofn-2": {
+      "answer": "something-wrong",
+      "text": "only list airport, not Höfn itself",
+      "answeredAt": "2026-12-17T00:17:32.596Z"
+    },
+    "reykjavik-husavik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:17:42.098Z"
+    },
+    "reykjavik-vestmannaeyjar": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:17:46.616Z"
+    },
+    "kef-airport-reykjavik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:17:57.361Z"
+    },
+    "iceland-on-your-own-hiking-pass": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:18:08.872Z"
+    },
+    "reykjavik-skogar": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:18:15.546Z"
+    },
+    "vestmannaeyjar-landeyjahofn": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:18:22.524Z"
+    },
+    "reykjavik-bildudalur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:18:30.035Z"
+    },
+    "reykjavik-gjogur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:18:33.177Z"
+    },
+    "sca-hvolsvollur-thorsmork-skogar": {
+      "answer": "something-wrong",
+      "text": "fixed by agent",
+      "answeredAt": "2026-12-17T00:18:56.066Z"
+    },
+    "blafjoll": {
+      "answer": "something-wrong",
+      "text": "fixed by agent",
+      "answeredAt": "2026-12-17T00:19:07.102Z"
+    },
+    "reykjavik-landmannalaugar-txl": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:21:38.342Z"
+    },
+    "txth-reykjavik-thorsmork": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:21:41.080Z"
+    },
+    "isafjordur-hornstrandir-2": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:21:46.191Z"
+    },
+    "brjanslaekur-patreksfjordur-latrabjarg": {
+      "answer": "something-wrong",
+      "text": "route not seen",
+      "answeredAt": "2026-12-17T00:22:03.003Z"
+    },
+    "patreksfjordur-bildudalur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:22:08.940Z"
+    },
+    "patreksfjordur-bildudalur-airport": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:22:11.109Z"
+    },
+    "reykjavik-kef-airport": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:22:19.427Z"
+    },
+    "akureyri-egilsstadir": {
+      "answer": "something-wrong",
+      "text": "links on fellabær and egilsstaðir intersect at the airport that should have its own link",
+      "answeredAt": "2026-12-17T00:22:54.996Z"
+    },
+    "borgarnes-stykkisholmur-stykkisholmur-borgarnes": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:08.986Z"
+    },
+    "borgarnes-holmavik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:18.837Z"
+    },
+    "65-borgarnes-budardalur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:22.536Z"
+    },
+    "hveragerdi-thorlakshofn": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:23.947Z"
+    },
+    "akureyri-siglufjordur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:27.957Z"
+    },
+    "stykkisholmur-hellissandur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:31.987Z"
+    },
+    "blonduos-skagastrond": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:36.271Z"
+    },
+    "vogar-vogar-crossroads": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:37.698Z"
+    },
+    "grindavik-grindavik-crossroads": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:41.407Z"
+    },
+    "reykjanesbaer-sandgerdi": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:43.961Z"
+    },
+    "92-faskrudsfjordur-breiddalsvik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:45.274Z"
+    },
+    "djupivogur-hofn": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:46.901Z"
+    },
+    "96-neskaupstadur-faskrudsfjordur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:49.382Z"
+    },
+    "selfoss-stokkseyri-eyrarbakki": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:53.421Z"
+    },
+    "myvatn-herdubreidarlindir-askja": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:23:55.204Z"
+    },
+    "egilsstadir-fellabaer": {
+      "answer": "something-wrong",
+      "text": "I've said before the links look wrong.",
+      "answeredAt": "2026-12-17T00:24:12.313Z"
+    },
+    "reykjavik-videy": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:18.425Z"
+    },
+    "husavik-flatey-skjalfandi": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:22.647Z"
+    },
+    "arskogssandur-hrisey": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:25.733Z"
+    },
+    "hb1-reykjavik-thorsmork": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:27.991Z"
+    },
+    "mn-mjoifjordur-neskaupstadur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:33.521Z"
+    },
+    "saudarkrokur-drangey": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:39.078Z"
+    },
+    "dalvik-grimsey": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:41.238Z"
+    },
+    "dalvik-hrisey": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:42.419Z"
+    },
+    "stykkisholmur-flatey-brjanslaekur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:46.306Z"
+    },
+    "seydisfjordur-torshavn-hirtshals": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:49.131Z"
+    },
+    "nordurfjordur-hornvik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:51.722Z"
+    },
+    "isafjordur-vigur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:54.167Z"
+    },
+    "bolungarvik-isafjordur": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:24:58.203Z"
+    },
+    "hellissandur-rif-olafsvik": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:25:02.717Z"
+    },
+    "isafjordur-sudureyri-thingeyri": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:25:04.418Z"
+    },
+    "borgarfjordur-egilsstadir": {
+      "answer": "looks-right",
+      "text": "Arnór said so in chat on 2026-12-17 (not answered on the review page).",
+      "answeredAt": "2026-12-17T00:47:00.000Z"
+    }
+  },
+  "items": {
+    "label:Hofsjökull": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:25:07.543Z"
+    },
+    "place:flatey": {
+      "answer": "something-wrong",
+      "text": "only one Flatey",
+      "answeredAt": "2026-12-17T00:25:34.401Z"
+    },
+    "place:reykholt-2": {
+      "answer": "something-wrong",
+      "text": "This is Reykholt V, should only be one link",
+      "answeredAt": "2026-12-17T00:26:00.197Z"
+    },
+    "place:reykholt": {
+      "answer": "something-wrong",
+      "text": "This is Reykholt S",
+      "answeredAt": "2026-12-17T00:26:11.191Z"
+    },
+    "place:grimsey": {
+      "answer": "something-wrong",
+      "text": "This is Grímsey (not V) and should only be one link",
+      "answeredAt": "2026-12-17T00:26:33.410Z"
+    },
+    "place:flatey-n": {
+      "answer": "something-wrong",
+      "text": "This is Flatey N and should only be one link",
+      "answeredAt": "2026-12-17T00:26:52.969Z"
+    },
+    "place:grimsey-v": {
+      "answer": "something-wrong",
+      "text": "This is the one off Drangsnes and should only be Grímsey V",
+      "answeredAt": "2026-12-17T00:27:12.883Z"
+    },
+    "label:Papey": {
+      "answer": "looks-right",
+      "text": "",
+      "answeredAt": "2026-12-17T00:27:16.688Z"
+    },
+    "place:akureyri": {
+      "answer": "something-wrong",
+      "text": "Akureyri Airport should be one link and Akureyri another.",
+      "answeredAt": "2026-12-17T00:27:39.636Z"
+    },
+    "place:litli-arsskogssandur-crossroads": {
+      "answer": "something-wrong",
+      "text": "Árskógssandur is correct and should only be the one link",
+      "answeredAt": "2026-12-17T00:28:09.431Z"
+    },
+    "place:vogar-crossroads": {
+      "answer": "something-wrong",
+      "text": "Only one Vogar",
+      "answeredAt": "2026-12-17T00:28:22.203Z"
+    },
+    "place:grindavik-crossroads": {
+      "answer": "something-wrong",
+      "text": "Only one marker",
+      "answeredAt": "2026-12-17T00:28:34.926Z"
+    },
+    "place:bildudalur-airport": {
+      "answer": "something-wrong",
+      "text": "only one Bildudalur",
+      "answeredAt": "2026-12-17T00:28:48.799Z"
+    },
+    "place:isafjordur-airport": {
+      "answer": "something-wrong",
+      "text": "this is Ísafjörður Airport, only one.",
+      "answeredAt": "2026-12-17T00:29:09.779Z"
+    },
+    "place:hofn-airport": {
+      "answer": "something-wrong",
+      "text": "Höfn airport",
+      "answeredAt": "2026-12-17T00:29:19.454Z"
+    },
+    "segment-015": {
+      "answer": "something-wrong",
+      "text": "Should not be there.",
+      "answeredAt": "2026-12-17T00:29:30.309Z"
+    },
+    "segment-118": {
+      "answer": "not-sure",
+      "text": "",
+      "answeredAt": "2026-12-17T00:29:39.433Z"
+    }
+  }
+}

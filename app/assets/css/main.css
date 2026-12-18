@@ -2,109 +2,149 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Custom styles that need to be preserved */
 * {
-  font-family: Inter, sans-serif;
   box-sizing: border-box;
 }
 
-#map-wrap {
-  height: 100vh;
-  overflow: hidden;
+html {
+  background-color: var(--color-canvas);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
-.leaflet-container.leaflet-container {
-  background-color: #E3E3E3;
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Modal styles */
-.modal .hgroup {
-  padding-top: 4px;
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
 }
 
-.modal .hgroup h1 {
-  font-weight: bold;
+/* Subpages: About, How to use, cookies */
+.subpage {
+  padding: var(--space-6) var(--space-4) var(--space-8);
 }
 
-.modal .ptitle {
-  font-size: 16px;
-  text-transform: uppercase;
+.subpage-article {
+  max-width: calc(var(--measure) + 2 * var(--space-6));
+  margin: 0 auto;
+  padding: var(--space-5) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-panel);
 }
 
-.modal .routeno {
-  display: block;
-  float: left;
-  padding: 4px;
-  background-color: black;
-  color: #fff;
-  font-size: 18px;
-  text-align: center;
-  font-weight: 700;
-  width: 40px;
-  min-width: 40px;
-  height: 36px;
-  border-radius: 4px;
+@media (min-width: 840px) {
+  .subpage {
+    padding-top: var(--space-7);
+  }
+
+  .subpage-article {
+    padding: var(--space-7) var(--space-6);
+  }
 }
 
-.modal .routeno .material-icons {
-  margin-top: 2px;
+.subpage-title {
+  margin: 0 0 var(--space-5);
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  line-height: var(--leading-tight);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
-.modal .routeinfo .routename {
-  font-size: 1.05rem;
-  margin-bottom: 0.25rem;
+/* Rich text: the WordPress page bodies and the cookie policy */
+.richtext {
+  max-width: var(--measure);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--color-text);
+  overflow-wrap: break-word;
 }
 
-.modal .routeinfo .provider {
-  font-size: 0.8rem;
-  color: #656565;
+.richtext > :first-child {
+  margin-top: 0;
 }
 
-.modal .routeinfo .provider a {
-  color: #656565;
+.richtext p,
+.richtext ul,
+.richtext ol {
+  margin: 0 0 var(--space-4);
 }
 
-.route {
-  padding-bottom: 16px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid #dee2e6;
+.richtext ul,
+.richtext ol {
+  padding-left: var(--space-5);
 }
 
-/* Subpage background — matches the map's leaflet container color */
-.page-bg {
-  background-color: #E3E3E3;
-  min-height: 100vh;
+.richtext ul {
+  list-style: disc;
 }
 
-/* Content page styling */
-.prose p {
-  margin-bottom: 1.25em;
+.richtext ol {
+  list-style: decimal;
 }
 
-.prose a {
-  color: #a10b0b;
-  text-decoration: none;
-  font-weight: 500;
-  border-bottom: 1px solid rgba(161, 11, 11, 0.3);
-  transition: border-color 0.2s ease, color 0.2s ease;
+.richtext li {
+  margin-bottom: var(--space-2);
 }
 
-.prose a:hover {
-  color: #d01515;
-  border-bottom-color: rgba(208, 21, 21, 0.6);
+.richtext h2 {
+  margin: var(--space-6) 0 var(--space-3);
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
-.prose ul li,
-.prose ol li {
-  margin-bottom: 0.5em;
+.richtext h3 {
+  margin: var(--space-5) 0 var(--space-2);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-snug);
 }
 
-.prose h2 {
-  margin-top: 1.75em;
-  margin-bottom: 0.75em;
+.richtext a {
+  color: var(--color-text);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-thickness var(--duration-fast) var(--ease-standard);
 }
 
-.prose h3 {
-  margin-top: 1.5em;
-  margin-bottom: 0.5em;
+@media (hover: hover) {
+  .richtext a:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.richtext img {
+  max-width: 100%;
+  height: auto;
+}
+
+.richtext code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface-subtle);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+}
+
+/* Page cross-fade between routes */
+.page-leave-active {
+  transition: opacity var(--duration-fast) var(--ease-exit);
+}
+
+.page-enter-active {
+  transition: opacity var(--duration-base) var(--ease-standard);
+}
+
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
 }

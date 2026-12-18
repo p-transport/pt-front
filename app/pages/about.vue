@@ -1,58 +1,76 @@
 <template>
-  <div class="page-bg min-h-screen px-4 pb-16 pt-24">
-    <div class="max-w-3xl mx-auto">
-      <div class="bg-white p-8 lg:p-12 rounded-[2rem] shadow-sm">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          <!-- Main content -->
-          <div class="lg:col-span-8">
-            <h1 class="text-3xl font-bold mb-6">About</h1>
-            <div class="prose prose-lg max-w-none" v-html="content"></div>
-          </div>
+  <div class="subpage">
+    <article class="subpage-article">
+      <h1 class="subpage-title">About</h1>
+      <div class="richtext" v-html="content"></div>
 
-          <!-- Sidebar with logos -->
-          <div class="lg:col-span-4">
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-1 gap-6">
-              <div>
-                <a href="http://www.hjolafaerni.is/" target="_blank" class="block">
-                  <img src="/logos/hjolafaerni.png" class="max-w-full h-auto hover:opacity-80 transition-opacity" alt="Hjolafaerni logo">
-                </a>
-              </div>
-
-              <div>
-                <img src="/logos/hugarflug.png" class="max-w-full h-auto" alt="Hugarflug logo">
-              </div>
-
-              <div>
-                <img src="/logos/leidalykill.png" class="max-w-full h-auto" alt="Leidalykill logo">
-              </div>
-
-              <div>
-                <a href="http://www.vegagerdin.is/" target="_blank" class="block">
-                  <img src="/logos/vegagerdin.png" class="max-w-full h-auto hover:opacity-80 transition-opacity" alt="Vegagerdin logo">
-                </a>
-              </div>
-
-              <div>
-                <a href="http://www.ferdamalastofa.is/" target="_blank" class="block">
-                  <img src="/logos/istourist.png" class="max-w-full h-auto hover:opacity-80 transition-opacity" alt="Iceland Tourist Board logo">
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <ul class="about-partners">
+        <li>
+          <a href="http://www.hjolafaerni.is/" target="_blank" rel="noopener" class="about-partner">
+            <img src="/logos/hjolafaerni.png" alt="Hjólafærni á Íslandi (opens in a new tab)">
+          </a>
+        </li>
+        <li class="about-partner">
+          <img src="/logos/hugarflug.png" alt="Hugarflug">
+        </li>
+        <li class="about-partner">
+          <img src="/logos/leidalykill.png" alt="Leiðalykill">
+        </li>
+        <li>
+          <a href="http://www.vegagerdin.is/" target="_blank" rel="noopener" class="about-partner">
+            <img src="/logos/vegagerdin.png" alt="Vegagerðin (opens in a new tab)">
+          </a>
+        </li>
+        <li>
+          <a href="http://www.ferdamalastofa.is/" target="_blank" rel="noopener" class="about-partner">
+            <img src="/logos/istourist.png" alt="Icelandic Tourist Board (opens in a new tab)">
+          </a>
+        </li>
+      </ul>
+    </article>
   </div>
 </template>
 
 <script setup>
 const { content, load } = useWpContent(434)
+if (import.meta.server) await load()
 onMounted(load)
+useSeoMeta({
+  title: 'About | PublicTransport.is',
+  description: 'About PublicTransport.is, the map of scheduled public transport in Iceland, and the partners behind it.',
+})
 </script>
 
 <style>
-.prose img {
+.about-partners {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--space-5);
+  align-items: center;
+  margin: var(--space-7) 0 0;
+  padding: var(--space-5) 0 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.about-partner {
+  display: block;
+  border-radius: var(--radius-sm);
+}
+
+.about-partner img {
+  display: block;
   max-width: 100%;
   height: auto;
+}
+
+a.about-partner {
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+@media (hover: hover) {
+  a.about-partner:hover {
+    opacity: 0.8;
+  }
 }
 </style>

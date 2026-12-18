@@ -1,17 +1,20 @@
-import { ref, type Ref } from 'vue'
+// A WordPress page's content (the About and How to use pages), read from the
+// core pages endpoint. Generation renders it into the page's HTML; the browser
+// reads it again once per visit, so a WordPress save shows without a deploy.
 
-const _cache = new Map<number, Ref<string>>()
+const fetchedInBrowser = new Set<number>()
 
 export function useWpContent(pageId: number) {
-  if (!_cache.has(pageId)) {
-    _cache.set(pageId, ref(''))
-  }
-  const content = _cache.get(pageId)!
+  const content = useState<string>(`wp-page-${pageId}`, () => '')
+  const base = String(useRuntimeConfig().public.apiBaseUrl).replace(/\/$/, '')
 
   async function load() {
-    if (content.value) return
+    if (import.meta.client) {
+      if (fetchedInBrowser.has(pageId)) return
+      fetchedInBrowser.add(pageId)
+    }
     try {
-      const res = await fetch(`https://wp.publictransport.is/wp-json/wp/v2/pages/${pageId}`)
+      const res = await fetch(`${base}/wp/v2/pages/${pageId}`)
       if (!res.ok) {
         console.warn(`WP page ${pageId} returned ${res.status}`)
         return
